@@ -312,8 +312,7 @@ function paginateOne(m, slack = 0, byRows = false, cut = null, menuBreaks = null
       cardBase = marginTop + meta.chrome + headH;
       cardContent = 0;
       ctx = {};
-      const continued = placed > 0;
-      seg = { kind, cont: continued, continued, items: [] };
+      seg = { kind, cont: placed > 0, items: [] };
       segs.push(seg);
     };
 
@@ -391,32 +390,30 @@ function paginateOne(m, slack = 0, byRows = false, cut = null, menuBreaks = null
   }
 
   if (m.tips) {
-    if (m.tips.cols >= 2) {
-      const tipRows = [];
-      for (let i = 0; i < m.tips.items.length; i += m.tips.cols) {
-        const slice = m.tips.items.slice(i, i + m.tips.cols);
-        let maxH = 0;
-        const ids = [];
-        for (const tip of slice) {
-          if (tip.h > maxH) maxH = tip.h;
-          ids.push(tip.id);
+    placeCard('tips', m.tips.items, tipsCardMeta(m.tips), (ctx, tip, commit) => {
+      const idx = ctx.count || 0;
+      let delta = 0;
+      if (m.tips.cols >= 2) {
+        const col = idx % m.tips.cols;
+        if (col === 0) {
+          delta = (idx > 0 ? m.tips.rowGap : 0) + tip.h;
+          if (commit) {
+            ctx.rowMax = tip.h;
+            ctx.count = idx + 1;
+          }
+        } else {
+          delta = Math.max(0, tip.h - (ctx.rowMax || 0));
+          if (commit) {
+            ctx.rowMax = Math.max(ctx.rowMax || 0, tip.h);
+            ctx.count = idx + 1;
+          }
         }
-        tipRows.push({ ids, h: maxH });
+      } else {
+        delta = (idx > 0 ? m.tips.rowGap : 0) + tip.h;
+        if (commit) ctx.count = idx + 1;
       }
-      placeCard('tips', tipRows, tipsCardMeta(m.tips), (ctx, row, commit) => {
-        const idx = ctx.count || 0;
-        const delta = (idx > 0 ? m.tips.rowGap : 0) + row.h;
-        if (commit) ctx.count = idx + 1;
-        return delta;
-      });
-    } else {
-      placeCard('tips', m.tips.items, tipsCardMeta(m.tips), (ctx, tip, commit) => {
-        const idx = ctx.count || 0;
-        const delta = (idx > 0 ? m.tips.rowGap : 0) + tip.h;
-        if (commit) ctx.count = idx + 1;
-        return delta;
-      });
-    }
+      return delta;
+    });
   }
 
   if (m.macros) placeAtom(true, m.macros.h, m.macros.marginTop, { kind: 'macros' });
@@ -507,9 +504,9 @@ function paginateLegal(m, slack = 0, byRows = false, cut = null) {
 }
 
 // Cookbook layout first (header + whole card left, method from the right page),
-// filling each page before breaking so every step that fits stays on the current
-// page while keeping legal ingredient-group continuations on page one.
-function balanceMetrics(m) {
+// then a small search over candidate layouts for the one with the fewest pages
+// and no page left with an empty bottom half.
+function balanceMetrics(m, pageHeight) {
   let byRows = false;
   let greedy = paginateOne(m, 0, byRows);
   const headerAlone = !greedy.pages[0].some((seg) => seg.kind === 'menu');
@@ -519,11 +516,15 @@ function balanceMetrics(m) {
     byRows = true;
     greedy = paginateLegal(m, 0, byRows);
   }
-  // Search earlier page-one ingredient cuts only when needed to avoid splitting
-  // an ingredient group illegally; later pages always fill before breaking.
+  // Search every earlier cut: a large first piece may need more than three
+  // rows removed to leave a legal continuation of its final group.
   const cuts = [null];
   if (greedy.menuSplit) for (let cut = greedy.firstUnits - 1; cut >= 1; cut--) cuts.push(cut);
+  const SAMPLES = 8;
+  const range = pageHeight * 0.6;
 
+  // Continuation rules and a full left page take precedence over balancing
+  // later pages. A soft penalty let a 5/4 dough split beat the valid 6/3 split.
   const evalRank = (plan) => {
     const mw = menuWidows(plan, m.menu);
     return [Number(plan.overflow), mw, -plan.firstUnits, score(plan, mw)];
@@ -545,8 +546,30 @@ function balanceMetrics(m) {
     }
   };
 
-  for (let c = 1; c < cuts.length; c++) {
-    consider(paginateLegal(m, 0, byRows, cuts[c]));
+  for (let c = 0; c < cuts.length; c++) {
+    const cut = cuts[c];
+    const base = cut === null ? greedy : paginateLegal(m, 0, byRows, cut);
+    if (cut !== null) consider(base);
+    const baseMW = menuWidows(base, m.menu);
+    // Later-page balancing cannot improve a worse first ingredient piece.
+    if (
+      base.overflow ||
+      baseMW > bestRank[1] ||
+      (base.firstUnits < best.firstUnits && baseMW === bestRank[1])
+    ) {
+      continue;
+    }
+    const last = base.pages.length - 1;
+    if (last <= 1) continue;
+    for (let i = 1; i <= SAMPLES; i++) {
+      const extra = (range * i) / SAMPLES;
+      if (last > 2) {
+        consider(paginateLegal(m, (p) => (p >= 2 && p < last ? extra : 0), byRows, cut));
+      }
+      for (let targetPage = 1; targetPage < last; targetPage++) {
+        consider(paginateLegal(m, (p) => (p === targetPage ? extra : 0), byRows, cut));
+      }
+    }
   }
   return best;
 }
@@ -598,7 +621,7 @@ export function paginate(root) {
   for (const b of builtList) b.face.remove();
 
   // Pure-JS pagination search (zero DOM access).
-  const bestList = metricsList.map((m) => balanceMetrics(m));
+  const bestList = metricsList.map((m) => balanceMetrics(m, pageHeight));
 
   // Pass 2: batch closing-ornament fit checks and inline photo chrome probes
   // across all uncached recipes into one single DOM layout pass.
@@ -679,7 +702,6 @@ export function paginate(root) {
     fontsAfter === fontsBefore &&
     (typeof document === 'undefined' || !document.fonts || document.fonts.status === 'loaded');
   const photoMax = Math.round(pageHeight * 0.42);
-  const CHECKER_H = 14;
   for (let idx = 0; idx < pending.length; idx++) {
     const { slug, cacheKey } = pending[idx];
     const best = bestList[idx];
@@ -694,10 +716,7 @@ export function paginate(root) {
       if (probeInfo.facing) {
         pages = [...pages, [{ kind: 'photo', h: photoMax }]];
       } else {
-        // A closing page is composed with wider gaps than the fill ratio
-        // assumes; reserve the strip's height too so the photo never pushes
-        // the page past its edge (that squashed the top checkers).
-        const room = (1 - best.used[last]) * pageHeight - 12 - CHECKER_H * 2 - photoChromes[idx];
+        const room = (1 - best.used[last]) * pageHeight - 12 - photoChromes[idx];
         if (room >= PHOTO_MIN) {
           const h = Math.floor(Math.min(photoMax, room));
           pages = [
@@ -760,7 +779,29 @@ function menuWidows(plan, menuMeta) {
   return n;
 }
 
-// Lower is better: prefer fewer pages, legal ingredient splits, and unsplit tips.
+function ticketWidows(plan) {
+  let pieces = 0;
+  let prevLen = 0;
+  let lastLen = 0;
+  let total = 0;
+  const pages = plan.pages;
+  for (let p = 0; p < pages.length; p++) {
+    const segs = pages[p];
+    for (let j = 0; j < segs.length; j++) {
+      const seg = segs[j];
+      if (seg.kind !== 'ticket') continue;
+      pieces++;
+      prevLen = lastLen;
+      lastLen = seg.items.length;
+      total += lastLen;
+    }
+  }
+  return pieces >= 2 && total > 1 && lastLen === 1 && prevLen >= 3 ? 1 : 0;
+}
+
+// Lower is better: every extra page costs, and so does every page left under
+// about 60% full (`used` includes ~10% of padding and checkers), splitting the
+// two-column tips pair, or a later spread starkly unbalanced left-to-right.
 function score(plan, precomputedMenuWidows) {
   let tipPieces = 0;
   const pages = plan.pages;
@@ -771,5 +812,18 @@ function score(plan, precomputedMenuWidows) {
       if (segs[j].kind === 'tips') tipPieces++;
     }
   }
-  return pageCount * 4 + precomputedMenuWidows * 100 + (tipPieces > 1 ? 5 : 0);
+  const w = precomputedMenuWidows + ticketWidows(plan);
+  let s = pageCount * 4 + w * 100 + (tipPieces > 1 ? 5 : 0);
+  for (let i = 0; i < pageCount; i++) {
+    // Credits alone are centred with an ornament when it fits. Do not pull
+    // tips off a method page just to decorate an already composed closing.
+    if (isClosing(pages[i])) continue;
+    const gap = Math.max(0, 0.65 - plan.used[i]);
+    s += gap * gap * 10;
+    if (i >= 2 && i % 2 === 0 && i + 1 < pageCount && !isClosing(pages[i + 1])) {
+      const diff = Math.max(0, Math.abs(plan.used[i] - plan.used[i + 1]) - 0.14);
+      s += diff * diff * 2;
+    }
+  }
+  return s;
 }

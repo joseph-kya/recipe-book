@@ -1,15 +1,12 @@
-// Lazily loaded sheet for "send feedback" and "suggest a recipe". Uses the
-// shared sheet frame & drag-to-dismiss module (src/sheet.js + src/sheet.css).
-// Sends one create-only doc through the lazy sync chunk; the suggested link is
-// stored, never fetched.
+// Lazily loaded sheet for "send feedback" and "suggest a recipe". Bottom
+// sheet on phones, a centred card on wide screens. Sends one create-only doc
+// through the lazy sync chunk; the suggested link is stored, never fetched.
 import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CloseIcon } from '../ornaments.jsx';
-import { useSheetDrag, useSheetState } from '../sheet.js';
 import { COLLECTIONS, LIMITS, checkFeedback, checkSuggestion } from './feedback.js';
 import { sheetCopyFor } from './feedback-i18n.js';
 import { getSession, loadSync } from './session.js';
-import '../sheet.css';
 import './feedback.css';
 
 const FOCUSABLE = 'button, input, textarea, [tabindex]:not([tabindex="-1"])';
@@ -41,28 +38,28 @@ export default function FeedbackSheet({ kind, route, lang, onClose }) {
   const mode = copy[kind];
   const isFeedback = kind === 'feedback';
   const ids = useId();
-  const layerRef = useRef(null);
-  const backdropRef = useRef(null);
   const sheetRef = useRef(null);
-  const bodyRef = useRef(null);
   const sentRef = useRef(null);
   const [values, setValues] = useState({ text: '', url: '', note: '', route });
   const [tried, setTried] = useState(false);
   const [status, setStatus] = useState('edit'); // edit | sending | sent | failed
-  const { open, closing, requestClose, dismissNow } = useSheetState(onClose);
-
-  useSheetDrag({
-    layerRef,
-    sheetRef,
-    backdropRef,
-    bodyRef,
-    closing,
-    onDismiss: dismissNow,
-  });
+  const [closing, setClosing] = useState(false);
 
   const check = () => (isFeedback ? checkFeedback : checkSuggestion)({ ...values, lang });
   const errors = tried ? check().errors : {};
   const signedIn = getSession().status === 'in';
+
+  const close = () => {
+    if (closing) return;
+    setClosing(true);
+  };
+
+  // Exit plays in CSS; the timer covers reduced motion and missed events.
+  useEffect(() => {
+    if (!closing) return undefined;
+    const t = setTimeout(onClose, 240);
+    return () => clearTimeout(t);
+  }, [closing, onClose]);
 
   useEffect(() => {
     if (status === 'sent') sentRef.current?.focus();
@@ -95,7 +92,7 @@ export default function FeedbackSheet({ kind, route, lang, onClose }) {
   const onKeyDown = (e) => {
     if (e.key === 'Escape') {
       e.preventDefault();
-      requestClose();
+      close();
       return;
     }
     if (e.key !== 'Tab') return;
@@ -119,42 +116,36 @@ export default function FeedbackSheet({ kind, route, lang, onClose }) {
 
   return createPortal(
     <div
-      ref={layerRef}
-      className="sheet-layer fb-layer"
-      data-open={open || undefined}
+      className="fb-layer"
       data-closing={closing || undefined}
-      onPointerDown={(e) => e.target === e.currentTarget && requestClose()}
+      onPointerDown={(e) => e.target === e.currentTarget && close()}
     >
-      <div ref={backdropRef} className="sheet-backdrop" aria-hidden="true" />
       <div
         ref={sheetRef}
-        className="sheet fb-sheet"
+        className="fb-sheet"
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         lang={lang}
         onKeyDown={onKeyDown}
       >
-        <div className="sheet-grab" data-sheet-grab="">
-          <div className="checkers checkers--cherry" aria-hidden="true" />
-          <div className="sheet-handle" aria-hidden="true" />
-          <div className="sheet-head fb-head">
-            <h2 id={titleId} className="sheet-title fb-title">
+        <div className="checkers checkers--cherry" aria-hidden="true" />
+        <div className="fb-body">
+          <div className="fb-head">
+            <h2 id={titleId} className="fb-title">
               {status === 'sent' ? copy.sentTitle : mode.title}
             </h2>
-            <button type="button" className="sheet-close fb-close" aria-label={copy.close} onClick={requestClose}>
-              <CloseIcon className="sheet-close-icon fb-close-icon" />
+            <button type="button" className="fb-close" aria-label={copy.close} onClick={close}>
+              <CloseIcon className="fb-close-icon" />
             </button>
           </div>
-        </div>
 
-        <div ref={bodyRef} className="sheet-body fb-body">
           {status === 'sent' ? (
             <div className="fb-sent">
               <p ref={sentRef} className="fb-intro" tabIndex={-1}>
                 {mode.sent}
               </p>
-              <button type="button" className="fb-send" onClick={requestClose}>
+              <button type="button" className="fb-send" onClick={close}>
                 {copy.done}
               </button>
             </div>

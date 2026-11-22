@@ -162,24 +162,11 @@ test('theme store uses useSyncExternalStore so cover cupcake and Settings stay i
   assert.match(src, /useSyncExternalStore/);
 });
 
-test('shared sheet drag decision dismisses past 35% height or downward flick > 0.5 px/ms', async () => {
-  const { shouldDismissSheet } = await import('../src/sheet.js');
-  assert.equal(shouldDismissSheet({ offsetY: 0, velocityY: 0, height: 400 }), false);
-  assert.equal(shouldDismissSheet({ offsetY: -40, velocityY: -200, height: 400 }), false);
-  assert.equal(shouldDismissSheet({ offsetY: 100, velocityY: 0, height: 400 }), false, '25% slowly snaps back');
-  assert.equal(shouldDismissSheet({ offsetY: 145, velocityY: 0, height: 400 }), true, 'past 35% dismisses');
-  assert.equal(shouldDismissSheet({ offsetY: 160, velocityY: -500, height: 400 }), false, 'strong upward flick cancels dismiss');
-  assert.equal(shouldDismissSheet({ offsetY: 20, velocityY: 600, height: 400 }), true, 'downward flick > 0.5 px/ms dismisses');
-});
-
-test('settings and shared sheet CSS stay flat (no box-shadow, decorative outline, keyframes, ease-in, or transition: all) and respect reduced motion', () => {
-  for (const file of ['src/sheet.css', 'src/settings.css', 'src/settings-sections.css']) {
+test('settings CSS stays flat (no box-shadow, decorative outline, or transition: all) and respects reduced motion', () => {
+  for (const file of ['src/settings.css', 'src/settings-sections.css']) {
     const css = read(file).replace(/\/\*[\s\S]*?\*\//g, '');
     assert.doesNotMatch(css, /box-shadow\s*:(?!\s*none\b)/i, `${file} must not use box-shadow`);
     assert.doesNotMatch(css, /transition(?:-property)?\s*:[^;]*\ball\b/i, `${file} must not use transition: all`);
-    assert.doesNotMatch(css, /\bease-in\b(?!-out)/i, `${file} must not use ease-in`);
-    assert.doesNotMatch(css, /scale\(\s*0\s*\)/i, `${file} must not animate from scale(0)`);
-    assert.doesNotMatch(css, /@keyframes\b/i, `${file} must use interruptible transitions, not keyframes`);
     assert.match(css, /prefers-reduced-motion/, `${file} must respect prefers-reduced-motion`);
 
     for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {

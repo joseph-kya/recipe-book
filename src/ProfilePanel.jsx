@@ -1,17 +1,9 @@
 // Lazily loaded open state of the "who's baking?" switcher (src/ProfileSwitch.jsx):
-// inline row of flat profile chips (tap active chip again to rename/delete) plus "+" to add.
-// Uses the shared motion tokens (--dur-small enter, --dur-exit exit, --ease-out)
-// with transform-origin anchored to the trigger.
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+// inline row of profile chips (tap active chip again to rename/delete) plus "+" to add.
+import { useEffect, useRef, useState } from 'react';
 import { MAX_PROFILES, addProfile, deleteProfile, renameProfile, switchProfile } from './fav.js';
-import { reducedMotion } from './motion.js';
 import { profileCopyFor } from './profile-i18n.js';
 import { ProfilePill } from './ProfileSwitch.jsx';
-
-const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
-const DUR_SMALL = 220; // --dur-small
-const DUR_EXIT = 180; // --dur-exit
-const DUR_REDUCED = 120;
 
 function PlusIcon() {
   return (
@@ -44,19 +36,11 @@ function TrashIcon() {
   );
 }
 
-function originFor(el) {
-  return el?.closest?.('.who--list') ? 'left center' : 'center top';
-}
-
 export default function ProfilePanel({ lang, me, profiles, cur, close, focusActive }) {
   const copy = profileCopyFor(lang);
   const [mode, setMode] = useState(''); // '' | 'add' | 'rename' | 'delete'
   const [draft, setDraft] = useState('');
-  const rootRef = useRef(null);
   const activeRef = useRef(null);
-  const animRef = useRef(null);
-  const closingRef = useRef(false);
-  const mountedRef = useRef(false);
   const nameOf = (p) => p.name || me;
   const curName = nameOf(cur);
   const canDelete = profiles.length > 1;
@@ -64,66 +48,6 @@ export default function ProfilePanel({ lang, me, profiles, cur, close, focusActi
   useEffect(() => {
     if (focusActive && mode === '') activeRef.current?.focus({ preventScroll: true });
   }, [focusActive, mode]);
-
-  useEffect(() => () => {
-    animRef.current?.cancel();
-  }, []);
-
-  // Animate sub-mode swaps (chips <-> add/rename/delete) with --dur-small, anchored to the trigger.
-  useLayoutEffect(() => {
-    if (!mountedRef.current) {
-      mountedRef.current = true;
-      return;
-    }
-    const el = rootRef.current;
-    if (!el?.animate) return;
-    animRef.current?.cancel();
-    const reduce = reducedMotion();
-    el.style.transformOrigin = originFor(el);
-    const anim = el.animate(
-      reduce
-        ? [{ opacity: 0 }, { opacity: 1 }]
-        : [
-            { opacity: 0, transform: 'scale(0.95)' },
-            { opacity: 1, transform: 'scale(1)' },
-          ],
-      { duration: reduce ? DUR_REDUCED : DUR_SMALL, easing: EASE_OUT },
-    );
-    animRef.current = anim;
-    anim.finished.catch(() => {}).finally(() => {
-      if (animRef.current === anim) animRef.current = null;
-    });
-  }, [mode]);
-
-  const animatedClose = useCallback(
-    (message = '', opts) => {
-      if (closingRef.current) return;
-      closingRef.current = true;
-      const el = rootRef.current?.closest?.('.who-panel') || rootRef.current;
-      if (!el?.animate) {
-        close(message, opts);
-        return;
-      }
-      animRef.current?.cancel();
-      const reduce = reducedMotion();
-      el.style.transformOrigin = originFor(el);
-      const anim = el.animate(
-        reduce
-          ? [{ opacity: 1 }, { opacity: 0 }]
-          : [
-              { opacity: 1, transform: 'scale(1)' },
-              { opacity: 0, transform: 'scale(0.95)' },
-            ],
-        { duration: reduce ? DUR_REDUCED : DUR_EXIT, easing: EASE_OUT, fill: 'forwards' },
-      );
-      animRef.current = anim;
-      anim.finished.catch(() => {}).finally(() => {
-        if (animRef.current === anim) animRef.current = null;
-        close(message, opts);
-      });
-    },
-    [close],
-  );
 
   const edit = (m) => {
     setDraft(m === 'rename' ? cur.name : '');
@@ -134,13 +58,13 @@ export default function ProfilePanel({ lang, me, profiles, cur, close, focusActi
     e.preventDefault();
     const name = draft.trim();
     if (!name) return;
-    if (mode === 'add' ? addProfile(name) : renameProfile(cur.id, name)) animatedClose(copy.now(name));
+    if (mode === 'add' ? addProfile(name) : renameProfile(cur.id, name)) close(copy.now(name));
   };
 
   if (mode === 'add' || mode === 'rename') {
     const initial = (Array.from(draft.trim() || curName)[0] || '?').toUpperCase();
     return (
-      <form ref={rootRef} className="who-form" onSubmit={submit}>
+      <form className="who-form" onSubmit={submit}>
         {mode === 'rename' && (
           <span className={`who-dot who-dot--solo who-tone--${cur.color}`} aria-hidden="true">
             {initial}
@@ -178,7 +102,7 @@ export default function ProfilePanel({ lang, me, profiles, cur, close, focusActi
           className="who-icon-btn"
           aria-label={copy.cancel}
           title={copy.cancel}
-          onClick={() => animatedClose()}
+          onClick={() => close()}
         >
           <span className="who-icon-circle" aria-hidden="true">
             <CloseMark />
@@ -190,17 +114,17 @@ export default function ProfilePanel({ lang, me, profiles, cur, close, focusActi
 
   if (mode === 'delete') {
     return (
-      <div ref={rootRef} className="who-confirm-box">
+      <div className="who-confirm-box">
         <p className="who-confirm">{copy.confirm(curName)}</p>
         <div className="who-confirm-actions">
           <button
             type="button"
             className="who-pill-btn who-pill-btn--primary"
-            onClick={() => deleteProfile(cur.id) && animatedClose(copy.removed(curName))}
+            onClick={() => deleteProfile(cur.id) && close(copy.removed(curName))}
           >
             <span className="who-btn-pill">{copy.remove}</span>
           </button>
-          <button type="button" className="who-pill-btn" autoFocus onClick={() => animatedClose()}>
+          <button type="button" className="who-pill-btn" autoFocus onClick={() => close()}>
             <span className="who-btn-pill who-btn-pill--soft">{copy.keep}</span>
           </button>
         </div>
@@ -209,7 +133,7 @@ export default function ProfilePanel({ lang, me, profiles, cur, close, focusActi
   }
 
   return (
-    <div ref={rootRef} className="who-row">
+    <div className="who-row">
       {profiles.map((p, idx) => {
         const name = nameOf(p);
         const isActive = p.id === cur.id;
@@ -228,7 +152,7 @@ export default function ProfilePanel({ lang, me, profiles, cur, close, focusActi
                 edit('rename');
               } else {
                 switchProfile(p.id);
-                animatedClose(copy.now(name));
+                close(copy.now(name));
               }
             }}
           >

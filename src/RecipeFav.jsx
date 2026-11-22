@@ -10,12 +10,8 @@ import {
   toggleFavorite,
 } from './fav.js';
 import { favCopyFor } from './fav-i18n.js';
-import { reducedMotion } from './motion.js';
 import { cx } from './recipeUI.jsx';
-import { animateSpring, makeSpring, SPRINGS } from './spring.js';
 import './idea-fav.css';
-
-const HEART_SPRING = makeSpring(SPRINGS.pop);
 
 const HEART_PATH =
   'M12 20.4c-.3 0-.6-.1-.8-.3C7.1 16.5 3.5 13.3 3.5 9.2 3.5 6.4 5.7 4.2 8.4 4.2c1.5 0 2.9.7 3.6 1.9.7-1.2 2.1-1.9 3.6-1.9 2.7 0 4.9 2.2 4.9 5 0 4.1-3.6 7.3-7.7 10.9-.2.2-.5.3-.8.3Z';
@@ -76,6 +72,7 @@ function useRecipeFav(slug) {
 export function RecipeFav({ recipe, lang, title, measure = false }) {
   const { fav, baked } = useRecipeFav(recipe.slug);
   const copy = favCopyFor(lang);
+  const [pop, setPop] = useState(false);
   const [bump, setBump] = useState(0);
   const [announced, setAnnounced] = useState('');
   const [undoFrom, setUndoFrom] = useState(0);
@@ -84,27 +81,18 @@ export function RecipeFav({ recipe, lang, title, measure = false }) {
   const undoTimerRef = useRef(0);
   const resetRef = useRef(null);
   const bakedRef = useRef(null);
-  const heartRef = useRef(null);
-  const popAnimRef = useRef(null);
   const copyRef = useRef(copy);
   copyRef.current = copy;
 
-  const stopHeartPop = () => {
-    popAnimRef.current?.stop();
-    popAnimRef.current = null;
-    if (heartRef.current) heartRef.current.style.transform = '';
-  };
-
   useEffect(
     () => () => {
-      stopHeartPop();
       clearTimeout(holdRef.current);
       clearTimeout(undoTimerRef.current);
     },
     [],
   );
   useEffect(() => {
-    stopHeartPop();
+    setPop(false);
     setBump(0);
     setAnnounced('');
     setUndoFrom(0);
@@ -137,26 +125,7 @@ export function RecipeFav({ recipe, lang, title, measure = false }) {
 
   const onToggleFav = () => {
     const next = toggleFavorite(recipe.slug);
-    stopHeartPop();
-    if (next && heartRef.current && !reducedMotion()) {
-      const el = heartRef.current;
-      el.style.transform = 'scale(0.9)';
-      popAnimRef.current = animateSpring({
-        from: 0.9,
-        to: 1,
-        velocity: 1.8,
-        spring: HEART_SPRING,
-        restDelta: 0.002,
-        restSpeed: 0.02,
-        onUpdate: (v) => {
-          el.style.transform = `scale(${v.toFixed(4)})`;
-        },
-        onDone: () => {
-          el.style.transform = '';
-          popAnimRef.current = null;
-        },
-      });
-    }
+    setPop(next);
     setAnnounced(next ? copy.favorited : copy.unfavorited);
   };
 
@@ -247,9 +216,10 @@ export function RecipeFav({ recipe, lang, title, measure = false }) {
         aria-label={fav ? copy.unfavorite(title) : copy.favorite(title)}
         onClick={onToggleFav}
       >
-        <span ref={heartRef} className="hero-fav-heart">
-          <HeartIcon filled={fav} className="hero-fav-icon" />
-        </span>
+        <HeartIcon
+          filled={fav}
+          className={cx('hero-fav-icon', pop && fav && 'hero-fav-icon--pop')}
+        />
       </button>
       {!measure && (
         <span className="sr-only" aria-live="polite">

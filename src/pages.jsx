@@ -10,8 +10,7 @@ import {
   DownloadIcon,
 } from './ornaments.jsx';
 import { isClosing } from './paginate.js';
-import { recipeFacts } from './recipeMeta.js';
-import { readingCopyFor } from './recipe-reading-i18n.js';
+import { scaleStat } from './scale.js';
 import { useScale } from './useScale.js';
 import { primeAudio } from './timer.js';
 import { bite as biteSound } from './audio.js';
@@ -229,10 +228,8 @@ const RunningHead = memo(function RunningHead({ recipe, lang }) {
   );
 });
 
-const RecipeHero = memo(function RecipeHero({ recipe, lang, measure = false }) {
+const RecipeHeroInner = memo(function RecipeHeroInner({ recipe, lang, factor, custom, measure = false }) {
   const { r, textLang, fallback, t } = useRecipeText(recipe, lang);
-  const rt = readingCopyFor(lang);
-  const facts = useMemo(() => recipeFacts(recipe, lang), [recipe, lang]);
   return (
     <header className="hero" data-unit="hero">
       <div className="hero-top">
@@ -263,20 +260,14 @@ const RecipeHero = memo(function RecipeHero({ recipe, lang, measure = false }) {
         {r.tagline}
       </p>
       <FallbackNote fallback={fallback} t={t} />
-      {facts.length > 0 && (
-        <dl
-          className="facts stats"
-          aria-label={rt.glanceLabel}
-          style={{ '--fact-cols': Math.min(facts.length, 4) }}
-        >
-          {facts.map((fact, i) => (
-            <div className="fact" key={`${fact.key}-${i}`} data-fact={fact.key} lang={fact.lang}>
-              <dt className="fact-label">{fact.label}</dt>
-              <dd className="fact-value">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
+      <ul className="stats" lang={textLang}>
+        {r.stats.map((s, i) => (
+          <li key={i}>
+            {/* a plain-number yield ("24" squares) follows the portion scale */}
+            <b>{scaleStat(s.value, factor, custom, textLang)}</b> {s.label}
+          </li>
+        ))}
+      </ul>
       {r.intro && (
         <p className="intro" lang={textLang}>
           {r.intro}
@@ -284,6 +275,11 @@ const RecipeHero = memo(function RecipeHero({ recipe, lang, measure = false }) {
       )}
     </header>
   );
+});
+
+const RecipeHero = memo(function RecipeHero({ recipe, lang, measure = false }) {
+  const { factor, custom } = useScale(recipe);
+  return <RecipeHeroInner recipe={recipe} lang={lang} factor={factor} custom={custom} measure={measure} />;
 });
 
 const Tips = memo(function Tips({ recipe, lang, items }) {
@@ -377,8 +373,8 @@ const RecipePage = memo(function RecipePage({ recipe, lang, units, segs, first, 
         {segs.map((seg) => {
           const props = { recipe, lang };
           if (seg.kind === 'hero') return <RecipeHero key={seg.kind} {...props} />;
-          if (seg.kind === 'menu') return <Ingredients key={seg.kind} {...props} units={units} items={seg.items} cont={Boolean(seg.cont || seg.continued)} />;
-          if (seg.kind === 'ticket') return <Method key={seg.kind} {...props} steps={seg.items} cont={Boolean(seg.cont || seg.continued)} onStartCooking={onStartCooking} />;
+          if (seg.kind === 'menu') return <Ingredients key={seg.kind} {...props} units={units} items={seg.items} cont={seg.cont} />;
+          if (seg.kind === 'ticket') return <Method key={seg.kind} {...props} steps={seg.items} cont={seg.cont} onStartCooking={onStartCooking} />;
           if (seg.kind === 'tips') return <Tips key={seg.kind} {...props} items={seg.items} />;
           if (seg.kind === 'ornament') return hasPhoto ? null : <Cupcake key={seg.kind} className="closing-cupcake" />;
           if (seg.kind === 'macros') return <Macros key={seg.kind} {...props} />;

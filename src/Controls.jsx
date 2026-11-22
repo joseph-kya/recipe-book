@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { ui } from './i18n.js';
 import { createTapHandlers, flipLabel } from './motion.js';
 import { Arrow, ListIcon, SlidersIcon } from './ornaments.jsx';
+import { AwakeToggle } from './Awake.jsx';
 import { openSettings } from './settings-store.js';
 import { settingsCopyFor } from './settings-i18n.js';
 
@@ -112,6 +113,7 @@ export default function Controls({ lang, units, setUnits, index, last, wide, awa
           className="unit-btn"
           onToggle={() => setUnits(units === 'cups' ? 'metric' : 'cups')}
         />
+        <AwakeToggle label={t.keepAwake} />
       </div>
 
       <button

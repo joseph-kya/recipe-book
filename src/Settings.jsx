@@ -1,12 +1,10 @@
-// Lazily loaded Settings sheet. Uses the shared sheet frame & drag-to-dismiss
-// module (src/sheet.js + src/sheet.css): bottom sheet on phones, centred card on wide.
-import { useEffect, useId, useRef } from 'react';
+// Lazily loaded Settings sheet. Bottom sheet on phones, centred card on wide
+// screens; mirrors FeedbackSheet so the app has one sheet language.
+import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CloseIcon } from './ornaments.jsx';
 import { SettingsSections } from './SettingsSections.jsx';
 import { settingsCopyFor } from './settings-i18n.js';
-import { useSheetDrag, useSheetState } from './sheet.js';
-import './sheet.css';
 import './settings.css';
 
 const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]';
@@ -14,32 +12,32 @@ const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]';
 export default function SettingsSheet({ lang, setLang, units, setUnits, onClose }) {
   const copy = settingsCopyFor(lang);
   const titleId = useId();
-  const layerRef = useRef(null);
-  const backdropRef = useRef(null);
   const sheetRef = useRef(null);
-  const bodyRef = useRef(null);
   const closeRef = useRef(null);
-  const { open, closing, requestClose, dismissNow } = useSheetState(onClose);
+  const [closing, setClosing] = useState(false);
 
-  useSheetDrag({
-    layerRef,
-    sheetRef,
-    backdropRef,
-    bodyRef,
-    closing,
-    onDismiss: dismissNow,
-  });
+  const close = () => {
+    if (closing) return;
+    setClosing(true);
+  };
 
   useEffect(() => {
     closeRef.current?.focus();
   }, []);
+
+  // Exit plays in CSS; the timer covers reduced motion and missed events.
+  useEffect(() => {
+    if (!closing) return undefined;
+    const t = setTimeout(onClose, 240);
+    return () => clearTimeout(t);
+  }, [closing, onClose]);
 
   const onKeyDown = (e) => {
     if (e.key === 'Escape') {
       // A nested portal (FeedbackSheet) handles its own Escape and marks it prevented.
       if (e.defaultPrevented) return;
       e.preventDefault();
-      requestClose();
+      close();
       return;
     }
     if (e.key !== 'Tab') return;
@@ -63,16 +61,13 @@ export default function SettingsSheet({ lang, setLang, units, setUnits, onClose 
 
   return createPortal(
     <div
-      ref={layerRef}
-      className="sheet-layer settings-layer"
-      data-open={open || undefined}
+      className="settings-layer"
       data-closing={closing || undefined}
-      onPointerDown={(e) => e.target === e.currentTarget && requestClose()}
+      onPointerDown={(e) => e.target === e.currentTarget && close()}
     >
-      <div ref={backdropRef} className="sheet-backdrop" aria-hidden="true" />
       <div
         ref={sheetRef}
-        className="sheet settings-sheet"
+        className="settings-sheet"
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -80,25 +75,22 @@ export default function SettingsSheet({ lang, setLang, units, setUnits, onClose 
         tabIndex={-1}
         onKeyDown={onKeyDown}
       >
-        <div className="sheet-grab" data-sheet-grab="">
-          <div className="checkers checkers--cherry" aria-hidden="true" />
-          <div className="sheet-handle" aria-hidden="true" />
-          <div className="sheet-head settings-head">
-            <h2 id={titleId} className="sheet-title settings-title">
+        <div className="checkers checkers--cherry" aria-hidden="true" />
+        <div className="settings-body">
+          <div className="settings-head">
+            <h2 id={titleId} className="settings-title">
               {copy.title}
             </h2>
             <button
               ref={closeRef}
               type="button"
-              className="sheet-close settings-close"
+              className="settings-close"
               aria-label={copy.close}
-              onClick={requestClose}
+              onClick={close}
             >
-              <CloseIcon className="sheet-close-icon settings-close-icon" />
+              <CloseIcon className="settings-close-icon" />
             </button>
           </div>
-        </div>
-        <div ref={bodyRef} className="sheet-body settings-body">
           <SettingsSections lang={lang} setLang={setLang} units={units} setUnits={setUnits} />
         </div>
       </div>

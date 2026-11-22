@@ -57,7 +57,7 @@ export function buildSpreads(wide, plans) {
   for (const recipe of recipes) {
     // Before the first measurement: one spread, laid out unpaginated.
     const plan = plans?.[recipe.slug] || [null];
-    const faces = plan.map((segs, i) => ({ type: 'recipePage', recipe, segs, first: i === 0, continued: i > 0 }));
+    const faces = plan.map((segs, i) => ({ type: 'recipePage', recipe, segs, first: i === 0 }));
     if (faces.length % 2) faces.push({ type: 'blank', recipe });
     for (let i = 0; i < faces.length; i += 2) {
       spreads.push({ route: recipe.route, kind: 'recipe', recipe, offset: i / 2, L: faces[i], R: faces[i + 1] });

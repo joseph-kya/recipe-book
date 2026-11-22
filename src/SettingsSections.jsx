@@ -102,10 +102,8 @@ function SwatchPicker({ labelledBy, theme, onSelect, names, copy }) {
           const name = names[id] || id;
           const t = THEMES[id];
           // Paper and Ink covers vanish on a light or dark sheet: show them
-          // split with their accent, flat halves rather than a ring. Paper's
-          // light half gets a subtle 6% ink tonal fill so it stays crisp on white.
-          const lightHalf = id === 'paper' ? `color-mix(in srgb, ${t.ink} 6%, ${t.cover})` : t.cover;
-          const fill = SPLIT.has(id) ? `linear-gradient(135deg, ${lightHalf} 50%, ${t.accent} 50%)` : t.cover;
+          // split with their accent, flat halves rather than a ring.
+          const fill = SPLIT.has(id) ? `linear-gradient(135deg, ${t.cover} 50%, ${t.accent} 50%)` : t.cover;
           return (
             <button
               key={id}

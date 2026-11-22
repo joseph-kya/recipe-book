@@ -1,13 +1,9 @@
 // Pure, deterministic recipe reading metadata derived strictly from each
 // recipe's existing JSON fields (stats, groups, steps). Never invents content.
 
-import { textFor } from './recipe-i18n.js';
-import { readingCopyFor } from './recipe-reading-i18n.js';
-
 const TIME_UNIT = /\b(?:hrs?|hours?|h|mins?|minutes?)\b/i;
 const HOUR_UNIT = /^(?:hrs?|hours?|h)$/i;
 const TOTAL_LABEL = /\b(?:total|gesamt)\b/i;
-const PREP_LABEL = /\b(?:prep|zubereitung|pr[eé]paration)\b/i;
 
 function parseNumber(raw) {
   return Number(String(raw).replace(',', '.'));
@@ -166,65 +162,4 @@ export function recipeSummary(recipe) {
     totalTimeLabel: formatTotalTime(totalTime),
     difficulty,
   };
-}
-
-const summaryCache = new WeakMap();
-
-export function cachedRecipeSummary(recipe) {
-  const key = recipe?.en || recipe?.de || recipe?.fr;
-  if (!key) return recipeSummary(recipe);
-  let summary = summaryCache.get(key);
-  if (!summary) {
-    summary = recipeSummary(recipe);
-    summaryCache.set(key, summary);
-  }
-  return summary;
-}
-
-// Flat hero facts row derived strictly from the recipe's own time stats +
-// computed total time & effort. Yield lives at the scaler; missing facts are
-// omitted rather than shown as placeholders.
-export function recipeFacts(recipe, lang = 'en') {
-  const rt = readingCopyFor(lang);
-  const { text, lang: textLang } = textFor(recipe, lang);
-  const rawStats = Array.isArray(text?.stats) ? text.stats : [];
-  const prepFacts = [];
-  const otherTimeFacts = [];
-
-  for (const stat of rawStats) {
-    if (!stat || !stat.value || TOTAL_LABEL.test(stat.label || '')) continue;
-    if (!parseStatTime(stat.value)) continue;
-    const isPrep = PREP_LABEL.test(stat.label || '');
-    const entry = {
-      key: isPrep ? 'prep' : 'bake',
-      value: stat.value,
-      label: stat.label,
-      lang: textLang,
-    };
-    if (isPrep) prepFacts.push(entry);
-    else otherTimeFacts.push(entry);
-  }
-
-  const { totalTimeLabel, difficulty } = cachedRecipeSummary(recipe);
-  const facts = [...prepFacts, ...otherTimeFacts];
-
-  if (totalTimeLabel) {
-    facts.push({
-      key: 'total',
-      value: totalTimeLabel,
-      label: rt.factTotal,
-      lang,
-    });
-  }
-
-  if (difficulty?.key && rt.difficulty[difficulty.key]) {
-    facts.push({
-      key: 'effort',
-      value: rt.difficulty[difficulty.key],
-      label: rt.factEffort,
-      lang,
-    });
-  }
-
-  return facts;
 }

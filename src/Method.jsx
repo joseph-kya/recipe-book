@@ -1,6 +1,6 @@
 import { memo, useMemo, useSyncExternalStore } from 'react';
 import { CheckIcon, PlayIcon, ResetIcon, TimerIcon } from './ornaments.jsx';
-import { cx, StepProgress, useRecipeText } from './recipeUI.jsx';
+import { ContMark, cx, StepProgress, useRecipeText } from './recipeUI.jsx';
 import { readingCopyFor } from './recipe-reading-i18n.js';
 import {
   MIN_SECONDS,
@@ -323,11 +323,10 @@ function allStepIndices(steps) {
   return indices;
 }
 
-export default memo(function Method({ recipe, lang, steps, cont = false, continued = false, measure = false, onStartCooking }) {
+export default memo(function Method({ recipe, lang, steps, cont = false, measure = false, onStartCooking }) {
   const { r, textLang, t } = useRecipeText(recipe, lang);
   const rt = readingCopyFor(lang);
   const doneSteps = useDoneSteps(recipe.slug, measure);
-  const isCont = Boolean(cont || continued);
 
   const shown = useMemo(() => steps || allStepIndices(r.steps), [steps, r.steps]);
   const doneCount = doneSteps.size;
@@ -336,7 +335,7 @@ export default memo(function Method({ recipe, lang, steps, cont = false, continu
     !measure && doneCount > 0 && doneCount < totalSteps
       ? r.steps.findIndex((_, idx) => !doneSteps.has(idx))
       : -1;
-  const normalHead = (measure || !isCont) && (
+  const normalHead = (measure || !cont) && (
     <>
       <div className="ticket-head" data-head="normal">
         <h2 className="ticket-title" lang={textLang}>
@@ -369,13 +368,27 @@ export default memo(function Method({ recipe, lang, steps, cont = false, continu
       </div>
     </>
   );
+  const contHead = (measure || cont) && (
+    <div className="ticket-head ticket-head--cont" data-head="cont">
+      <h2 className="ticket-title ticket-title--cont" lang={textLang}>
+        {r.method_headline}
+        <ContMark t={t} lang={lang} />
+      </h2>
+      <StepProgress className="ticket-progress" doneCount={doneCount} totalSteps={totalSteps} />
+    </div>
+  );
   return (
-    <section
-      className={cx('ticket', isCont && 'ticket--cont')}
-      aria-label={isCont ? `${t.method} ${t.cont}` : t.method}
-      data-card="ticket"
-    >
-      {normalHead}
+    <section className="ticket" aria-label={cont ? `${t.method} ${t.cont}` : t.method} data-card="ticket">
+      {measure ? (
+        <>
+          {normalHead}
+          {contHead}
+        </>
+      ) : cont ? (
+        contHead
+      ) : (
+        normalHead
+      )}
       <ol className="steps" lang={textLang} start={shown[0] + 1}>
         {shown.map((i) => (
           <StepRow

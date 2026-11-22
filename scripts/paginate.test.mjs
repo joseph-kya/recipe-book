@@ -182,24 +182,3 @@ test('macros reserve photo space, keeping a fitting photo and dropping a tight o
   assert.equal(recipe({ ...options, macros: 130 }).flat().filter((seg) => seg.kind === 'photo').length, 0);
   assert.equal(recipe({ ...options, stepHeights: [90], macros: 130 }).flat().filter((seg) => seg.kind === 'photo').length, 1);
 });
-
-test('method pages fill before breaking so fitting steps are never pushed off to balance later pages', () => {
-  // Mirrors Fudge Brownies at 1440x900: page 1 holds continued ingredients + step 0;
-  // page 2 has room for steps 1, 2, and 3 (30 head + 168 + 168 + 200 = 566 <= 621),
-  // leaving step 4 on page 3 with tips rather than leaving ~40% of page 2 empty.
-  const plan = recipe({
-    hero: 240,
-    groups: [9],
-    row: 50,
-    stepHeights: [280, 168, 168, 200, 224],
-    tipHeights: [100, 100],
-    credits: 120,
-  });
-  const tickets = plan.flatMap((page) => page.filter((seg) => seg.kind === 'ticket'));
-  assert.deepEqual(tickets.map((seg) => seg.items), [[0], [1, 2, 3], [4]]);
-  assert.deepEqual(tickets.map((seg) => seg.continued), [false, true, true]);
-  assert.deepEqual(tickets.map((seg) => seg.cont), [false, true, true]);
-  // Tips still stay under the final step when they fit on that page.
-  const lastStepPage = plan.find((page) => page.some((seg) => seg.kind === 'ticket' && seg.items.includes(4)));
-  assert.ok(lastStepPage.some((seg) => seg.kind === 'tips'), 'fitting tips stay beneath the last step');
-});

@@ -8,17 +8,6 @@ export function makeSpring({ response = 0.42, damping = 1 } = {}) {
   return { k, c };
 }
 
-// The named springs of the motion system (docs/DEEP_PASS_VISION.md).
-// response = seconds to (nearly) arrive, damping 1 = no overshoot.
-// Bounce only where a gesture threw something, or for the cover's cupcake.
-export const SPRINGS = {
-  turn: { response: 0.28, damping: 1 }, // page turns from buttons and keys
-  edge: { response: 0.32, damping: 0.86 }, // rubber-band rebound at the first/last page
-  sheet: { response: 0.34, damping: 0.88 }, // a sheet released after a drag (flick = small bounce)
-  snap: { response: 0.3, damping: 1 }, // drag snap-back, step cards in cook mode
-  pop: { response: 0.36, damping: 0.66 }, // playful: cupcake, favourite heart
-};
-
 export function animateSpring({ from, to, velocity = 0, spring, onUpdate, onDone,
   restDelta = 0.004, restSpeed = 0.05 }) {
   let x = from;

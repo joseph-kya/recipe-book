@@ -1,6 +1,6 @@
 /* Settings sheet body sections (src/SettingsSections.jsx).
-   Flat retro diner controls using theme & motion tokens only (except the six
-   colourway swatch fills): no outlines, rings, ribbons, chevrons, glows or shadows. */
+   Flat retro diner controls using theme tokens only (except the six colourway
+   swatch fills): no outlines, rings, ribbons, chevrons, glows or shadows. */
 
 .st-sections {
   display: flex;
@@ -57,7 +57,7 @@
   border-radius: var(--r-pill);
   background: var(--primary);
   transform: translateX(calc(var(--st-seg-index, 0) * 100%));
-  transition: transform var(--dur-small) var(--ease-in-out);
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
   pointer-events: none;
 }
 
@@ -82,8 +82,8 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition:
-    color var(--dur-micro) var(--ease-out),
-    transform var(--press) var(--ease-out);
+    color 180ms var(--ease-out),
+    transform 120ms var(--ease-out);
 }
 
 .st-seg-btn[aria-checked='true'] {
@@ -91,11 +91,10 @@
 }
 
 .st-seg-btn:active {
-  transform: scale(var(--press-scale));
-  transition-duration: var(--dur-press);
+  transform: scale(0.97);
 }
 
-/* ---------- Colourway swatches (all flat, zero rings) ---------- */
+/* ---------- Colourway swatches ---------- */
 
 .st-colours {
   display: flex;
@@ -125,7 +124,7 @@
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: transform var(--press) var(--ease-out);
+  transition: transform 120ms var(--ease-out);
 }
 
 .st-swatch-fill {
@@ -144,8 +143,7 @@
 }
 
 .st-swatch:active {
-  transform: scale(var(--press-scale));
-  transition-duration: var(--dur-press);
+  transform: scale(0.97);
 }
 
 .st-theme-name {
@@ -175,12 +173,11 @@
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: transform var(--press) var(--ease-out);
+  transition: transform 120ms var(--ease-out);
 }
 
 .st-switch-row:active {
-  transform: scale(var(--press-scale));
-  transition-duration: var(--dur-press);
+  transform: scale(0.97);
 }
 
 .st-switch-copy {
@@ -203,7 +200,7 @@
   padding: 0.25rem;
   border-radius: var(--r-pill);
   background: var(--card);
-  transition: background-color var(--dur-micro) var(--ease-out);
+  transition: background-color 180ms ease;
 }
 
 .st-switch-row[aria-checked='true'] .st-switch {
@@ -217,8 +214,8 @@
   background: var(--paper);
   transform: translateX(0);
   transition:
-    transform var(--dur-micro) var(--ease-out),
-    background-color var(--dur-micro) var(--ease-out);
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 180ms ease;
 }
 
 .st-switch-row[aria-checked='true'] .st-switch-knob {
@@ -252,15 +249,14 @@ html[data-theme='ink'] .st-switch-row[aria-checked='false'] .st-switch-knob {
   color: var(--ink);
   font-weight: 800;
   transition:
-    background-color var(--press) var(--ease-out),
-    color var(--press) var(--ease-out),
-    transform var(--press) var(--ease-out);
+    background-color 140ms var(--ease-out),
+    color 140ms var(--ease-out),
+    transform 120ms var(--ease-out);
 }
 
 .sync-entry--settings .sync-btn:active,
 .fb-entry--settings .sync-btn:active {
-  transform: scale(var(--press-scale));
-  transition-duration: var(--dur-press);
+  transform: scale(0.97);
 }
 
 /* ---------- This device: two-step inline confirm ---------- */
@@ -292,9 +288,9 @@ html[data-theme='ink'] .st-switch-row[aria-checked='false'] .st-switch-knob {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition:
-    background-color var(--press) var(--ease-out),
-    color var(--press) var(--ease-out),
-    transform var(--press) var(--ease-out);
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 120ms var(--ease-out);
 }
 
 .st-clear-btn--armed {
@@ -303,8 +299,7 @@ html[data-theme='ink'] .st-switch-row[aria-checked='false'] .st-switch-knob {
 }
 
 .st-clear-btn:active {
-  transform: scale(var(--press-scale));
-  transition-duration: var(--dur-press);
+  transform: scale(0.97);
 }
 
 .st-clear-cancel {
@@ -325,14 +320,13 @@ html[data-theme='ink'] .st-switch-row[aria-checked='false'] .st-switch-knob {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition:
-    background-color var(--press) var(--ease-out),
-    color var(--press) var(--ease-out),
-    transform var(--press) var(--ease-out);
+    background-color 140ms var(--ease-out),
+    color 140ms var(--ease-out),
+    transform 120ms var(--ease-out);
 }
 
 .st-clear-cancel:active {
-  transform: scale(var(--press-scale));
-  transition-duration: var(--dur-press);
+  transform: scale(0.97);
 }
 
 .st-clear-hint:empty {
@@ -361,8 +355,7 @@ html[data-theme='ink'] .st-switch-row[aria-checked='false'] .st-switch-knob {
     transform: scale(1.05);
   }
   .st-swatch:active {
-    transform: scale(var(--press-scale));
-    transition-duration: var(--dur-press);
+    transform: scale(0.97);
   }
   .sync-entry--settings .sync-btn:hover,
   .fb-entry--settings .sync-btn:hover {
@@ -388,7 +381,7 @@ html[data-theme='ink'] .st-switch-row[aria-checked='false'] .st-switch-knob {
     transition: none;
   }
   .st-seg-btn {
-    transition: color 140ms var(--ease-out);
+    transition: color 180ms var(--ease-out);
   }
   .st-swatch {
     transition: none;
@@ -396,15 +389,20 @@ html[data-theme='ink'] .st-switch-row[aria-checked='false'] .st-switch-knob {
   .st-switch-row {
     transition: none;
   }
-  .st-switch {
-    transition: background-color 140ms var(--ease-out);
-  }
   .st-switch-knob {
-    transition: background-color 140ms var(--ease-out);
+    transition: background-color 180ms ease;
   }
   .sync-entry--settings .sync-btn,
-  .fb-entry--settings .sync-btn,
-  .st-clear-btn,
+  .fb-entry--settings .sync-btn {
+    transition:
+      background-color 140ms var(--ease-out),
+      color 140ms var(--ease-out);
+  }
+  .st-clear-btn {
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+  }
   .st-clear-cancel {
     transition:
       background-color 140ms var(--ease-out),

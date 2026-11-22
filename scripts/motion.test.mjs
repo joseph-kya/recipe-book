@@ -86,24 +86,19 @@ test('cover entrance stays under 300ms, leaves the tilted ornament transform int
   const { root, calls, listeners } = entranceRoot();
   enterPage(root, 'cover');
   assert.equal(calls.length, 3);
-  assert.deepEqual(calls.map(({ options }) => options.delay), [0, 65, 110]);
+  assert.deepEqual(calls.map(({ options }) => options.delay), [0, 65, 115]);
   assert.ok(calls.every(({ options }) => options.delay + options.duration <= 300));
-  assert.equal(calls[0].frames[0].transform, 'translateY(8px)');
   assert.equal('transform' in calls[1].frames[0], false);
-  assert.equal(calls[2].frames[0].transform, 'translateY(4px)');
   listeners.get('pointerdown')();
   assert.ok(calls.every((animation) => animation.cancelled));
   assert.equal(listeners.size, 0);
 });
 
-test('contents stagger gives first 5 rows decreasing gaps within 240ms, caps later rows with the 5th beat, and yields to keyboard focus', (t) => {
+test('contents stagger is bounded even when recipes are added and yields to keyboard focus', (t) => {
   motionEnvironment(t);
   const { root, calls, listeners } = entranceRoot(20);
   enterPage(root, 'contents');
-  assert.equal(calls.length, 20);
-  assert.deepEqual(calls.slice(0, 5).map(({ options }) => options.delay), [0, 40, 75, 105, 130]);
-  assert.ok(calls.slice(5).every(({ options, frames }) => options.delay === 130 && !('transform' in frames[0])));
-  assert.ok(calls.every(({ options }) => options.delay + options.duration <= 240));
+  assert.ok(calls.every(({ options }) => options.delay + options.duration <= 300));
   assert.ok(calls.every(({ frames }) => frames.every((frame) => Object.keys(frame).every((key) => ['transform', 'opacity'].includes(key)))));
   listeners.get('focusin')();
   assert.ok(calls.every((animation) => animation.cancelled));

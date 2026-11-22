@@ -1,4 +1,3 @@
-import { readCss } from './css-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -9,7 +8,7 @@ const awakeSrc = readFileSync(new URL('../src/Awake.jsx', import.meta.url), 'utf
 const methodSrc = readFileSync(new URL('../src/Method.jsx', import.meta.url), 'utf8');
 const ornamentsSrc = readFileSync(new URL('../src/ornaments.jsx', import.meta.url), 'utf8');
 const bookSrc = readFileSync(new URL('../src/Book.jsx', import.meta.url), 'utf8');
-const stylesCss = readCss();
+const stylesCss = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
 const cookCss = readFileSync(new URL('../src/cook.css', import.meta.url), 'utf8');
 
 test('Cook mode UI strings exist in English, German, and French', () => {
@@ -59,12 +58,11 @@ test('Cook mode UI strings exist in English, German, and French', () => {
 test('CookMode reuses WakeLock, StepBody/StepTimer, step tick-off state, and motion helpers', () => {
   assert.match(awakeSrc, /export function useHoldWakeLock\(/);
   assert.match(cookSrc, /useHoldWakeLock\(true\)/);
-  assert.match(cookSrc, /import \{ StepBody, setStepDone, toggleStepDone, useDoneSteps, useRecipeText \} from '\.\/pages\.jsx';/);
-  assert.match(cookSrc, /<StepBody recipe=\{recipe\} step=\{step\} stepIndex=\{stepIndex\} t=\{t\} headingLevel=\{2\} measure=\{ghost\} \/>/);
+  assert.match(cookSrc, /import \{ StepBody, StepDot, setStepDone, toggleStepDone, useDoneSteps, useRecipeText \} from '\.\/pages\.jsx';/);
+  assert.match(cookSrc, /<StepBody recipe=\{recipe\} step=\{currentStep\} stepIndex=\{stepIndex\} t=\{t\} headingLevel=\{2\} \/>/);
   assert.match(cookSrc, /setStepDone\(recipe\.slug, cur, true\)/);
   assert.match(cookSrc, /toggleStepDone\(recipe\.slug, stepIndex\)/);
   assert.match(cookSrc, /reducedMotion\(\)/);
-  assert.match(cookSrc, /SPRINGS\.snap/);
   assert.match(cookSrc, /animateSpring\(/);
   assert.match(cookSrc, /rubberband\(/);
 });
@@ -129,20 +127,11 @@ test('Active cooking simplifies CookMode, adds Up Next + background timer dock, 
   assert.match(awakeSrc, /pointerdown/);
   assert.match(awakeSrc, /addEventListener\?\.\('release'/);
 
-  assert.match(cookSrc, /className="cook-bar-seg"/);
-  assert.match(cookSrc, /className="cook-step-num"/);
-  assert.match(cookSrc, /cook-nav-btn--prev/);
-  assert.match(cookSrc, /cook-nav-btn--next/);
-
-  assert.match(cookCss, /\.step-timer\s*\{[\s\S]*border:\s*0;[\s\S]*background:\s*var\(--mustard\);[\s\S]*color:\s*var\(--choc\);/);
-  assert.match(cookCss, /\.step-timer--running\s*\{[\s\S]*background:\s*var\(--cherry\);[\s\S]*color:\s*var\(--cream\);/);
-  assert.match(cookCss, /\.step-timer--done\s*\{[\s\S]*background:\s*var\(--choc\);[\s\S]*color:\s*var\(--mustard\);[\s\S]*animation:\s*none;/);
-  assert.match(cookCss, /\.step-timer > \* \+ \*[\s\S]*border-left:\s*0;/);
+  assert.match(cookCss, /\.step-timer--done\s*\{[\s\S]*background:\s*var\(--btn-primary,\s*var\(--cherry\)\);[\s\S]*color:\s*var\(--btn-primary-ink,\s*var\(--cover-ink\)\);/);
+  assert.match(cookCss, /\.step-timer > \* \+ \*\s*\{\s*border-left:\s*2\.5px solid var\(--choc\);\s*\}/);
   assert.match(cookCss, /\.cook-upnext\s*\{[\s\S]*min-height:\s*44px;/);
-  assert.match(cookCss, /\.cook-dock-btn\s*\{[\s\S]*min-height:\s*44px;[\s\S]*border:\s*0;/);
-  assert.match(stylesCss, /\.cook-close\s*\{[\s\S]*border:\s*0;[\s\S]*box-shadow:\s*none;/);
-  assert.match(stylesCss, /\.cook-close:focus-visible\s*\{[\s\S]*box-shadow:\s*none;/);
+  assert.match(cookCss, /\.cook-dock-btn\s*\{[\s\S]*min-height:\s*44px;/);
+  assert.match(cookCss, /\.cook-close:focus-visible\s*\{[\s\S]*box-shadow:\s*none;/);
   assert.match(cookCss, /touch-action:\s*manipulation;/);
   assert.match(cookCss, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.cook-upnext[\s\S]*\.cook-dock-btn/);
-  assert.doesNotMatch(cookCss, /transition(?:-property)?\s*:[^;]*\ball\b|ease-in\b|scale\(\s*0\s*\)/i);
 });

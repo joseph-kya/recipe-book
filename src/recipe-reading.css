@@ -1,6 +1,6 @@
 /* Recipe page reading experience: simplified ingredients & steps layout,
-   checklist progress, full-width step header toggle, and current-step focus.
-   Flat retro diner craft, tokenised motion, zero glows/rings/chevrons. */
+   at-a-glance recipe stub, checklist progress, full-width step header toggle,
+   and current-step focus. Flat retro diner craft, zero glows/rings/chevrons. */
 
 /* ---------- Ingredients: simplified two-row header + progress ---------- */
 
@@ -35,21 +35,34 @@
   flex-shrink: 0;
 }
 
-/* Matches .ticket-progress in Method for one shared flat progress grammar. */
+.menu-head--cont {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+
+.menu-head--cont .menu-title {
+  min-width: 0;
+  margin: 0;
+}
+
+/* Matches .ticket-progress in Method for one shared progress grammar. */
 .menu-progress {
   flex-shrink: 0;
-  padding: var(--sp-1) var(--sp-2);
-  border: 0;
+  padding: 2px 0.55rem;
+  border: 2px solid var(--choc);
   border-radius: var(--r-pill);
   background: var(--cream);
   color: var(--choc);
   font-family: var(--badge);
   font-size: var(--fs-xs);
-  line-height: 1.15;
+  line-height: 1.25;
   font-variant-numeric: tabular-nums;
   transition:
-    background-color var(--dur-micro) var(--ease-out),
-    color var(--dur-micro) var(--ease-out);
+    background-color 140ms var(--ease-out),
+    color 140ms var(--ease-out);
 }
 
 .menu-progress--done {
@@ -61,29 +74,64 @@
 .menu .menu-action-label,
 .menu .menu-action-done {
   transition:
-    opacity var(--dur-micro) var(--ease-out),
-    transform var(--dur-micro) var(--ease-out);
+    opacity 140ms var(--ease-out),
+    transform 160ms var(--ease-out);
 }
 
 .menu .menu-action-done {
-  transform: scale(0.9);
+  transform: scale(0.85);
 }
 
 .menu .menu-action-btn.is-copied .menu-action-label {
-  transform: scale(0.9);
+  transform: scale(0.85);
 }
 
 .menu .menu-action-btn.is-copied .menu-action-done {
   transform: scale(1);
 }
 
+/* ---------- At-a-glance recipe summary (quiet inline total time + effort) ---------- */
+
+.recipe-glance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--sp-4);
+  margin: 0;
+  color: var(--choc);
+}
+
+.recipe-glance-cell {
+  min-width: 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.recipe-glance-label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--choc-soft);
+}
+
+.recipe-glance-value {
+  margin: 0;
+  font-family: var(--badge);
+  font-size: var(--fs-s);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--choc);
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- Ingredients: crisp, instant-feedback rows ---------- */
 
 .menu .ing-btn {
-  width: calc(100% + var(--sp-3));
-  margin-inline: calc(var(--sp-3) / -2);
-  padding: var(--sp-2) calc(var(--sp-3) / 2);
-  transition: background-color var(--dur-micro) var(--ease-out);
+  width: calc(100% + 0.75rem);
+  margin-inline: -0.375rem;
+  padding: var(--sp-2) 0.375rem;
+  transition: background-color 110ms var(--ease-out);
 }
 
 .menu .ing-btn:active {
@@ -92,16 +140,16 @@
 
 .menu .ing-tick {
   transition:
-    background-color var(--dur-micro) var(--ease-out),
-    border-color var(--dur-micro) var(--ease-out),
-    transform var(--press) var(--ease-out);
+    background-color 130ms var(--ease-out),
+    border-color 130ms var(--ease-out),
+    transform 100ms var(--ease-out);
 }
 
 .menu .ing-tick-svg {
-  transform: scale(0.9);
+  transform: scale(0.85);
   transition:
-    opacity var(--dur-micro) var(--ease-out),
-    transform var(--dur-micro) var(--ease-out);
+    opacity 120ms var(--ease-out),
+    transform 150ms var(--ease-out);
 }
 
 .menu .ing--got .ing-tick-svg {
@@ -109,8 +157,7 @@
 }
 
 .menu .ing-btn:active .ing-tick {
-  transform: scale(var(--press-scale));
-  transition-duration: var(--dur-press);
+  transform: scale(0.92);
 }
 
 /* ---------- Method: equipment note, step dividers, full-width toggle & focus ---------- */
@@ -126,22 +173,18 @@
   color: var(--choc);
 }
 
-.ticket .cook-reset-btn {
-  background: color-mix(in srgb, var(--ink) 8%, var(--paper));
-}
-
 .ticket .step {
   display: grid;
   grid-template-columns: 2.75rem minmax(0, 1fr);
   column-gap: var(--sp-3);
   row-gap: var(--sp-1);
-  padding: var(--sp-3) var(--sp-2);
+  padding: var(--sp-3) var(--sp-2) var(--sp-3) var(--sp-2);
   margin-inline: calc((var(--sp-2) + 3px) * -1) calc(var(--sp-2) * -1);
   border-left: 3px solid transparent;
   border-radius: 0 var(--r-s) var(--r-s) 0;
   transition:
-    background-color var(--dur-micro) var(--ease-out),
-    border-left-color var(--dur-micro) var(--ease-out);
+    background-color 160ms var(--ease-out),
+    border-left-color 160ms var(--ease-out);
 }
 
 .ticket .step:first-child {
@@ -149,7 +192,7 @@
 }
 
 .ticket .step + .step {
-  border-top: 2px dotted color-mix(in srgb, var(--ink) 32%, transparent);
+  border-top: 2px dotted color-mix(in srgb, var(--ink) 38%, transparent);
 }
 
 /* Current (first remaining undone) step spotlight once cooking starts. */
@@ -161,6 +204,7 @@
 .ticket .step--current .step-dot {
   background: var(--primary);
   color: var(--on-primary, var(--cream));
+  border-color: var(--choc);
 }
 
 .ticket .step-head {
@@ -186,7 +230,7 @@
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color var(--dur-micro) var(--ease-out);
+  transition: background-color 110ms var(--ease-out);
 }
 
 .ticket .step-head-btn:active {
@@ -196,25 +240,24 @@
 .ticket .step-head-btn .step-dot {
   pointer-events: none;
   transition:
-    transform var(--press) var(--ease-out),
-    background-color var(--dur-micro) var(--ease-out),
-    color var(--dur-micro) var(--ease-out);
+    transform 100ms var(--ease-out),
+    background-color 140ms var(--ease-out),
+    color 140ms var(--ease-out);
 }
 
 .ticket .step-head-btn:active .step-dot {
-  transform: scale(var(--press-scale));
-  transition-duration: var(--dur-press);
+  transform: scale(0.93);
 }
 
 .ticket .step-head-btn .step-num,
 .ticket .step-head-btn .step-check {
   transition:
-    opacity var(--dur-micro) var(--ease-out),
-    transform var(--dur-micro) var(--ease-out);
+    opacity 120ms var(--ease-out),
+    transform 150ms var(--ease-out);
 }
 
 .ticket .step-head-btn .step-check {
-  transform: scale(0.9);
+  transform: scale(0.85);
 }
 
 .ticket .step--done .step-head-btn .step-check {
@@ -222,7 +265,7 @@
 }
 
 .ticket .step--done .step-body {
-  opacity: var(--got-opacity, 0.55);
+  opacity: var(--got-opacity, 0.85);
 }
 
 .ticket .step--done .step-body .cue {
@@ -255,22 +298,23 @@
   .ticket .step-head-btn:hover {
     background: color-mix(in srgb, var(--ink) 4%, transparent);
   }
-  .ticket .cook-reset-btn:not(:disabled):hover {
-    background: color-mix(in srgb, var(--ink) 14%, var(--paper));
-  }
 }
 
 /* ---------- Wide desktop spreads (keep pagination tight & balanced) ---------- */
 
 .book--wide .menu .menu-head {
-  gap: var(--sp-2);
+  gap: 0.375rem;
   margin-bottom: var(--sp-2);
 }
 
+.book--wide .recipe-glance-value {
+  font-size: var(--fs-xs);
+}
+
 .book--wide .menu .ing-btn {
-  width: calc(100% + var(--sp-2));
-  margin-inline: calc(var(--sp-1) * -1);
-  padding: var(--sp-1) var(--sp-1);
+  width: calc(100% + 0.5rem);
+  margin-inline: -0.25rem;
+  padding: 5px 0.25rem;
 }
 
 .book--wide .ticket .equipment {
@@ -289,15 +333,15 @@
 
 @media (max-height: 820px) {
   .book--wide .menu .menu-head {
-    gap: var(--sp-1);
+    gap: 0.25rem;
     margin-bottom: var(--sp-1);
   }
   .book--wide .menu .ing-btn {
-    padding: 3px var(--sp-1);
+    padding: 3px 0.25rem;
   }
   .book--wide .ticket .step {
-    padding-top: var(--sp-1);
-    padding-bottom: var(--sp-1);
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
   }
   .book--wide .ticket .step-body .cue {
     margin-top: var(--sp-1);
@@ -318,11 +362,7 @@
   .ticket .step-head-btn .step-dot,
   .ticket .step-head-btn .step-num,
   .ticket .step-head-btn .step-check {
-    transition:
-      opacity 120ms var(--ease-out),
-      background-color 120ms var(--ease-out),
-      border-color 120ms var(--ease-out),
-      color 120ms var(--ease-out);
+    transition: none;
   }
   .menu .menu-action-done,
   .menu .menu-action-btn.is-copied .menu-action-label,

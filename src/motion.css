@@ -3,7 +3,6 @@
    isolation on weak GPUs during 3D page turns. */
 :root {
   view-transition-name: none;
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 :root.is-vt .book:not(.measure) {
@@ -23,7 +22,7 @@
   width: 100%;
   height: 100%;
   mix-blend-mode: normal;
-  animation: content-out 180ms var(--ease-out) both;
+  animation: content-out var(--dur-exit) var(--ease-out) both;
 }
 
 ::view-transition-new(recipe-content) {
@@ -38,33 +37,36 @@
   from { opacity: 0; }
 }
 
-.controls button:not(:disabled):not(.ctl--toggle):not(.ctl--awake),
+.controls button:not(:disabled):not(.ctl--toggle),
 .controls .ctl--contents,
 .book .toc-link,
 .book [role='group'] > button[aria-pressed] {
-  transition: transform 160ms var(--ease-out);
+  transition: transform var(--press) var(--ease-out);
 }
 
 .controls .ctl--turn {
-  transition: transform 160ms var(--ease-out), opacity 200ms var(--ease-out);
+  transition:
+    transform var(--press) var(--ease-out),
+    opacity var(--dur-small) var(--ease-out),
+    background-color var(--press) var(--ease-out);
 }
 
-.controls button:not(:disabled):not(.ctl--toggle):not(.ctl--awake):active,
+.controls button:not(:disabled):not(.ctl--toggle):active,
 .controls .ctl--contents:active,
 .book [role='group'] > button[aria-pressed]:active {
-  transform: scale(0.96);
-  transition-duration: 90ms;
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
 }
 
 .book .toc-link:active {
   transform: scale(0.985);
-  transition-duration: 90ms;
+  transition-duration: var(--dur-press);
 }
 
 .controls--narrow {
   transition:
-    transform 240ms var(--ease-drawer),
-    opacity 150ms var(--ease-out);
+    transform var(--dur-bar) var(--ease-drawer),
+    opacity var(--dur-reduce) var(--ease-out);
 }
 
 /* Contain each face to its viewport box so 3D turns and shade opacity updates
@@ -147,6 +149,10 @@
   ::view-transition-old(recipe-content),
   ::view-transition-new(recipe-content) { animation: none; }
 
+  .face--fading {
+    animation-duration: var(--dur-reduce);
+  }
+
   .scaler-indicator,
   .scaler-label-active,
   .book .btn,
@@ -156,8 +162,6 @@
   .ctl-flip,
   .ctl-flip-box,
   .ctl--toggle,
-  .ctl--awake,
-  .ctl--awake .ctl-icon,
   .book .toc-link,
   .book .toc-no,
   .book .toc-text,
@@ -169,16 +173,18 @@
   .cover-cupcake-btn:is(:active, :hover),
   .controls button:not(:disabled):is(:active, :hover),
   .controls .ctl--contents:active,
-  .ctl--awake[aria-pressed='true'] .ctl-icon,
-  .ctl--awake[aria-pressed='true'] .ctl-flip--in .ctl-icon,
-  .ctl--awake .ctl-flip--out .ctl-icon--tilted,
   .book .toc-link:is(:active, :hover),
   .book .toc-link:is(:active, :hover) :is(.toc-no, .toc-text),
   .book [role='group'] > button[aria-pressed]:active,
   .scaler-chip:active,
   .scaler-step:active:not(:disabled) { transform: none; }
 
-  .controls--narrow { transition: opacity 150ms var(--ease-out); }
+  .controls--narrow { transition: opacity var(--dur-reduce) var(--ease-out); }
+  .controls--narrow.controls--away {
+    transform: none;
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 
 /* The control bar is its own layer during a text swap: it never ghosts. */
@@ -206,7 +212,7 @@
     box-shadow: 4px 4px 0 var(--shadow);
   }
 }
-@media (max-width: 359px) {
+@media (max-width: 319px) {
   ::view-transition-group(book-controls) {
     border-radius: var(--r-l);
   }

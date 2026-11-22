@@ -531,12 +531,13 @@ for (const vp of VIEWPORTS) {
           await dialog.waitFor({ state: 'visible' });
           assert.equal(await dialog.getByRole('radio', { name: 'Blue plate', exact: true }).getAttribute('aria-checked'), 'true');
 
-          // The keep-awake switch and the bar's sun are one setting.
+          // Keep-awake lives in Settings only (the bar no longer carries a sun toggle).
+          assert.equal(await page.locator('.ctl--awake').count(), 0);
           const awake = dialog.getByRole('switch');
           if (await awake.count()) {
             await awake.click();
             assert.equal(await awake.getAttribute('aria-checked'), 'true');
-            assert.equal(await page.locator('.ctl--awake').getAttribute('aria-pressed'), 'true');
+            assert.equal(await page.evaluate(() => localStorage.getItem('recipe-book:awake')), '1');
           }
 
           // First tap only arms; the second clears and reloads to defaults.

@@ -95,8 +95,23 @@
   --hand: 'Kalam', 'Kalam Fallback', cursive;
   --body: 'Nunito', 'Nunito Fallback', sans-serif;
 
+  /* ---- motion: the one system (docs/DEEP_PASS_VISION.md, "Motion tokens") ----
+     Curves: enter/exit and responses use --ease-out; things moving across the
+     screen use --ease-in-out; sheets and the phone bar use --ease-drawer.
+     Never ease-in, never transition: all, transform/opacity only. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --press: 160ms;
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 90ms; /* pointer-down squash */
+  --press: 160ms; /* release, hover, colour */
+  --dur-micro: 160ms; /* ticks, toggles, small swaps */
+  --dur-small: 220ms; /* chips, step slides, popovers */
+  --dur-exit: 180ms; /* every exit is shorter than its entrance */
+  --dur-sheet-in: 420ms; /* edge-attached sheet, drawer curve */
+  --dur-sheet-out: 220ms;
+  --stagger: 40ms; /* first-visit lists only, first 5 items, total <= 240ms */
+  --lift: 8px; /* entrance travel for lead elements; support uses 4px */
+  --press-scale: 0.96;
   --rule: 3px;
 
   /* one spacing scale (4px steps) */

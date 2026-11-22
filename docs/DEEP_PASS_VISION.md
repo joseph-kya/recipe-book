@@ -242,3 +242,26 @@ slice's screens. Recipe content (`content/`) is untouched by everyone.
 - Every existing feature still works: swipe/spreads, search, random, scaler,
   PDFs, cook mode + timers, favourites, baked counts, profiles, Google sync,
   feedback/suggest, settings, offline PWA, share.
+
+---
+
+## 7. Integration notes (after the three slices merged)
+
+- **Cascade order matters.** `main.jsx` imports `App.jsx` before `styles.css`,
+  so component sheets (`cook.css`, `recipe-reading.css`, …) come *earlier*
+  than the area sheets (`recipe.css`, …). `recipe.css` still drew the old
+  ringed timer and won; it now keeps only the timer's structure and
+  `cook.css` owns its look.
+- **Checkbox squares keep their stroke.** They are the glyph that says a row
+  is tickable; a fill-only square on mint would fall to ~1.3:1 (non-text
+  contrast needs 3:1). Not decoration, so the no-rings rule does not apply.
+- **Photo pages no longer overflow.** The closing page's photo was sized from
+  the normal page's fill ratio and came out ~14px too tall, squashing the top
+  checker strip (also on `main`). The room estimate now reserves both strips,
+  and `.checkers` never shrinks.
+- **Facts row wraps whole facts.** Long German/French ranges ("1–2 h + 30–60
+  min") drop to a second line intact instead of breaking mid-value; values
+  share one top line.
+- **Phone bar** spaces its middle controls evenly between the turn discs.
+- **Cook mode** anchors the step to the top so Next never moves the text to a
+  new height.

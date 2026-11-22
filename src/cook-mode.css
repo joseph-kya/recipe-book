@@ -196,12 +196,15 @@
 }
 
 .cook-pane-inner {
-  margin-block: auto;
-  padding-block: var(--sp-2);
+  /* Anchored to the top, not centred: each step starts where your eye
+     already is, so Next never makes the text jump to a new height. */
+  margin-block: 0 auto;
+  padding-block: clamp(var(--sp-4), 5vh, var(--sp-7)) var(--sp-2);
   max-width: 60ch;
 }
 
 .cook-pane-inner--done {
+  margin-block: auto;
   margin-inline: auto;
   display: flex;
   flex-direction: column;

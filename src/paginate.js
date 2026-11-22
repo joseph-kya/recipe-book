@@ -679,6 +679,7 @@ export function paginate(root) {
     fontsAfter === fontsBefore &&
     (typeof document === 'undefined' || !document.fonts || document.fonts.status === 'loaded');
   const photoMax = Math.round(pageHeight * 0.42);
+  const CHECKER_H = 14;
   for (let idx = 0; idx < pending.length; idx++) {
     const { slug, cacheKey } = pending[idx];
     const best = bestList[idx];
@@ -693,7 +694,10 @@ export function paginate(root) {
       if (probeInfo.facing) {
         pages = [...pages, [{ kind: 'photo', h: photoMax }]];
       } else {
-        const room = (1 - best.used[last]) * pageHeight - 12 - photoChromes[idx];
+        // A closing page is composed with wider gaps than the fill ratio
+        // assumes; reserve the strip's height too so the photo never pushes
+        // the page past its edge (that squashed the top checkers).
+        const room = (1 - best.used[last]) * pageHeight - 12 - CHECKER_H * 2 - photoChromes[idx];
         if (room >= PHOTO_MIN) {
           const h = Math.floor(Math.min(photoMax, room));
           pages = [

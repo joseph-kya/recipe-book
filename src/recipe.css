@@ -48,18 +48,23 @@
 /* Flat hero facts row: Prep, Bake, Total, Effort — Lilita value over Kalam label. */
 .facts {
   clear: both;
-  display: grid;
-  grid-template-columns: repeat(var(--fact-cols, 4), minmax(0, auto));
+  /* Whole facts wrap, values never split: short recipes sit on one line of
+     four, long ranges (DE/FR proving times) fall to a second line intact. */
+  display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   column-gap: var(--sp-3);
-  row-gap: var(--sp-2);
+  row-gap: var(--sp-3);
   margin: var(--sp-3) 0 0;
 }
 
 .fact {
-  min-width: 0;
+  /* as wide as its value; the label wraps under it */
+  width: min-content;
+  max-width: 100%;
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end; /* values share one top line */
   gap: 2px;
 }
 
@@ -71,22 +76,16 @@
   line-height: 1.15;
   color: var(--choc);
   font-variant-numeric: tabular-nums;
-  overflow-wrap: break-word;
+  white-space: nowrap;
 }
 
 .fact-label {
+  min-width: 5em;
   font-family: var(--hand);
   font-size: var(--fs-xs);
   line-height: 1.15;
   color: var(--cue);
   overflow-wrap: break-word;
-}
-
-@media (max-width: 359px) {
-  .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    justify-content: stretch;
-  }
 }
 
 .intro {
@@ -853,9 +852,7 @@
   min-height: 2.75rem;
   margin-top: var(--sp-2);
   border-radius: var(--r-pill);
-  border: 2.5px solid var(--choc);
-  background: var(--cream);
-  color: var(--choc);
+  /* look (fill, states, motion) lives in cook.css */
   font-family: var(--badge);
   font-size: var(--fs-m);
   font-variant-numeric: tabular-nums;
@@ -876,7 +873,6 @@
   font: inherit;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: transform var(--press) var(--ease-out);
 }
 
 .step-timer-main {
@@ -890,56 +886,16 @@
   line-height: 1;
 }
 
-.step-timer-adj:first-child {
-  border-right: 2.5px solid currentColor;
-}
-
-.step-timer-adj:last-child {
-  border-left: 2.5px solid currentColor;
-}
 
 .step-timer-adj:disabled {
   opacity: 0.35;
   cursor: default;
 }
 
-.step-timer-main:active,
-.step-timer-adj:active:not(:disabled) {
-  transform: scale(0.92);
-}
-
 .step-timer-icon {
   width: 1.25rem;
   height: 1.25rem;
   flex-shrink: 0;
-}
-
-.step-timer--paused {
-  background: var(--paper);
-}
-
-.step-timer--running {
-  background: var(--mustard);
-}
-
-.step-timer--done {
-  background: var(--cherry);
-  color: var(--on-primary, var(--cherry-ink));
-  border-color: var(--cherry);
-  animation: timer-nudge 900ms var(--ease-out) 3;
-}
-
-@keyframes timer-nudge {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  30% {
-    transform: translateY(-4px);
-  }
-  60% {
-    transform: translateY(0);
-  }
 }
 
 /* ---------- recipe: tips ---------- */
@@ -1093,9 +1049,6 @@
   .step-timer-main:active,
   .step-timer-adj:active {
     transform: none;
-  }
-  .step-timer--done {
-    animation: none;
   }
 }
 

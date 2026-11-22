@@ -244,6 +244,8 @@
 }
 
 .controls--narrow .ctl-middle {
+  flex: 1;
+  justify-content: space-evenly; /* one even rhythm between the two turn discs */
   gap: var(--sp-2);
 }
 

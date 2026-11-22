@@ -506,6 +506,7 @@ button {
    of CPU-rasterized repeating-conic-gradient (identical pixels on every GPU). */
 .checkers {
   height: 14px;
+  flex-shrink: 0; /* a full page must never squash the diner strip */
   --checker-alt: var(--cream);
   background:
     linear-gradient(90deg, var(--checker-alt) 0 7px, var(--c) 7px 14px) 0 0 / 14px 7px repeat-x,

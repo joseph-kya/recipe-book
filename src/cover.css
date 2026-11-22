@@ -1,0 +1,262 @@
+/* ---------- cover: the title, an ornament, Open ---------- */
+.cover {
+  --ring-out: var(--cover-ink);
+  display: flex;
+  flex-direction: column;
+  background: var(--cover);
+  color: var(--cover-ink);
+}
+
+.book--wide .cover {
+  box-shadow: inset 1px 0 0 var(--page-edge, transparent);
+}
+
+.cover .checkers {
+  --c: var(--cover-checker);
+  --checker-alt: var(--cover-checker-alt);
+  flex: none;
+}
+
+.cover .checkers--bottom {
+  position: static;
+}
+
+.cover-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-5);
+  padding: var(--sp-6) var(--sp-5) calc(var(--bar-clear) + var(--sp-4) + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+/* Wide cover scales with the page height so it never outgrows a short book page. */
+.book--wide .cover-inner {
+  gap: calc(var(--ph) * 0.045);
+  padding: var(--sp-6) var(--sp-6) var(--sp-7);
+}
+
+.cover-title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3rem, 15vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  color: var(--cover-ink);
+  text-shadow: 4px 4px 0 var(--cover-title-shadow);
+}
+
+.book--wide .cover-title {
+  font-size: min(calc(var(--pw) * 0.135), calc(var(--ph) * 0.1));
+}
+
+.cover-title > span {
+  display: block;
+}
+
+/* Phone: one word per line, so EN sets as 4 lines and DE as 3, never a ragged break. */
+.book--narrow .cover-title .w {
+  display: block;
+}
+
+/* "Rezeptbuch" is the longest word: keep it inside the margins down to 320px. */
+:lang(de) .book--narrow .cover-title {
+  font-size: min(13.5vw, 4.75rem);
+}
+
+.cover-cupcake-stage {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.cover-cupcake-btn {
+  --ring-in: var(--shadow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: var(--sp-1);
+  border: 0;
+  border-radius: var(--r-l);
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform var(--press) var(--ease-out);
+}
+
+.cover-cupcake-btn:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cover-cupcake-btn:hover {
+    transform: scale(1.04);
+  }
+  .cover-cupcake-btn:active {
+    transform: scale(var(--press-scale));
+    transition-duration: var(--dur-press);
+  }
+}
+
+.cover-cupcake-spin {
+  display: block;
+}
+
+.cover-cupcake {
+  width: 6.5rem;
+  transform: rotate(-8deg);
+}
+
+.book--wide .cover-cupcake {
+  width: calc(var(--ph) * 0.14);
+}
+
+.cover-cupcake .cupcake-cup {
+  fill: var(--cover-cupcake-cup, var(--mustard));
+}
+
+/* A bite squishes the cupcake; the last bite pops crumbs; a fresh one springs back. Flat, no extras. */
+.cover-cupcake--bitten {
+  animation: cupcake-chomp var(--dur-small) var(--ease-out);
+}
+.cover-cupcake--gone {
+  opacity: 0;
+  transform: rotate(-8deg) scale(0.9);
+}
+.cover-cupcake--fresh {
+  animation: cupcake-fresh var(--dur-sheet-in) var(--ease-out);
+}
+.cover-cupcake-celebrate {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cover-crumbs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cover-crumb {
+  transform-origin: 50% 50%;
+  animation: cupcake-crumb-pop 920ms var(--ease-out) both;
+}
+.cover-cupcake-gone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max-content;
+  max-width: min(17rem, 78vw);
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: var(--fs-l);
+  line-height: 1.05;
+  color: var(--cover-ink);
+  text-align: center;
+  text-wrap: balance;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  animation: cupcake-gone-pop 1320ms var(--ease-out) both;
+}
+.cover-cupcake-reply {
+  position: absolute;
+  left: calc(100% + var(--sp-2));
+  top: 0.35rem;
+  width: max-content;
+  max-width: min(10.5rem, calc(50vw - 4.25rem));
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: var(--fs-s);
+  line-height: 1.1;
+  color: var(--cover-ink);
+  text-align: left;
+  text-wrap: balance;
+  pointer-events: none;
+  transform: rotate(-5deg);
+  transform-origin: left center;
+  animation: cupcake-reply-pop 2400ms var(--ease-out) both;
+}
+@keyframes cupcake-chomp {
+  0% { transform: rotate(-8deg) scale(1); }
+  35% { transform: rotate(-12deg) scale(0.9, 1.06); }
+  100% { transform: rotate(-8deg) scale(1); }
+}
+@keyframes cupcake-fresh {
+  0% { opacity: 0; transform: rotate(-12deg) scale(0.9); }
+  55% { opacity: 1; transform: rotate(-5deg) scale(1.08); }
+  80% { transform: rotate(-9deg) scale(0.98); }
+  100% { opacity: 1; transform: rotate(-8deg) scale(1); }
+}
+@keyframes cupcake-crumb-pop {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.9) rotate(0deg); }
+  20% { opacity: 1; transform: translate(calc(var(--dx) * 0.55), calc(var(--dy) * 0.55)) scale(1.1) rotate(calc(var(--rot) * 0.5)); }
+  70% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot)); }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * 1.12), calc(var(--dy) * 1.12)) scale(0.9) rotate(var(--rot)); }
+}
+@keyframes cupcake-gone-pop {
+  0% { opacity: 0; transform: translate(-50%, -44%) rotate(-4deg) scale(0.9); }
+  16% { opacity: 1; transform: translate(-50%, -52%) rotate(-4deg) scale(1.06); }
+  28%, 85% { opacity: 1; transform: translate(-50%, -50%) rotate(-4deg) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -54%) rotate(-4deg) scale(0.94); }
+}
+@keyframes cupcake-reply-pop {
+  0% { opacity: 0; transform: translate(-4px, 4px) rotate(-5deg) scale(0.9); }
+  10% { opacity: 1; transform: translate(0, 0) rotate(-5deg) scale(1.04); }
+  18%, 85% { opacity: 1; transform: translate(0, 0) rotate(-5deg) scale(1); }
+  100% { opacity: 0; transform: translate(0, -3px) rotate(-5deg) scale(0.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-cupcake-btn {
+    transition: none;
+  }
+  .cover-cupcake-btn:is(:hover, :active) {
+    transform: none;
+  }
+  .cover-cupcake--bitten,
+  .cover-cupcake--fresh,
+  .cover-crumb,
+  .cover-cupcake-gone,
+  .cover-cupcake-reply {
+    animation: none;
+  }
+  .cover-crumb {
+    opacity: 0.9;
+    transform: translate(calc(var(--dx) * 0.72), calc(var(--dy) * 0.72)) rotate(var(--rot));
+  }
+}
+
+/* First-entry motion is owned by the book, so remounts never replay it. */
+.cover-open {
+  display: flex;
+}
+
+/* Compact/short phones (e.g. 320x568): keep the whole cover framed above the bar. */
+@media (max-width: 359px), (max-height: 660px) {
+  .book--narrow .cover-inner {
+    gap: var(--sp-3);
+    padding-top: var(--sp-4);
+  }
+  .book--narrow .cover-title {
+    font-size: clamp(2.15rem, 12vw, 3.4rem);
+  }
+  :lang(de) .book--narrow .cover-title {
+    font-size: clamp(2.05rem, 11vw, 3.15rem);
+  }
+  .book--narrow .cover-cupcake {
+    width: 5.25rem;
+  }
+  .book--narrow .cover-cupcake-reply {
+    left: calc(100% + var(--sp-1));
+    max-width: min(7.5rem, calc(50vw - 3.5rem));
+    font-size: var(--fs-xs);
+  }
+}
+

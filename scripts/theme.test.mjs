@@ -1,3 +1,4 @@
+import { readCss } from './css-source.mjs';
 // Colourways: every text pairing passes WCAG AA, and the CSS carries the
 // same values as src/theme.js. Run: node --test scripts/theme.test.mjs
 import test from 'node:test';
@@ -109,7 +110,7 @@ test('cover uses the cupcake button instead of colour-dot swatches', () => {
 test('cover cupcake bites are noticeably big, finish on the last bite, celebrate in Kalam, reply and respawn', () => {
   const ornaments = readFileSync(new URL('../src/ornaments.jsx', import.meta.url), 'utf8');
   const pages = readFileSync(new URL('../src/pages.jsx', import.meta.url), 'utf8');
-  const styles = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
+  const styles = readCss();
 
   const helperMatch = ornaments.match(/function scallopedBite[\s\S]*?\n\}/);
   const bitesMatch = ornaments.match(/export const CUPCAKE_BITES = \[[\s\S]*?\];/);

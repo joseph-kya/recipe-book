@@ -272,11 +272,12 @@ for (const vp of VIEWPORTS) {
         await page.locator('.unit-btn').click();
         await page.waitForFunction(() => document.querySelector('.unit-btn .ctl-flip--in')?.textContent?.trim() === 'cups');
 
-        // Preset portion scale (2x -> 48 squares on Fudge Brownies)
+        // Preset portion scale (2x -> 48 squares on Fudge Brownies; yield lives at the scaler)
         const chip48 = page.locator('.face--rest').getByRole('button', { name: '48', exact: true }).first();
         await chip48.click();
         await page.waitForFunction(() => [...document.querySelectorAll('.face--rest .scaler-chip')].some(el => el.textContent === '4848' && el.getAttribute('aria-pressed') === 'true'));
-        assert.match(await page.locator('.face--rest .stats').textContent(), /48 squares/);
+        assert.notEqual((await firstAmount.textContent()).trim(), cupsAmount);
+        assert.match(await page.locator('.face--rest .scaler-unit').textContent(), /squares/);
         assert.ok(await page.locator('.face--rest .scale-note').isVisible());
 
         // Custom portion scale + reload persistence
@@ -285,16 +286,23 @@ for (const vp of VIEWPORTS) {
         await field.waitFor({ state: 'visible' });
         await field.fill('36');
         await field.press('Enter');
-        await page.waitForFunction(() => document.querySelector('.face--rest .stats')?.textContent?.includes('36'));
+        await page.waitForFunction(
+          (orig) => {
+            const amt = document.querySelector('.face--rest .ing-how-live .ing-amount')?.textContent?.trim();
+            return Boolean(amt && amt !== orig && amt.includes('1½'));
+          },
+          cupsAmount,
+        );
         await page.reload();
         await waitForRest(page);
         assert.equal(await page.locator('.face--rest .scaler-field').inputValue(), '36');
-        assert.match(await page.locator('.face--rest .stats').textContent(), /36 squares/);
+        assert.match((await firstAmount.textContent()).trim(), /1½/);
 
         // Reset back to 1x (24 squares)
         const chip24 = page.locator('.face--rest').getByRole('button', { name: '24', exact: true }).first();
         await chip24.click();
         await page.waitForFunction(() => [...document.querySelectorAll('.face--rest .scaler-chip')].some(el => el.textContent === '2424' && el.getAttribute('aria-pressed') === 'true'));
+        assert.equal((await firstAmount.textContent()).trim(), cupsAmount);
         assert.equal(await page.locator('.face--rest .scale-note').count(), 0);
 
         assert.deepEqual(errors, []);
@@ -302,12 +310,12 @@ for (const vp of VIEWPORTS) {
         await context.close();
       }
 
-      // Fresh DE load on protein-cloud-cheesecake must show ~1 h 15 min (not double-counted ~2 h 10 min)
+      // Fresh DE load on protein-cloud-cheesecake must show ~1 h 15 min in hero facts row (not double-counted ~2 h 10 min)
       const de = await newViewportPage(vp, { lang: 'de' });
       try {
         await de.page.goto(`${baseURL}#/r/protein-cloud-cheesecake`);
         await waitForRest(de.page);
-        const totalTime = (await de.page.locator('.face--rest .recipe-glance-value').first().textContent()).trim();
+        const totalTime = (await de.page.locator('.face--rest .fact[data-fact="total"] .fact-value').first().textContent()).trim();
         assert.equal(totalTime, '~1 h 15 min');
         assert.deepEqual(de.errors, []);
       } finally {
@@ -531,12 +539,13 @@ for (const vp of VIEWPORTS) {
           await dialog.waitFor({ state: 'visible' });
           assert.equal(await dialog.getByRole('radio', { name: 'Blue plate', exact: true }).getAttribute('aria-checked'), 'true');
 
-          // The keep-awake switch and the bar's sun are one setting.
+          // Keep-awake lives in Settings only (the bar no longer carries a sun toggle).
+          assert.equal(await page.locator('.ctl--awake').count(), 0);
           const awake = dialog.getByRole('switch');
           if (await awake.count()) {
             await awake.click();
             assert.equal(await awake.getAttribute('aria-checked'), 'true');
-            assert.equal(await page.locator('.ctl--awake').getAttribute('aria-pressed'), 'true');
+            assert.equal(await page.evaluate(() => localStorage.getItem('recipe-book:awake')), '1');
           }
 
           // First tap only arms; the second clears and reloads to defaults.

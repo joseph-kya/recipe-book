@@ -5,7 +5,8 @@ import { buildSpreads, firstIndexFor, hashForSpread, routeOfHash, spreadMatchesR
 import { paginate } from './paginate.js';
 import { useScales } from './useScale.js';
 import { getDoneSteps, RecipeMeasure, renderFace } from './pages.jsx';
-import { animateSpring, makeSpring, project, rubberband, unRubberband, rubberbandVelocity } from './spring.js';
+import { animateSpring, makeSpring, project, rubberband, SPRINGS, unRubberband, rubberbandVelocity } from './spring.js';
+import { useSyncAwake } from './Awake.jsx';
 import Controls from './Controls.jsx';
 import CookMode from './CookMode.jsx';
 import { PrintRecipe } from './Share.jsx';
@@ -16,14 +17,14 @@ const SettingsSheet = lazy(() => import('./Settings.jsx'));
 
 const WIDE_QUERY = '(min-width: 960px) and (min-height: 560px)';
 const REDUCE_QUERY = '(prefers-reduced-motion: reduce)';
-// A button turn settles in ~260 ms; gesture releases retain their own momentum.
-const TURN_RESPONSE = 0.28;
-const TURN_SPRING = makeSpring({ response: TURN_RESPONSE, damping: 1 });
+// A button turn settles via SPRINGS.turn; gesture releases retain their own momentum.
+const TURN_RESPONSE = SPRINGS.turn.response;
+const TURN_SPRING = makeSpring(SPRINGS.turn);
 // A button turn starts at the spring's natural velocity. From rest a
 // critically damped spring is an S-curve (it creeps first, like ease-in); with
 // v0 = ω·distance it becomes x(t) = 1 − e^(−ωt), a pure ease-out with the same settle.
 const TURN_OMEGA = (2 * Math.PI) / TURN_RESPONSE;
-const EDGE_SPRING = makeSpring({ response: 0.32, damping: 0.86 });
+const EDGE_SPRING = makeSpring(SPRINGS.edge);
 const NARROW_MAX_DEG = 94; // past 90° a phone page is off-screen left and backface-culled
 
 function useMedia(query) {
@@ -96,6 +97,7 @@ function setFaceRole(rec, role, live, force = false) {
 }
 
 export default function Book({ lang, setLang, units, setUnits }) {
+  useSyncAwake();
   const wide = useMedia(WIDE_QUERY);
   const reduce = useMedia(REDUCE_QUERY);
   const { scales } = useScales(); // portion scale: amounts change width, so re-paginate
@@ -269,7 +271,8 @@ export default function Book({ lang, setLang, units, setUnits }) {
     const p = clamp(s.p, 0, 1);
     if (active) {
       const maxDeg = s.wide ? 180 : NARROW_MAX_DEG;
-      const leafShade = (0.36 * Math.sin(Math.PI * p)).toFixed(3);
+      const angleRad = clamp((maxDeg * p * Math.PI) / 180, 0, Math.PI);
+      const leafShade = (0.36 * Math.sin(angleRad)).toFixed(3);
       if (active.front) {
         const tf = `rotateY(${(-maxDeg * p).toFixed(2)}deg)`;
         if (active.front.lastTransform !== tf) {

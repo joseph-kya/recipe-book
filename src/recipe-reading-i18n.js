@@ -6,6 +6,8 @@ export const readingText = {
     glanceLabel: 'At a glance',
     totalTime: 'Total',
     effort: 'Effort',
+    factTotal: 'total',
+    factEffort: 'effort',
     difficulty: {
       easy: 'Easy',
       medium: 'Medium',
@@ -19,6 +21,8 @@ export const readingText = {
     glanceLabel: 'Auf einen Blick',
     totalTime: 'Gesamt',
     effort: 'Aufwand',
+    factTotal: 'gesamt',
+    factEffort: 'Aufwand',
     difficulty: {
       easy: 'Einfach',
       medium: 'Mittel',
@@ -32,6 +36,8 @@ export const readingText = {
     glanceLabel: 'En un coup d’œil',
     totalTime: 'Total',
     effort: 'Niveau',
+    factTotal: 'total',
+    factEffort: 'niveau',
     difficulty: {
       easy: 'Facile',
       medium: 'Moyen',

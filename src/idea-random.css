@@ -1,9 +1,9 @@
-/* Cover "Surprise me" control: flat retro diner pill, 44px touch target, crisp dice shuffle. */
+/* Cover "Surprise me" control: flat tonal pill (no ring), 44px touch target, crisp dice shuffle. */
 
 .book .cover .cover-open {
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--sp-3);
 }
 
 .cover-random {
@@ -16,13 +16,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--sp-2);
   min-width: 2.75rem;
   min-height: 2.75rem;
-  padding: 0 1.125rem;
-  border: 2px solid color-mix(in srgb, var(--cover-ink) 46%, transparent);
+  padding: 0 var(--sp-4);
+  border: 0;
   border-radius: var(--r-pill);
-  background-color: transparent;
+  background-color: color-mix(in srgb, var(--cover-ink) 16%, transparent);
   color: var(--cover-ink);
   font-family: var(--badge);
   font-size: var(--fs-s);
@@ -33,22 +33,19 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition:
-    transform 140ms var(--ease-out),
-    background-color 140ms var(--ease-out),
-    border-color 140ms var(--ease-out);
+    transform var(--press) var(--ease-out),
+    background-color var(--press) var(--ease-out);
 }
 
 .cover-random-btn:active {
-  background-color: color-mix(in srgb, var(--cover-ink) 16%, transparent);
-  border-color: var(--cover-ink);
-  transform: scale(0.96);
-  transition-duration: 55ms;
+  background-color: color-mix(in srgb, var(--cover-ink) 26%, transparent);
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
 }
 
 .cover-random-btn--rolling,
 .cover-random-btn--landed {
-  background-color: color-mix(in srgb, var(--cover-ink) 14%, transparent);
-  border-color: var(--cover-ink);
+  background-color: color-mix(in srgb, var(--cover-ink) 22%, transparent);
 }
 
 .cover-random-die {
@@ -57,21 +54,21 @@
   justify-content: center;
   flex: none;
   transform-origin: 50% 50%;
-  transition: transform 140ms var(--ease-out);
+  transition: transform var(--press) var(--ease-out);
 }
 
 .cover-random-die-svg {
   display: block;
-  width: 1.1875rem;
-  height: 1.1875rem;
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .cover-random-die--rolling {
-  animation: cover-random-tumble 260ms var(--ease-out) both;
+  animation: cover-random-tumble var(--dur-small) var(--ease-out) both;
 }
 
 .cover-random-die--landed {
-  animation: cover-random-land 180ms var(--ease-out) both;
+  animation: cover-random-land var(--dur-exit) var(--ease-out) both;
 }
 
 .cover-random-label {
@@ -81,32 +78,32 @@
 .cover-random-slot {
   position: absolute;
   left: 50%;
-  top: calc(100% + 0.55rem);
+  top: calc(100% + var(--sp-2));
   z-index: 2;
   width: max-content;
-  max-width: min(20rem, calc(100vw - 2rem));
+  max-width: min(20rem, calc(100vw - var(--sp-6)));
   transform: translateX(-50%);
 }
 
 .book--wide .cover .cover-random-slot {
-  max-width: min(20rem, calc(var(--pw) - 2rem));
+  max-width: min(20rem, calc(var(--pw) - var(--sp-6)));
 }
 
 .cover-random-peek {
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
-  gap: 0.4rem;
+  gap: var(--sp-2);
   max-width: 100%;
-  padding: 0.25rem 0.5rem;
+  padding: var(--sp-1) var(--sp-2);
   font-family: var(--hand);
   font-weight: 700;
   font-size: var(--fs-s);
   line-height: 1.15;
   color: var(--cover-ink);
-  opacity: 0.86;
+  opacity: 0.88;
   pointer-events: none;
-  animation: cover-random-peek-in 120ms var(--ease-out) both;
+  animation: cover-random-peek-in var(--dur-micro) var(--ease-out) both;
 }
 
 .cover-random-peek-no {
@@ -128,12 +125,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--sp-2);
   min-width: 2.75rem;
   min-height: 2.75rem;
   max-width: 100%;
-  padding: 0.45rem 0.85rem;
-  border: 2px solid var(--ink);
+  padding: var(--sp-2) var(--sp-3);
+  border: 0;
   border-radius: var(--r-m);
   background-color: var(--paper);
   color: var(--ink);
@@ -143,20 +140,20 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition:
-    transform 140ms var(--ease-out),
-    background-color 140ms var(--ease-out);
-  animation: cover-random-pick-pop 220ms var(--ease-out) both;
+    transform var(--press) var(--ease-out),
+    background-color var(--press) var(--ease-out);
+  animation: cover-random-pick-pop var(--dur-small) var(--ease-out) both;
 }
 
 .cover-random-pick:active {
   background-color: var(--card);
-  transform: scale(0.96);
-  transition-duration: 55ms;
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
 }
 
 .cover-random-pick-no {
   flex: none;
-  padding-right: 0.5rem;
+  padding-right: var(--sp-2);
   border-right: 2px dotted color-mix(in srgb, var(--ink) 28%, transparent);
   font-family: var(--badge);
   font-size: var(--fs-xs);
@@ -178,25 +175,23 @@
 .cover-random-pick-arrow {
   flex: none;
   display: block;
-  width: 0.95rem;
-  height: 0.95rem;
+  width: 1rem;
+  height: 1rem;
   color: var(--primary-ink);
-  transition: transform 140ms var(--ease-out);
+  transition: transform var(--press) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cover-random-btn:hover {
-    background-color: color-mix(in srgb, var(--cover-ink) 11%, transparent);
-    border-color: var(--cover-ink);
+    background-color: color-mix(in srgb, var(--cover-ink) 22%, transparent);
   }
   .cover-random-btn:hover .cover-random-die {
     transform: rotate(-8deg);
   }
   .cover-random-btn:active {
-    background-color: color-mix(in srgb, var(--cover-ink) 16%, transparent);
-    border-color: var(--cover-ink);
-    transform: scale(0.96);
-    transition-duration: 55ms;
+    background-color: color-mix(in srgb, var(--cover-ink) 26%, transparent);
+    transform: scale(var(--press-scale));
+    transition-duration: var(--dur-press);
   }
   .cover-random-pick:hover {
     background-color: var(--card);
@@ -206,8 +201,8 @@
   }
   .cover-random-pick:active {
     background-color: var(--card);
-    transform: scale(0.96);
-    transition-duration: 55ms;
+    transform: scale(var(--press-scale));
+    transition-duration: var(--dur-press);
   }
 }
 
@@ -216,13 +211,13 @@
     transform: translateY(0) rotate(0deg) scale(1);
   }
   24% {
-    transform: translateY(-4px) rotate(-24deg) scale(1.12, 0.92);
+    transform: translateY(-4px) rotate(-24deg) scale(1.1, 0.92);
   }
   56% {
-    transform: translateY(-2px) rotate(185deg) scale(0.94, 1.08);
+    transform: translateY(-2px) rotate(185deg) scale(0.94, 1.06);
   }
   84% {
-    transform: translateY(1px) rotate(370deg) scale(1.06, 0.95);
+    transform: translateY(1px) rotate(370deg) scale(1.04, 0.96);
   }
   100% {
     transform: translateY(0) rotate(360deg) scale(1);
@@ -231,10 +226,10 @@
 
 @keyframes cover-random-land {
   0% {
-    transform: scale(1.14) rotate(-6deg);
+    transform: scale(1.1) rotate(-6deg);
   }
   60% {
-    transform: scale(0.96) rotate(2deg);
+    transform: scale(0.97) rotate(2deg);
   }
   100% {
     transform: scale(1) rotate(0deg);
@@ -255,11 +250,11 @@
 @keyframes cover-random-pick-pop {
   0% {
     opacity: 0;
-    transform: translateY(4px) scale(0.92);
+    transform: translateY(4px) scale(0.94);
   }
   62% {
     opacity: 1;
-    transform: translateY(-1px) scale(1.03);
+    transform: translateY(-1px) scale(1.02);
   }
   100% {
     opacity: 1;
@@ -269,18 +264,18 @@
 
 @media (max-width: 359px), (max-height: 660px) {
   .book--narrow .cover .cover-open {
-    gap: 0.5rem;
+    gap: var(--sp-2);
   }
   .book--narrow .cover .cover-random-slot {
     top: auto;
-    bottom: calc(100% + 0.35rem);
+    bottom: calc(100% + var(--sp-1));
   }
   .book--narrow .cover .cover-random-peek {
     font-size: var(--fs-xs);
   }
   .book--narrow .cover .cover-random-pick {
-    gap: 0.4rem;
-    padding: 0.35rem 0.7rem;
+    gap: var(--sp-2);
+    padding: var(--sp-1) var(--sp-3);
   }
   .book--narrow .cover .cover-random-pick-title {
     font-size: var(--fs-s);
@@ -289,8 +284,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cover-random-btn,
+  .cover-random-pick {
+    transition: background-color 120ms var(--ease-out);
+  }
   .cover-random-die,
-  .cover-random-pick,
   .cover-random-pick-arrow {
     transition: none;
   }

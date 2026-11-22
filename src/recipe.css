@@ -1,0 +1,1054 @@
+/* ---------- recipe: hero ---------- */
+.hero {
+  display: flow-root;
+}
+
+.recipe-title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(var(--fs-2xl), 10.5vw, var(--fs-3xl));
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--cherry);
+  margin-top: var(--sp-1);
+  overflow-wrap: break-word;
+}
+
+.book--wide .recipe-title {
+  font-size: calc(var(--pw) * 0.085);
+}
+
+.recipe-title > .title-line {
+  display: block;
+}
+
+.recipe-title .title-space { display: none; }
+.recipe-title .title-hyphen { display: inline; }
+
+.tagline {
+  font-family: var(--hand);
+  font-size: var(--fs-m);
+  line-height: 1.25;
+  margin-top: var(--sp-1);
+  transform: rotate(-1deg);
+  transform-origin: left center;
+}
+
+.fallback-note {
+  clear: both;
+  margin-top: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border: 0;
+  border-radius: var(--r-m);
+  background: color-mix(in srgb, var(--accent) 24%, var(--paper));
+  font-size: var(--fs-s);
+  font-weight: 700;
+}
+
+/* Flat hero facts row: Prep, Bake, Total, Effort — Lilita value over Kalam label. */
+.facts {
+  clear: both;
+  /* Whole facts wrap, values never split: short recipes sit on one line of
+     four, long ranges (DE/FR proving times) fall to a second line intact. */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--sp-3);
+  row-gap: var(--sp-3);
+  margin: var(--sp-3) 0 0;
+}
+
+.fact {
+  /* as wide as its value; the label wraps under it */
+  width: min-content;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end; /* values share one top line */
+  gap: 2px;
+}
+
+.fact-value {
+  margin: 0;
+  font-family: var(--badge);
+  font-size: var(--fs-m);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--choc);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fact-label {
+  min-width: 5em;
+  font-family: var(--hand);
+  font-size: var(--fs-xs);
+  line-height: 1.15;
+  color: var(--cue);
+  overflow-wrap: break-word;
+}
+
+.intro {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-s);
+  line-height: 1.48;
+  max-width: 34rem;
+}
+
+/* ---------- recipe: the mint menu card (printed object: 2px stroke + hard shadow) ---------- */
+.menu {
+  margin: var(--sp-4) 6px 0 0;
+  padding: var(--sp-4) var(--sp-4) var(--sp-2);
+  background: var(--mint);
+  border: 2px solid var(--choc);
+  border-radius: var(--r-l);
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+
+.menu--cont {
+  padding-top: var(--sp-2);
+}
+
+.menu-title {
+  font-family: var(--badge);
+  font-weight: 400;
+  font-size: var(--fs-2xl);
+  line-height: 1;
+}
+
+.menu-actions {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.book--wide .menu-actions {
+  flex-wrap: nowrap;
+}
+
+.menu-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--cream);
+  color: var(--choc);
+  font-family: var(--badge);
+  font-size: var(--fs-s);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--press) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
+}
+
+.menu-action-btn--clear,
+.menu-action-btn--copy {
+  width: 2.75rem;
+  padding: 0;
+}
+
+.menu-action-btn.is-copied {
+  background: var(--choc);
+  color: var(--cream);
+}
+
+.menu-action-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.menu-action-btn:active:not(:disabled) {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu-action-btn:not(:disabled):not(.is-copied):hover {
+    background: var(--paper);
+  }
+}
+
+.menu-action-box {
+  display: inline-grid;
+  place-items: center;
+}
+
+.menu-action-label,
+.menu-action-done {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+
+.menu-action-done {
+  opacity: 0;
+}
+
+.menu-action-btn.is-copied .menu-action-label {
+  opacity: 0;
+}
+
+.menu-action-btn.is-copied .menu-action-done {
+  opacity: 1;
+}
+
+.menu-action-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.ing-group + .ing-group {
+  margin-top: var(--sp-2);
+}
+
+.ing-group-title {
+  font-family: var(--badge);
+  font-weight: 400;
+  font-size: var(--fs-m);
+  letter-spacing: 0.03em;
+  color: var(--cherry-ink);
+  padding: var(--sp-3) 0 var(--sp-1);
+  border-bottom: var(--rule) solid var(--choc);
+}
+
+/* Name and amount share a line when both fit. A long amount drops to its own
+   right-aligned line instead of breaking into ragged pieces. */
+.ing + .ing {
+  border-top: 2px dotted color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.ing-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--sp-2) 0;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ing-tick {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.15rem;
+  border: 2px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--ground) 55%, transparent);
+  color: var(--cream);
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out),
+    transform var(--press) var(--ease-out);
+}
+
+.ing-tick-svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+
+.ing-btn:active .ing-tick {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ing-btn:hover .ing-tick {
+    border-color: var(--choc);
+  }
+}
+
+.ing-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--sp-3);
+  row-gap: 2px;
+}
+
+.ing-what {
+  flex: 1 1 9rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+
+/* Name: medium ink. Cups: the big cherry number. Metric and note: small footnotes. */
+.ing-name {
+  display: block;
+  font-size: var(--fs-m);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ing-note {
+  display: block;
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+  color: var(--choc-soft);
+}
+
+.ing-how {
+  flex: 0 1 auto;
+  max-width: 100%;
+  margin-left: auto;
+  display: inline-grid;
+  justify-items: end;
+  align-items: start;
+  text-align: right;
+  overflow-wrap: normal;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+
+.ing--got .ing-tick {
+  background: var(--choc);
+  border-color: var(--choc);
+}
+
+.ing--got .ing-tick-svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ing--got .ing-what,
+.ing--got .ing-how {
+  opacity: var(--got-opacity, 0.55);
+}
+
+.ing--got .ing-amount {
+  color: var(--choc-soft);
+}
+
+.ing--got .ing-name {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: color-mix(in srgb, var(--cherry) 70%, transparent);
+}
+
+.ing-how-live,
+.ing-how-sizer {
+  grid-area: 1 / 1;
+}
+
+.ing-how-sizer {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Cups and spoons are the number you read. Metric is the footnote. */
+.ing-amount {
+  display: block;
+  font-family: var(--badge);
+  font-size: var(--fs-l);
+  line-height: 1.2;
+  color: var(--cherry-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.amt-part {
+  white-space: nowrap;
+}
+
+/* ---------- wide cookbook spread ----------
+   The left page holds the header and the whole ingredient card. The card keeps
+   readable type and comfortable rows; the header is compact and the book page
+   tall, so the card fits by using the page height, not by shrinking. */
+
+.book--wide .page-pad {
+  padding: var(--sp-5) var(--sp-6) var(--sp-6);
+}
+
+.book--wide .recipe-title {
+  font-size: min(calc(var(--pw) * 0.066), 2.5rem);
+}
+
+.book--wide .recipe-title > .title-line,
+.book--wide .recipe-title .title-space { display: inline; }
+.book--wide .recipe-title .title-hyphen { display: none; }
+
+.book--wide .tagline {
+  font-size: var(--fs-m);
+  margin-top: var(--sp-1);
+}
+
+.book--wide .facts {
+  margin-top: var(--sp-3);
+}
+
+.book--wide .fact-value {
+  font-size: var(--fs-m);
+}
+
+.book--wide .intro {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-s);
+  line-height: 1.45;
+}
+
+.book--wide .menu {
+  margin-top: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4) var(--sp-2);
+}
+
+.book--wide .menu--cont {
+  padding-top: var(--sp-2);
+}
+
+/* card title and its "cups & spoons" line share one line */
+.book--wide .menu-title {
+  display: inline;
+  font-size: var(--fs-xl);
+}
+
+.book--wide .ing-group-title {
+  padding-top: var(--sp-2);
+}
+
+/* A row: tick, name and amount on one line, the note on its own line beneath,
+   across the full card width so it never breaks mid-phrase. */
+.book--wide .ing-btn {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: var(--sp-2);
+  align-items: baseline;
+  min-height: 0;
+  padding: 5px 0;
+}
+
+.book--wide .ing-tick {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  margin-top: 2px;
+}
+
+.book--wide .ing-main,
+.book--wide .ing-what {
+  display: contents;
+}
+
+.book--wide .ing-name {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: var(--fs-s);
+  line-height: 1.3;
+}
+
+.book--wide .ing-how {
+  grid-column: 3;
+  grid-row: 1;
+  margin: 0;
+  align-items: baseline;
+}
+
+.book--wide .ing-note {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  margin-top: 1px;
+  font-size: var(--fs-xs);
+  line-height: 1.3;
+  white-space: normal;
+}
+
+/* grams sit beside the cups, smaller */
+.book--wide .ing-amount,
+.book--wide .ing-metric {
+  display: inline;
+}
+
+.book--wide .ing-amount {
+  font-size: var(--fs-m);
+  line-height: 1.3;
+}
+
+.book--wide .ing-metric {
+  margin-left: var(--sp-2);
+}
+
+/* A closing page (only tips and the credits): the running head stays at the top,
+   the rest sits centred in the page, so a short last page reads as composed. */
+.book--wide .page-body--closing {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.book--wide .page-pad--closing {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.book--wide .page-pad--closing > .running-head,
+.book--wide .page-pad--closing > .tips,
+.book--wide .page-pad--closing > .macros {
+  align-self: stretch;
+  text-align: left;
+}
+
+.book--wide .page-pad--closing > .credits {
+  align-self: stretch;
+}
+
+.book--wide .page-pad--closing > .running-head + * {
+  margin-top: auto;
+}
+
+.book--wide .page-pad--closing > :last-child {
+  margin-bottom: auto;
+}
+
+.closing-cupcake {
+  width: 4.5rem;
+  height: 4.5rem;
+  flex-shrink: 0;
+  margin-bottom: var(--sp-5);
+  transform: rotate(-8deg);
+}
+
+/* the credits close the page: no rule needed under the ornament */
+.closing-cupcake + .credits {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Short screens: only the header and gaps tighten; ingredient type keeps its size. */
+@media (max-height: 820px) {
+  .book--wide .page-pad {
+    padding-top: var(--sp-4);
+    padding-bottom: var(--sp-5);
+  }
+  .book--wide .running-head {
+    margin-bottom: var(--sp-2);
+  }
+  .book--wide .recipe-title {
+    font-size: min(calc(var(--pw) * 0.06), 2.125rem);
+  }
+  .book--wide .tagline {
+    font-size: var(--fs-s);
+  }
+  .book--wide .facts {
+    margin-top: var(--sp-2);
+  }
+  .book--wide .fact-value {
+    font-size: var(--fs-s);
+  }
+  .book--wide .intro {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-s);
+  }
+  .book--wide .menu {
+    margin-top: var(--sp-3);
+    padding-top: var(--sp-2);
+  }
+  .book--wide .menu-title {
+    font-size: var(--fs-l);
+  }
+  .book--wide .ing-btn {
+    padding: var(--sp-1) 0;
+  }
+  .book--wide .ticket {
+    margin-top: var(--sp-4);
+    padding: var(--sp-2) var(--sp-4) var(--sp-1);
+  }
+  .book--wide .menu + .ticket {
+    margin-top: var(--sp-3);
+  }
+  .book--wide .ticket-title {
+    font-size: var(--fs-xl);
+  }
+  .book--wide .equipment {
+    margin: var(--sp-1) 0 var(--sp-2);
+  }
+  .book--wide .ticket-cook {
+    margin-bottom: var(--sp-2);
+  }
+  .book--wide .step {
+    padding-bottom: var(--sp-2);
+  }
+  .book--wide .page-pad > .running-head + * {
+    margin-top: 0;
+  }
+}
+
+/* Small laptop: a narrower book page gets narrower margins, not smaller type. */
+@container (max-width: 30rem) {
+  .book--wide .page-pad {
+    padding-left: var(--sp-5);
+    padding-right: var(--sp-5);
+  }
+  .book--wide .menu {
+    padding-left: var(--sp-3);
+    padding-right: var(--sp-3);
+  }
+  .book--wide .ing-btn {
+    column-gap: var(--sp-2);
+  }
+}
+
+
+.ing-metric {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--choc-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- recipe: the method ticket (printed object: 2px stroke + hard shadow) ---------- */
+.ticket {
+  margin: var(--sp-5) 4px 0 0;
+  padding: var(--sp-4) var(--sp-4) var(--sp-1);
+  background: var(--paper);
+  border: 2px solid var(--choc);
+  border-radius: var(--r-s);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.ticket--cont {
+  padding-top: var(--sp-3);
+}
+
+.ticket-head {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.ticket-title {
+  min-width: 0;
+  font-family: var(--badge);
+  font-weight: 400;
+  font-size: var(--fs-2xl);
+  line-height: 1.05;
+}
+
+.book--narrow .ticket-title {
+  font-size: clamp(var(--fs-l), 5.2vw, var(--fs-2xl));
+}
+
+.ticket-progress {
+  flex-shrink: 0;
+  padding: var(--sp-1) var(--sp-2);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--ink) 8%, var(--paper));
+  color: var(--choc);
+  font-family: var(--badge);
+  font-size: var(--fs-xs);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-progress--done {
+  background: var(--mint);
+}
+
+.equipment {
+  margin: var(--sp-2) 0 var(--sp-3);
+  font-size: var(--fs-s);
+}
+
+.equipment b {
+  font-weight: 700;
+}
+
+.ticket-cook {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-4);
+}
+
+/* Solid cherry CTA with hard shadow, no border ring at rest; focus ring only on :focus-visible. */
+.cook-start-btn {
+  min-height: 2.75rem;
+  padding: 0 var(--sp-4);
+  border: 0;
+  font-size: var(--fs-m);
+  transition: transform var(--press) var(--ease-out);
+}
+
+.cook-start-btn:active {
+  transition-duration: var(--dur-press);
+}
+
+.cook-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--cream);
+  color: var(--choc);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--press) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out),
+    opacity var(--dur-micro) var(--ease-out);
+}
+
+.cook-reset-btn:disabled {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  cursor: default;
+}
+
+.cook-reset-btn:active:not(:disabled) {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cook-reset-btn:not(:disabled):hover {
+    background: color-mix(in srgb, var(--ink) 10%, var(--cream));
+  }
+}
+
+/* Step: cherry badge title, plain body text, then the handwritten cue at body size. */
+.step {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: var(--sp-3);
+  padding-bottom: var(--sp-4);
+}
+
+.step-body {
+  min-width: 0;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+
+.step-body p {
+  line-height: 1.5;
+}
+
+.step-dot {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mustard);
+  color: var(--choc);
+  font-family: var(--badge);
+  font-size: var(--fs-l);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--press) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
+}
+
+.step-dot:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
+}
+
+.step-num,
+.step-check {
+  grid-area: 1 / 1;
+}
+
+.step-check {
+  width: 1.25rem;
+  height: 1.25rem;
+  opacity: 0;
+}
+
+.step--done .step-dot {
+  background: var(--mint);
+}
+
+.step--done .step-num {
+  opacity: 0;
+}
+
+.step--done .step-check {
+  opacity: 1;
+}
+
+.step--done .step-body {
+  opacity: 0.62;
+}
+
+.step--done .step-title {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: color-mix(in srgb, var(--cherry) 60%, transparent);
+}
+
+.step-title {
+  font-family: var(--badge);
+  font-weight: 400;
+  font-size: var(--fs-l);
+  line-height: 1.2;
+  color: var(--cherry);
+  padding-top: var(--sp-2);
+  margin-bottom: var(--sp-1);
+}
+
+.step-body .cue {
+  margin-top: var(--sp-1);
+  font-family: var(--hand);
+  font-size: var(--fs-m);
+  line-height: 1.35;
+  color: var(--cue);
+}
+
+/* step timer: a flat chip, tap to start, tap to stop, −/+ a minute either side */
+.step-timer {
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 2.75rem;
+  margin-top: var(--sp-2);
+  border-radius: var(--r-pill);
+  /* look (fill, states, motion) lives in cook.css */
+  font-family: var(--badge);
+  font-size: var(--fs-m);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+}
+
+.step-timer-main,
+.step-timer-adj {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  flex-shrink: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.step-timer-main {
+  gap: var(--sp-1);
+  padding: 0 var(--sp-2);
+}
+
+.step-timer-adj {
+  width: 2.75rem;
+  font-size: 1.35em;
+  line-height: 1;
+}
+
+
+.step-timer-adj:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.step-timer-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* ---------- recipe: tips ---------- */
+.tips {
+  display: grid;
+  gap: var(--sp-4);
+  margin-top: var(--sp-5);
+}
+
+.book--wide .tips {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+
+/* A narrow book page (small laptop) stacks the tips instead of squeezing them. */
+.book--wide .face {
+  container-type: inline-size;
+}
+
+@container (max-width: 30rem) {
+  .book--wide .tips {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tip {
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--tip-bg, var(--mustard));
+  border: 0;
+  border-radius: var(--r-m);
+  font-size: var(--fs-s);
+  transform: rotate(-1deg);
+}
+
+.tip + .tip {
+  background: var(--tip-bg-alt, var(--pink));
+  transform: rotate(1deg);
+}
+
+.tip-title {
+  font-family: var(--badge);
+  font-weight: 400;
+  font-size: var(--fs-l);
+  line-height: 1.15;
+  margin-bottom: var(--sp-1);
+  text-wrap: balance;
+}
+
+/* ---------- recipe: credits + the PDF ---------- */
+.credits {
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-4);
+  border-top: var(--rule) solid var(--choc);
+}
+
+.credits .btn {
+  border: 0;
+  transition: transform var(--press) var(--ease-out);
+}
+
+.credits .btn:active {
+  transition-duration: var(--dur-press);
+}
+
+.source {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-s);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.source-name {
+  white-space: nowrap;
+}
+
+.source a,
+.small-credit a {
+  font-weight: 700;
+  color: var(--cherry);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Keep the 44px tap target without inflating the visual line gap below .source. */
+.source a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-1);
+  margin: calc(var(--sp-2) * -1) calc(var(--sp-1) * -1);
+  border-radius: var(--r-s);
+  transition:
+    transform var(--press) var(--ease-out),
+    color var(--press) var(--ease-out);
+}
+
+.source a:active {
+  color: var(--cherry-deep);
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .source a:hover {
+    color: var(--cherry-deep);
+  }
+}
+
+.small-credit {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--choc-soft);
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ing-tick,
+  .ing-tick-svg,
+  .ing-what,
+  .ing-how,
+  .menu-action-btn,
+  .menu-action-label,
+  .menu-action-done,
+  .cook-reset-btn,
+  .step-dot,
+  .step-body,
+  .source a {
+    transition:
+      opacity 120ms var(--ease-out),
+      background-color 120ms var(--ease-out),
+      border-color 120ms var(--ease-out),
+      color 120ms var(--ease-out);
+  }
+  .cook-start-btn,
+  .credits .btn,
+  .step-timer-main,
+  .step-timer-adj {
+    transition: none;
+  }
+  .ing-btn:active .ing-tick,
+  .ing-tick-svg,
+  .menu-action-btn:active:not(:disabled),
+  .cook-start-btn:is(:hover, :active),
+  .credits .btn:is(:hover, :active),
+  .cook-reset-btn:active:not(:disabled),
+  .step-dot:active,
+  .source a:active,
+  .step-timer-main:active,
+  .step-timer-adj:active {
+    transform: none;
+  }
+}
+

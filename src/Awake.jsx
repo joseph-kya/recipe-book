@@ -1,8 +1,6 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStore } from 'react';
-import { createTapHandlers, flipLabel } from './motion.js';
-import { SunIcon } from './ornaments.jsx';
+import { useEffect, useSyncExternalStore } from 'react';
 
-// Keep-screen-on toggle. Shared by the bottom control bar and Settings.
+// Keep-screen-on preference and ref-counted wake lock (Settings + Cook mode).
 const AWAKE_KEY = 'recipe-book:awake';
 export const canWake = typeof navigator !== 'undefined' && 'wakeLock' in navigator;
 
@@ -88,7 +86,7 @@ function readSavedAwake() {
   }
 }
 
-// Module store so the bar's sun and Settings' switch stay in sync and hold the
+// Module store so Settings' switch and the live app stay in sync and hold the
 // screen lock at most once regardless of how many components subscribe.
 const awakeListeners = new Set();
 let awakeOn = readSavedAwake();
@@ -137,62 +135,8 @@ export function useAwake() {
   return [on, setAwake];
 }
 
-export function AwakeToggle({ label }) {
-  const [on, setOn] = useAwake();
-  const btnRef = useRef(null);
-  const inRef = useRef(null);
-  const outRef = useRef(null);
-  const animRef = useRef(null);
-  const pressRef = useRef(null);
-  const downRef = useRef(false);
-  const releasedAtRef = useRef(-1);
-  const prev = useRef(on);
-
-  const tapHandlers = useMemo(
-    () => createTapHandlers({ btnRef, pressRef, releasedAtRef, downRef }),
-    [],
-  );
-
-  useEffect(() => () => {
-    animRef.current?.cancel();
-    pressRef.current?.cancel();
-  }, []);
-
-  useLayoutEffect(() => {
-    const old = prev.current;
-    prev.current = on;
-    if (old === on) return;
-    const fromPointer = releasedAtRef.current >= 0 && performance.now() - releasedAtRef.current < 80;
-    releasedAtRef.current = -1;
-    flipLabel(inRef.current, {
-      button: fromPointer ? null : btnRef.current,
-      outgoing: outRef.current,
-      preserveOutgoing: true,
-      animRef,
-      buttonAnimRef: pressRef,
-    });
-  }, [on]);
-
-  if (!canWake) return null;
-  return (
-    <button
-      ref={btnRef}
-      type="button"
-      className="ctl ctl--awake"
-      aria-pressed={on}
-      aria-label={label}
-      title={label}
-      {...tapHandlers}
-      onClick={() => setOn((v) => !v)}
-    >
-      <span className="ctl-flip-box">
-        <span ref={outRef} className="ctl-flip ctl-flip--out" aria-hidden="true" hidden>
-          <SunIcon className={`ctl-icon${on ? '' : ' ctl-icon--tilted'}`} />
-        </span>
-        <span ref={inRef} className="ctl-flip ctl-flip--in">
-          <SunIcon className="ctl-icon" />
-        </span>
-      </span>
-    </button>
-  );
+// Keeps the persisted keep-awake preference active while mounted (e.g. in Book
+// after Settings closes), without re-rendering the host when the toggle flips.
+export function useSyncAwake() {
+  useEffect(() => subscribeAwake(() => {}), []);
 }

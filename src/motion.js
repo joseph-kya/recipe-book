@@ -1,10 +1,55 @@
 import { flushSync } from 'react-dom';
-import { makeSpring } from './spring.js';
+import { SPRINGS, makeSpring } from './spring.js';
 
 let activeTransition;
 
-const CUPCAKE_SPIN_SPRING = makeSpring({ response: 0.36, damping: 0.66 });
-const CUPCAKE_SQUASH_SPRING = makeSpring({ response: 0.33, damping: 0.62 });
+const CUPCAKE_SPRING = makeSpring(SPRINGS.pop);
+
+const TOKEN_DEFAULTS = {
+  '--ease-out': 'cubic-bezier(0.23, 1, 0.32, 1)',
+  '--ease-in-out': 'cubic-bezier(0.77, 0, 0.175, 1)',
+  '--ease-drawer': 'cubic-bezier(0.32, 0.72, 0, 1)',
+  '--dur-press': 90,
+  '--press': 160,
+  '--dur-micro': 160,
+  '--dur-small': 220,
+  '--dur-exit': 180,
+  '--stagger': 40,
+  '--lift': 8,
+};
+
+function readStyle(el) {
+  if (typeof getComputedStyle !== 'function') return null;
+  const target = el?.nodeType === 1
+    ? el
+    : typeof document !== 'undefined' && document.documentElement
+      ? document.documentElement
+      : el;
+  if (!target) return null;
+  try {
+    return getComputedStyle(target);
+  } catch {
+    return null;
+  }
+}
+
+function readEase(el, name = '--ease-out') {
+  const val = readStyle(el)?.getPropertyValue?.(name)?.trim();
+  return val && val.includes('(') ? val : TOKEN_DEFAULTS[name];
+}
+
+function readMs(el, name) {
+  const val = readStyle(el)?.getPropertyValue?.(name)?.trim() || '';
+  const m = val.match(/^(\d+(?:\.\d+)?)m?s$/);
+  if (!m) return TOKEN_DEFAULTS[name];
+  return val.endsWith('ms') ? Number(m[1]) : Number(m[1]) * 1000;
+}
+
+function readPx(el, name) {
+  const val = readStyle(el)?.getPropertyValue?.(name)?.trim() || '';
+  const m = val.match(/^(-?\d+(?:\.\d+)?)px$/);
+  return m ? Number(m[1]) : TOKEN_DEFAULTS[name];
+}
 
 export const reducedMotion = () =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -59,10 +104,10 @@ export function spinCupcake(el, stateRef) {
     if (now > last) last = now;
     while (dt > 0) {
       const h = Math.min(STEP, dt);
-      const ra = -CUPCAKE_SPIN_SPRING.k * (rx - target) - CUPCAKE_SPIN_SPRING.c * rv;
+      const ra = -CUPCAKE_SPRING.k * (rx - target) - CUPCAKE_SPRING.c * rv;
       rv += ra * h;
       rx += rv * h;
-      const qa = -CUPCAKE_SQUASH_SPRING.k * qx - CUPCAKE_SQUASH_SPRING.c * qv;
+      const qa = -CUPCAKE_SPRING.k * qx - CUPCAKE_SPRING.c * qv;
       qv += qa * h;
       qx += qv * h;
       dt -= h;
@@ -136,8 +181,8 @@ export function slidePill(group, indicator, active, { animate = false, animRef }
           { transform: `translateX(${nextX}px) scaleX(1)` },
         ],
         {
-          duration: 210,
-          easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+          duration: readMs(indicator, '--dur-small'),
+          easing: readEase(indicator, '--ease-in-out'),
         },
       );
     } else if (wasHidden && nextW > 0) {
@@ -148,8 +193,8 @@ export function slidePill(group, indicator, active, { animate = false, animRef }
           { opacity: 1, transform: `translateX(${nextX}px)` },
         ],
         {
-          duration: 150,
-          easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+          duration: readMs(indicator, '--dur-micro'),
+          easing: readEase(indicator, '--ease-out'),
         },
       );
     }
@@ -169,13 +214,16 @@ export function pressControl(button, { animRef } = {}) {
   if (animRef) animRef.current = null;
   if (!button || reducedMotion() || !button.animate) return null;
 
+  const easeOut = readEase(button, '--ease-out');
+  const easeInOut = readEase(button, '--ease-in-out');
+  const duration = readMs(button, '--dur-press');
   const anim = button.animate(
     [
-      { transform: 'translateY(0) scale(1, 1)', offset: 0, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-      { transform: 'translateY(2.5px) scale(1.06, 0.85)', offset: 0.58, easing: 'cubic-bezier(0.45, 0, 0.55, 1)' },
+      { transform: 'translateY(0) scale(1, 1)', offset: 0, easing: easeOut },
+      { transform: 'translateY(2.5px) scale(1.06, 0.85)', offset: 0.58, easing: easeInOut },
       { transform: 'translateY(2px) scale(1.04, 0.89)', offset: 1 },
     ],
-    { duration: 120, fill: 'forwards' },
+    { duration, fill: 'forwards' },
   );
 
   if (animRef) {
@@ -185,21 +233,24 @@ export function pressControl(button, { animRef } = {}) {
   return anim;
 }
 
-// Bouncy release with slight overshoot back to rest (~320ms, transform-only).
+// Bouncy release with slight overshoot back to rest (SPRINGS.snap response, transform-only).
 export function releaseControl(button, { animRef } = {}) {
   animRef?.current?.cancel();
   if (animRef) animRef.current = null;
   if (!button || reducedMotion() || !button.animate) return null;
 
+  const easeOut = readEase(button, '--ease-out');
+  const easeInOut = readEase(button, '--ease-in-out');
+  const duration = Math.round(SPRINGS.snap.response * 1000);
   const anim = button.animate(
     [
-      { transform: 'translateY(2px) scale(1.05, 0.89)', offset: 0, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-      { transform: 'translateY(-2px) scale(0.95, 1.07)', offset: 0.36, easing: 'cubic-bezier(0.45, 0, 0.55, 1)' },
-      { transform: 'translateY(0.75px) scale(1.02, 0.98)', offset: 0.68, easing: 'cubic-bezier(0.45, 0, 0.55, 1)' },
-      { transform: 'translateY(-0.25px) scale(0.995, 1.008)', offset: 0.86, easing: 'cubic-bezier(0.45, 0, 0.55, 1)' },
+      { transform: 'translateY(2px) scale(1.05, 0.89)', offset: 0, easing: easeOut },
+      { transform: 'translateY(-2px) scale(0.95, 1.07)', offset: 0.36, easing: easeInOut },
+      { transform: 'translateY(0.75px) scale(1.02, 0.98)', offset: 0.68, easing: easeInOut },
+      { transform: 'translateY(-0.25px) scale(0.995, 1.008)', offset: 0.86, easing: easeInOut },
       { transform: 'translateY(0) scale(1, 1)', offset: 1 },
     ],
-    { duration: 320 },
+    { duration },
   );
 
   if (animRef) {
@@ -275,7 +326,10 @@ export function flipLabel(el, {
     return null;
   }
 
-  const duration = 320;
+  const easeOut = readEase(el, '--ease-out');
+  const easeInOut = readEase(el, '--ease-in-out');
+  const duration = Math.round(SPRINGS.snap.response * 1000);
+  const exitDuration = readMs(el, '--dur-micro');
   const animations = [];
   let cancelled = false;
 
@@ -285,19 +339,19 @@ export function flipLabel(el, {
         opacity: 0,
         transform: 'perspective(180px) translateY(95%) rotateX(-70deg) scale(0.88, 0.72)',
         offset: 0,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        easing: easeOut,
       },
       {
         opacity: 1,
         transform: 'perspective(180px) translateY(-14%) rotateX(12deg) scale(0.94, 1.1)',
         offset: 0.48,
-        easing: 'cubic-bezier(0.45, 0, 0.55, 1)',
+        easing: easeInOut,
       },
       {
         opacity: 1,
         transform: 'perspective(180px) translateY(5%) rotateX(-4deg) scale(1.06, 0.93)',
         offset: 0.76,
-        easing: 'cubic-bezier(0.45, 0, 0.55, 1)',
+        easing: easeInOut,
       },
       {
         opacity: 1,
@@ -318,7 +372,7 @@ export function flipLabel(el, {
           opacity: 1,
           transform: 'perspective(180px) translateY(0) rotateX(0deg) scale(1, 1)',
           offset: 0,
-          easing: 'cubic-bezier(0.55, 0, 1, 0.45)',
+          easing: easeOut,
         },
         {
           opacity: 0,
@@ -326,7 +380,7 @@ export function flipLabel(el, {
           offset: 1,
         },
       ],
-      { duration: 135, fill: 'forwards' },
+      { duration: exitDuration, fill: 'forwards' },
     );
     animations.push(outAnim);
     outAnim.finished.catch(() => {}).finally(() => {
@@ -342,10 +396,10 @@ export function flipLabel(el, {
     if (buttonAnimRef) buttonAnimRef.current = null;
     btnAnim = button.animate(
       [
-        { transform: 'translateY(0) scale(1, 1)', offset: 0, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' },
-        { transform: 'translateY(2px) scale(1.06, 0.9)', offset: 0.2, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-        { transform: 'translateY(-2px) scale(0.95, 1.07)', offset: 0.5, easing: 'cubic-bezier(0.45, 0, 0.55, 1)' },
-        { transform: 'translateY(0.5px) scale(1.018, 0.982)', offset: 0.78, easing: 'cubic-bezier(0.45, 0, 0.55, 1)' },
+        { transform: 'translateY(0) scale(1, 1)', offset: 0, easing: easeOut },
+        { transform: 'translateY(2px) scale(1.06, 0.9)', offset: 0.2, easing: easeOut },
+        { transform: 'translateY(-2px) scale(0.95, 1.07)', offset: 0.5, easing: easeInOut },
+        { transform: 'translateY(0.5px) scale(1.018, 0.982)', offset: 0.78, easing: easeInOut },
         { transform: 'translateY(0) scale(1, 1)', offset: 1 },
       ],
       { duration },
@@ -386,15 +440,30 @@ export function flipLabel(el, {
 // Animate wrappers so press transforms and the cupcake's printed tilt stay free.
 export function enterPage(root, kind) {
   if (!root || reducedMotion()) return () => {};
-  const ease = getComputedStyle(root).getPropertyValue('--ease-out').trim();
+  const ease = readEase(root, '--ease-out');
+  const lift = readPx(root, '--lift');
+  const supportLift = lift / 2;
+  const durSmall = readMs(root, '--dur-small');
+  const durExit = readMs(root, '--dur-exit');
+  const durMicro = readMs(root, '--dur-micro');
+  const durPress = readMs(root, '--dur-press');
+  const stagger = readMs(root, '--stagger');
+  const rowDelays = [
+    0,
+    stagger,
+    Math.round(stagger * 1.875),
+    Math.round(stagger * 2.625),
+    Math.round(stagger * 3.25),
+  ]; // 0, 40, 75, 105, 130ms (decreasing gaps 40/35/30/25ms)
+  const rowDur = Math.max(durPress, Math.min(durMicro, 240 - rowDelays[rowDelays.length - 1]));
   const beats = kind === 'cover'
     ? [
-        ['.cover-title', 0, 260, 8],
-        ['.cover-cupcake', 65, 220, 0],
-        ['.cover-open', 115, 180, 4],
+        ['.cover-title', 0, durSmall, lift],
+        ['.cover-cupcake', 65, durExit, 0],
+        ['.cover-open', 110, durMicro, supportLift],
       ]
     : [...root.querySelectorAll('.toc > li')].map((el, i) =>
-        [el, [0, 50, 95, 135, 170][Math.min(i, 4)], 120, 4]);
+        [el, rowDelays[Math.min(i, 4)], rowDur, i < 5 ? supportLift : 0]);
   const animations = [];
   for (const [selector, delay, duration, distance] of beats) {
     const el = typeof selector === 'string' ? root.querySelector(selector) : selector;
@@ -458,10 +527,10 @@ export function swapContent(faces, kind, animRef) {
   if (animRef) animRef.current = null;
   if (!faces?.length || reducedMotion()) return null;
 
-  const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
-  const DURATION = 210;
-  const STEP = 16;
-  const MAX_STAGGER_STEPS = 7; // max delay 112ms -> 112 + 210 = 322ms (200-350ms)
+  const EASE = readEase(faces[0], '--ease-out');
+  const DURATION = readMs(faces[0], '--dur-micro');
+  const STEP = Math.max(10, Math.round(readMs(faces[0], '--stagger') * 0.3));
+  const MAX_STAGGER_STEPS = 5; // max delay 60ms (+12ms metric) -> <= 232ms (<= 240ms)
   const animations = [];
   let cancelled = false;
   let maxEnd = 0;
@@ -499,7 +568,7 @@ export function swapContent(faces, kind, animRef) {
           maxEnd = Math.max(maxEnd, delay + DURATION);
         }
         if (met?.animate) {
-          const metDelay = delay + 16;
+          const metDelay = delay + STEP;
           animations.push(
             met.animate(
               [

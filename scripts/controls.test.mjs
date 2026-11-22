@@ -1,3 +1,4 @@
+import { readCss } from './css-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -10,7 +11,7 @@ const bookSrc = readFileSync(new URL('../src/Book.jsx', import.meta.url), 'utf8'
 const i18nSrc = readFileSync(new URL('../src/i18n.js', import.meta.url), 'utf8');
 const unitsSrc = readFileSync(new URL('../src/units.js', import.meta.url), 'utf8');
 const paginateSrc = readFileSync(new URL('../src/paginate.js', import.meta.url), 'utf8');
-const stylesCss = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
+const stylesCss = readCss();
 const motionCss = readFileSync(new URL('../src/motion.css', import.meta.url), 'utf8');
 
 test('Controls uses a settings button and compact single-button tap toggle for units instead of sliders', () => {
@@ -23,43 +24,38 @@ test('Controls uses a settings button and compact single-button tap toggle for u
   assert.match(controlsSrc, /setUnits\(units === 'cups' \? 'metric' : 'cups'\)/);
 });
 
-test('keep-screen-on sun toggle lives in Controls and not beside equipment in Method', () => {
-  assert.match(controlsSrc, /<AwakeToggle label=\{t\.keepAwake\} \/>/);
-  assert.match(awakeSrc, /className="ctl ctl--awake"/);
-  assert.match(awakeSrc, /aria-pressed=\{on\}/);
+test('keep-screen-on sun toggle is removed from Controls while wake-lock hooks remain in Awake.jsx', () => {
+  assert.doesNotMatch(controlsSrc, /AwakeToggle/);
+  assert.doesNotMatch(awakeSrc, /AwakeToggle|ctl--awake/);
+  assert.match(awakeSrc, /export const canWake\b/);
+  assert.match(awakeSrc, /export function useAwake\(/);
+  assert.match(awakeSrc, /export function useHoldWakeLock\(/);
+  assert.match(awakeSrc, /export function useSyncAwake\(/);
+  assert.match(bookSrc, /useSyncAwake\(\)/);
   assert.doesNotMatch(pagesSrc, /AwakeToggle|method-tools/);
 });
 
-test('CSS keeps flat retro look, 44px mobile targets, and reduced-motion fallbacks', () => {
+test('CSS keeps flat retro look, 44px mobile targets, flattened controls, and reduced-motion fallbacks', () => {
   assert.doesNotMatch(stylesCss, /\.seg\b|\.seg-btn|\.method-tools|\.awake-icon/);
-  assert.doesNotMatch(motionCss, /\.seg-indicator|\.seg-label-active|\.seg-btn/);
+  assert.doesNotMatch(motionCss, /\.seg-indicator|\.seg-label-active|\.seg-btn|\.ctl--awake/);
   assert.match(stylesCss, /min-width:\s*44px;\s*min-height:\s*44px;/);
-  assert.match(stylesCss, /\.ctl--toggle\b[\s\S]*overflow:\s*hidden;/);
-  assert.match(stylesCss, /\.ctl--awake\b[\s\S]*overflow:\s*hidden;/);
+  assert.match(stylesCss, /\.ctl--toggle\b[\s\S]*border:\s*0;[\s\S]*overflow:\s*hidden;/);
+  assert.match(stylesCss, /\.ctl--turn\b[\s\S]*border:\s*0;/);
+  assert.match(stylesCss, /\.controls--narrow\b[\s\S]*border:\s*2px solid var\(--choc\);[\s\S]*box-shadow:\s*4px 4px 0 var\(--shadow\);/);
   assert.match(stylesCss, /\.ctl-flip-box\b/);
   assert.match(stylesCss, /\.ctl-flip--out\[hidden\]\s*\{\s*display:\s*none;\s*\}/);
   assert.match(controlsSrc, /className="ctl-flip-box"/);
   assert.match(controlsSrc, /className="ctl-flip ctl-flip--out"\s+aria-hidden="true"\s+hidden/);
   assert.match(controlsSrc, /className="ctl-flip ctl-flip--in"/);
-  assert.match(awakeSrc, /className="ctl-flip-box"/);
-  assert.match(awakeSrc, /className="ctl-flip ctl-flip--out"\s+aria-hidden="true"\s+hidden/);
-  assert.match(awakeSrc, /className="ctl-flip ctl-flip--in"/);
-  assert.match(stylesCss, /\.ctl--awake\[aria-pressed='true'\]/);
-  assert.match(motionCss, /\.controls button:not\(:disabled\):not\(\.ctl--toggle\):not\(\.ctl--awake\):active/);
+  assert.match(motionCss, /\.controls button:not\(:disabled\):not\(\.ctl--toggle\):active/);
   assert.match(motionCss, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.ctl-flip/);
   assert.match(motionCss, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.ctl--toggle/);
-  assert.match(motionCss, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.ctl--awake/);
 });
 
-test('EN/DE/FR, cups/g, and sun toggles share pointerdown squash, bouncy release, and label flip without delaying clicks', () => {
+test('units toggle shares pointerdown squash, bouncy release, and label flip without delaying clicks', () => {
   assert.match(controlsSrc, /createTapHandlers/);
   assert.match(controlsSrc, /flipLabel\(/);
   assert.match(controlsSrc, /\{\.\.\.tapHandlers\}/);
-  assert.match(awakeSrc, /createTapHandlers/);
-  assert.match(awakeSrc, /flipLabel\(/);
-  assert.match(awakeSrc, /preserveOutgoing:\s*true/);
-  assert.match(awakeSrc, /\{\.\.\.tapHandlers\}/);
-  assert.match(stylesCss, /\.ctl--awake\b[\s\S]*touch-action:\s*manipulation;/);
   assert.match(stylesCss, /\.ctl--toggle\b[\s\S]*touch-action:\s*manipulation;/);
 });
 

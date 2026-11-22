@@ -1,4 +1,4 @@
-/* Cover & Contents: simplified flat retro diner layout, instant tap feel, clean recipe finder. */
+/* Cover & Contents: flat retro diner layout, calm 4px rhythm, instant tokenised tap feel. */
 
 /* ---------- Cover refinements ---------- */
 
@@ -12,22 +12,23 @@
 
 .book .cover .cover-open .btn {
   min-width: 10.5rem;
-  min-height: 3.125rem;
-  padding: 0 2rem;
+  min-height: 3rem;
+  padding: 0 var(--sp-6);
+  border: 0;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 140ms var(--ease-out);
+  transition: transform var(--press) var(--ease-out);
 }
 
 .book .cover .cover-open .btn:active {
   --btn-shadow: 1px 1px 0 var(--shadow);
   transform: translate(3px, 3px);
-  transition-duration: 55ms;
+  transition-duration: var(--dur-press);
 }
 
 .book .cover .cover-cupcake-btn:active {
-  transform: scale(0.94);
-  transition-duration: 55ms;
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -38,7 +39,7 @@
   .book .cover .cover-open .btn:active {
     --btn-shadow: 1px 1px 0 var(--shadow);
     transform: translate(3px, 3px);
-    transition-duration: 55ms;
+    transition-duration: var(--dur-press);
   }
 }
 
@@ -46,6 +47,15 @@
 
 .book .contents-left .contents-left-inner {
   gap: var(--sp-4);
+  padding: var(--sp-6) var(--sp-5);
+}
+
+.book .contents-left .contents-title::after {
+  margin-top: var(--sp-4);
+}
+
+.book .contents-left .who {
+  margin-top: var(--sp-2);
 }
 
 .contents-count {
@@ -69,27 +79,27 @@
 }
 
 .book .service-bell-btn:active {
-  transform: scale(0.94);
-  transition-duration: 55ms;
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
 }
 
 .book.book--wide .contents .page-pad {
   justify-content: flex-start;
-  padding-top: clamp(1.25rem, calc(var(--ph) * 0.055), 2.5rem);
+  padding-top: clamp(var(--sp-5), calc(var(--ph) * 0.05), var(--sp-6));
 }
 
-/* ---------- Quick recipe finder ---------- */
+/* ---------- Quick recipe finder (flat tonal field, no stroke) ---------- */
 
 .toc-find {
   position: relative;
   display: flex;
   align-items: center;
-  margin-bottom: var(--sp-3);
+  margin-bottom: var(--sp-4);
 }
 
 .toc-find-icon {
   position: absolute;
-  left: 0.875rem;
+  left: var(--sp-3);
   width: 1.125rem;
   height: 1.125rem;
   color: var(--cue);
@@ -99,19 +109,20 @@
 .toc-find-input {
   width: 100%;
   min-height: 2.75rem;
-  padding: 0.5rem 2.75rem 0.5rem 2.5rem;
-  border: 2px solid var(--choc);
+  padding: var(--sp-2) 2.75rem var(--sp-2) var(--sp-6);
+  border: 0;
   border-radius: var(--r-m);
-  background: var(--paper);
+  background: color-mix(in srgb, var(--ink) 7%, var(--paper));
   color: var(--ink);
   font-family: var(--body);
-  font-size: 1rem;
+  font-size: var(--fs-m);
   font-weight: 600;
   line-height: 1.3;
   appearance: none;
   -webkit-appearance: none;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--press) var(--ease-out);
 }
 
 .toc-find-input::placeholder {
@@ -150,12 +161,14 @@
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 140ms var(--ease-out);
+  transition:
+    transform var(--press) var(--ease-out),
+    color var(--press) var(--ease-out);
 }
 
 .toc-find-clear:active {
-  transform: scale(0.92);
-  transition-duration: 55ms;
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
 }
 
 .toc-find-clear-icon {
@@ -163,36 +176,38 @@
   height: 1rem;
 }
 
-/* ---------- Simplified recipe index rows ---------- */
+/* ---------- Simplified recipe index rows (4px rhythm, 44px+ targets) ---------- */
 
 .book .contents .toc > li + li {
-  border-top: 2px dotted color-mix(in srgb, var(--ink) 26%, transparent);
+  border-top: 2px dotted color-mix(in srgb, var(--ink) 22%, transparent);
 }
 
 .book .contents .toc-link {
   display: grid;
-  grid-template-columns: 1.75rem 1fr auto;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
   gap: var(--sp-3);
   align-items: center;
-  min-height: 3.375rem;
-  padding: 0.65rem var(--sp-2);
+  min-height: 3.25rem;
+  padding: var(--sp-3) var(--sp-2);
   margin: 0 calc(var(--sp-2) * -1);
   border-radius: var(--r-m);
   text-decoration: none;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 140ms var(--ease-out);
+  transition:
+    transform var(--press) var(--ease-out),
+    background-color var(--press) var(--ease-out);
 }
 
 .book.book--wide .contents .toc-link {
   min-height: 3.25rem;
-  padding: 0.6rem var(--sp-2);
+  padding: var(--sp-3) var(--sp-2);
 }
 
 .book .contents .toc-link:active {
-  background-color: color-mix(in srgb, var(--accent) 26%, transparent);
-  transform: scale(0.985);
-  transition-duration: 55ms;
+  background-color: color-mix(in srgb, var(--accent) 24%, transparent);
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
 }
 
 .book .contents .toc-no {
@@ -218,8 +233,8 @@
 }
 
 .book .contents .toc-title {
-  font-size: 1.125rem;
-  line-height: 1.2;
+  font-size: var(--fs-l);
+  line-height: 1.18;
 }
 
 .toc-match {
@@ -232,6 +247,9 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .toc-find-input:hover {
+    background: color-mix(in srgb, var(--ink) 10%, var(--paper));
+  }
   .book .contents .toc-link:hover {
     background-color: color-mix(in srgb, var(--ink) 6%, transparent);
   }
@@ -242,9 +260,9 @@
     transform: none;
   }
   .book .contents .toc-link:active {
-    background-color: color-mix(in srgb, var(--accent) 26%, transparent);
-    transform: scale(0.985);
-    transition-duration: 55ms;
+    background-color: color-mix(in srgb, var(--accent) 24%, transparent);
+    transform: scale(var(--press-scale));
+    transition-duration: var(--dur-press);
   }
   .toc-find-clear:hover {
     color: var(--cherry-ink);
@@ -274,9 +292,9 @@
   justify-content: center;
   min-height: 2.75rem;
   padding: 0 var(--sp-4);
-  border: 2px solid var(--choc);
+  border: 0;
   border-radius: var(--r-pill);
-  background: var(--paper);
+  background: color-mix(in srgb, var(--ink) 10%, var(--paper));
   color: var(--ink);
   font-family: var(--badge);
   font-size: var(--fs-s);
@@ -284,12 +302,20 @@
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 140ms var(--ease-out);
+  transition:
+    transform var(--press) var(--ease-out),
+    background-color var(--press) var(--ease-out);
 }
 
 .toc-empty-btn:active {
-  transform: scale(0.96);
-  transition-duration: 55ms;
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toc-empty-btn:hover {
+    background: color-mix(in srgb, var(--ink) 16%, var(--paper));
+  }
 }
 
 /* ---------- Quiet Settings entry on Contents ---------- */
@@ -311,9 +337,9 @@
 .settings-entry {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: var(--sp-2);
   min-height: 2.75rem;
-  padding: 0 0.625rem;
+  padding: 0 var(--sp-3);
   border: 0;
   border-radius: var(--r-pill);
   background: transparent;
@@ -326,17 +352,18 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition:
-    background-color 140ms var(--ease-out),
-    color 140ms var(--ease-out),
-    transform 120ms var(--ease-out);
+    background-color var(--press) var(--ease-out),
+    color var(--press) var(--ease-out),
+    transform var(--press) var(--ease-out);
 }
 
 .settings-entry-box--list .settings-entry {
-  margin-left: -0.625rem;
+  margin-left: calc(var(--sp-3) * -1);
 }
 
 .settings-entry:active {
-  transform: scale(0.97);
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
 }
 
 .settings-entry:focus-visible {
@@ -371,8 +398,8 @@
 
 @media (max-height: 700px) {
   .book.book--wide .contents .toc-link {
-    min-height: 2.85rem;
-    padding-block: 0.45rem;
+    min-height: 2.75rem;
+    padding-block: var(--sp-2);
   }
   .book.book--wide .contents .toc-no,
   .book.book--wide .contents .toc-title {
@@ -385,12 +412,17 @@
 @media (prefers-reduced-motion: reduce) {
   .book .cover .cover-open .btn,
   .book .cover .cover-cupcake-btn,
-  .book .service-bell-btn,
+  .book .service-bell-btn {
+    transition: none;
+  }
   .book .contents .toc-link,
+  .toc-find-input,
   .toc-find-clear,
   .toc-empty-btn,
   .settings-entry {
-    transition: none;
+    transition:
+      background-color 120ms var(--ease-out),
+      color 120ms var(--ease-out);
   }
   .book .cover .cover-open .btn:is(:hover, :active),
   .book .cover .cover-cupcake-btn:is(:hover, :active),

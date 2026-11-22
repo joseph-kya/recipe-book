@@ -151,13 +151,14 @@ test('CoverRandom and idea-random.css preserve reveal, re-roll, flat-retro, 44px
   assert.match(randomSrc, /aria-live="polite"/);
   assert.doesNotMatch(randomSrc, /filter=|drop-shadow|linearGradient|radialGradient/);
 
-  // 44px touch targets, instant tap feedback, flat retro, reduced motion.
+  // 44px touch targets, tokenised tap feedback, flat tonal pill (no border ring), reduced motion.
   assert.match(css, /\.cover-random-btn\s*\{[\s\S]*min-width:\s*2\.75rem;[\s\S]*min-height:\s*2\.75rem;/);
+  assert.match(css, /\.cover-random-btn\s*\{[\s\S]*border:\s*0;/);
   assert.match(css, /\.cover-random-btn\s*\{[\s\S]*touch-action:\s*manipulation;/);
-  assert.match(css, /\.cover-random-btn:active\s*\{[\s\S]*transition-duration:\s*55ms;/);
+  assert.match(css, /\.cover-random-btn:active\s*\{[\s\S]*transition-duration:\s*var\(--dur-press\);/);
   assert.match(css, /\.cover-random-pick\s*\{[\s\S]*min-width:\s*2\.75rem;[\s\S]*min-height:\s*2\.75rem;/);
   assert.match(css, /\.cover-random-pick\s*\{[\s\S]*touch-action:\s*manipulation;/);
-  assert.match(css, /\.cover-random-pick:active\s*\{[\s\S]*transition-duration:\s*55ms;/);
+  assert.match(css, /\.cover-random-pick:active\s*\{[\s\S]*transition-duration:\s*var\(--dur-press\);/);
   assert.doesNotMatch(css, /box-shadow:|text-shadow:|drop-shadow|backdrop-filter|radial-gradient|linear-gradient|glow/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.cover-random-pick\s*\{[\s\S]*animation:\s*none;/);
 

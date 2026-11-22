@@ -27,15 +27,15 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--sp-6);
-  padding: var(--sp-7) var(--sp-5) calc(var(--bar-clear) + env(safe-area-inset-bottom));
+  gap: var(--sp-5);
+  padding: var(--sp-6) var(--sp-5) calc(var(--bar-clear) + var(--sp-4) + env(safe-area-inset-bottom));
   text-align: center;
 }
 
 /* Wide cover scales with the page height so it never outgrows a short book page. */
 .book--wide .cover-inner {
-  gap: calc(var(--ph) * 0.05);
-  padding: var(--sp-7) var(--sp-6);
+  gap: calc(var(--ph) * 0.045);
+  padding: var(--sp-6) var(--sp-6) var(--sp-7);
 }
 
 .cover-title {
@@ -88,19 +88,21 @@
   -webkit-touch-callout: none;
   user-select: none;
   touch-action: manipulation;
-  transition: transform 140ms var(--ease-out);
+  transition: transform var(--press) var(--ease-out);
 }
 
 .cover-cupcake-btn:active {
-  transform: scale(0.95);
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cover-cupcake-btn:hover {
-    transform: scale(1.05);
+    transform: scale(1.04);
   }
   .cover-cupcake-btn:active {
-    transform: scale(0.95);
+    transform: scale(var(--press-scale));
+    transition-duration: var(--dur-press);
   }
 }
 
@@ -123,14 +125,14 @@
 
 /* A bite squishes the cupcake; the last bite pops crumbs; a fresh one springs back. Flat, no extras. */
 .cover-cupcake--bitten {
-  animation: cupcake-chomp 260ms var(--ease-out);
+  animation: cupcake-chomp var(--dur-small) var(--ease-out);
 }
 .cover-cupcake--gone {
   opacity: 0;
-  transform: rotate(-8deg) scale(0.7);
+  transform: rotate(-8deg) scale(0.9);
 }
 .cover-cupcake--fresh {
-  animation: cupcake-fresh 420ms var(--ease-out);
+  animation: cupcake-fresh var(--dur-sheet-in) var(--ease-out);
 }
 .cover-cupcake-celebrate {
   position: absolute;
@@ -184,34 +186,40 @@
 }
 @keyframes cupcake-chomp {
   0% { transform: rotate(-8deg) scale(1); }
-  35% { transform: rotate(-12deg) scale(0.88, 1.08); }
+  35% { transform: rotate(-12deg) scale(0.9, 1.06); }
   100% { transform: rotate(-8deg) scale(1); }
 }
 @keyframes cupcake-fresh {
-  0% { opacity: 0; transform: rotate(-14deg) scale(0.45); }
-  55% { opacity: 1; transform: rotate(-5deg) scale(1.12); }
-  80% { transform: rotate(-9deg) scale(0.97); }
+  0% { opacity: 0; transform: rotate(-12deg) scale(0.9); }
+  55% { opacity: 1; transform: rotate(-5deg) scale(1.08); }
+  80% { transform: rotate(-9deg) scale(0.98); }
   100% { opacity: 1; transform: rotate(-8deg) scale(1); }
 }
 @keyframes cupcake-crumb-pop {
-  0% { opacity: 0; transform: translate(0, 0) scale(0.4) rotate(0deg); }
-  20% { opacity: 1; transform: translate(calc(var(--dx) * 0.55), calc(var(--dy) * 0.55)) scale(1.15) rotate(calc(var(--rot) * 0.5)); }
+  0% { opacity: 0; transform: translate(0, 0) scale(0.9) rotate(0deg); }
+  20% { opacity: 1; transform: translate(calc(var(--dx) * 0.55), calc(var(--dy) * 0.55)) scale(1.1) rotate(calc(var(--rot) * 0.5)); }
   70% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot)); }
-  100% { opacity: 0; transform: translate(calc(var(--dx) * 1.12), calc(var(--dy) * 1.12)) scale(0.75) rotate(var(--rot)); }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * 1.12), calc(var(--dy) * 1.12)) scale(0.9) rotate(var(--rot)); }
 }
 @keyframes cupcake-gone-pop {
-  0% { opacity: 0; transform: translate(-50%, -42%) rotate(-4deg) scale(0.72); }
-  16% { opacity: 1; transform: translate(-50%, -52%) rotate(-4deg) scale(1.08); }
+  0% { opacity: 0; transform: translate(-50%, -44%) rotate(-4deg) scale(0.9); }
+  16% { opacity: 1; transform: translate(-50%, -52%) rotate(-4deg) scale(1.06); }
   28%, 85% { opacity: 1; transform: translate(-50%, -50%) rotate(-4deg) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -54%) rotate(-4deg) scale(0.92); }
+  100% { opacity: 0; transform: translate(-50%, -54%) rotate(-4deg) scale(0.94); }
 }
 @keyframes cupcake-reply-pop {
-  0% { opacity: 0; transform: translate(-4px, 4px) rotate(-5deg) scale(0.8); }
-  10% { opacity: 1; transform: translate(0, 0) rotate(-5deg) scale(1.06); }
+  0% { opacity: 0; transform: translate(-4px, 4px) rotate(-5deg) scale(0.9); }
+  10% { opacity: 1; transform: translate(0, 0) rotate(-5deg) scale(1.04); }
   18%, 85% { opacity: 1; transform: translate(0, 0) rotate(-5deg) scale(1); }
   100% { opacity: 0; transform: translate(0, -3px) rotate(-5deg) scale(0.96); }
 }
 @media (prefers-reduced-motion: reduce) {
+  .cover-cupcake-btn {
+    transition: none;
+  }
+  .cover-cupcake-btn:is(:hover, :active) {
+    transform: none;
+  }
   .cover-cupcake--bitten,
   .cover-cupcake--fresh,
   .cover-crumb,

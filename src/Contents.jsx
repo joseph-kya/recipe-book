@@ -8,6 +8,7 @@ import { themeText } from './theme-i18n.js';
 import { cx, StepProgress } from './recipeUI.jsx';
 import { getDoneStepCount, subscribeSteps } from './Method.jsx';
 import { contentsText, filterRecipes } from './contents-find.js';
+import { cachedRecipeSummary } from './recipeMeta.js';
 import { isFavorite, sortFavoritesFirst, subscribeFav } from './fav.js';
 import { favCopyFor } from './fav-i18n.js';
 import { FavMark } from './RecipeFav.jsx';
@@ -121,6 +122,7 @@ const ContentsRow = memo(function ContentsRow({
   doneCount,
   totalSteps,
   fav,
+  totalTime,
   recipeNoLabel,
   favoriteBadge,
 }) {
@@ -149,10 +151,11 @@ const ContentsRow = memo(function ContentsRow({
             </span>
           )}
         </span>
-        {(doneCount > 0 || fav) && (
+        {(doneCount > 0 || fav || totalTime) && (
           <span className="toc-trail">
             <StepProgress className="toc-progress" doneCount={doneCount} totalSteps={totalSteps} />
             {fav && <FavMark />}
+            {totalTime && <span className="toc-time">{totalTime}</span>}
           </span>
         )}
       </a>
@@ -264,6 +267,7 @@ export const ContentsList = memo(function ContentsList({ lang, withTitle = false
                 doneCount={getDoneStepCount(r.slug)}
                 totalSteps={text.steps.length}
                 fav={isFavorite(r.slug)}
+                totalTime={cachedRecipeSummary(r).totalTimeLabel}
                 recipeNoLabel={t.recipeNo}
                 favoriteBadge={favCopy.favoriteBadge}
               />

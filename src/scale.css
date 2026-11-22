@@ -39,7 +39,7 @@
 }
 
 .scaler {
-  --scaler-inset: 3px;
+  --scaler-inset: var(--sp-1);
   position: relative;
   isolation: isolate;
   display: flex;
@@ -47,7 +47,7 @@
   gap: 2px;
   padding: var(--scaler-inset);
   background: var(--cream);
-  border: 2px solid var(--choc);
+  border: 0;
   border-radius: var(--r-pill);
 }
 
@@ -62,7 +62,7 @@
   background: var(--choc);
   transform-origin: left center;
   visibility: hidden;
-  transition: opacity 150ms var(--ease-out);
+  transition: opacity var(--dur-micro) var(--ease-out);
 }
 
 .scaler[data-ready] .scaler-indicator {
@@ -89,8 +89,11 @@
   font-size: var(--fs-s);
   line-height: 1;
   cursor: pointer;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: transform var(--press) var(--ease-out);
+  transition:
+    transform var(--press) var(--ease-out),
+    background-color var(--press) var(--ease-out);
 }
 
 .scaler-label-active {
@@ -102,7 +105,7 @@
   color: var(--cream);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 120ms var(--ease-out);
+  transition: opacity var(--dur-micro) var(--ease-out);
 }
 
 .scaler-chip[aria-pressed='true'] .scaler-label-active {
@@ -115,7 +118,8 @@
 }
 
 .scaler-chip:active {
-  transform: scale(0.95);
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -124,12 +128,12 @@
   }
 }
 
-/* "custom": its own chip after the presets, so the row can wrap it neatly */
+/* "custom": flat cream chip after the presets, no stroke */
 .scaler-chip--custom {
   flex: none;
   padding: 0 var(--sp-3);
   background: var(--cream);
-  border: 2px solid var(--choc);
+  border: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -138,15 +142,15 @@
   }
 }
 
-/* the custom stepper: − [field] +, one cream pill like the chips */
+/* the custom stepper: − [field] +, flat cream pill with no stroke */
 .scaler-custom {
   display: flex;
   flex: none;
   align-items: center;
   gap: 2px;
-  padding: 2px;
+  padding: var(--sp-1);
   background: var(--cream);
-  border: 2px solid var(--choc);
+  border: 0;
   border-radius: var(--r-pill);
 }
 
@@ -161,14 +165,16 @@
   font-size: var(--fs-l);
   line-height: 1;
   cursor: pointer;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition:
     transform var(--press) var(--ease-out),
-    background-color 140ms ease;
+    background-color var(--press) var(--ease-out);
 }
 
 .scaler-step:active:not(:disabled) {
-  transform: scale(0.95);
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
 }
 
 .scaler-step:disabled {
@@ -225,10 +231,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scaler-indicator,
-  .scaler-label-active,
+  .scaler-label-active {
+    transition: opacity 120ms var(--ease-out);
+  }
   .scaler-chip,
   .scaler-step {
-    transition: none;
+    transition: background-color 120ms var(--ease-out);
   }
   .scaler-chip:active,
   .scaler-step:active:not(:disabled) {

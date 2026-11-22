@@ -1,3 +1,4 @@
+import { readCss } from './css-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,7 +9,7 @@ const awakeSrc = readFileSync(new URL('../src/Awake.jsx', import.meta.url), 'utf
 const methodSrc = readFileSync(new URL('../src/Method.jsx', import.meta.url), 'utf8');
 const ornamentsSrc = readFileSync(new URL('../src/ornaments.jsx', import.meta.url), 'utf8');
 const bookSrc = readFileSync(new URL('../src/Book.jsx', import.meta.url), 'utf8');
-const stylesCss = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
+const stylesCss = readCss();
 const cookCss = readFileSync(new URL('../src/cook.css', import.meta.url), 'utf8');
 
 test('Cook mode UI strings exist in English, German, and French', () => {

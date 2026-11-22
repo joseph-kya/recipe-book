@@ -1,3 +1,4 @@
+import { readCss } from './css-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -10,7 +11,7 @@ const bookSrc = readFileSync(new URL('../src/Book.jsx', import.meta.url), 'utf8'
 const i18nSrc = readFileSync(new URL('../src/i18n.js', import.meta.url), 'utf8');
 const unitsSrc = readFileSync(new URL('../src/units.js', import.meta.url), 'utf8');
 const paginateSrc = readFileSync(new URL('../src/paginate.js', import.meta.url), 'utf8');
-const stylesCss = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
+const stylesCss = readCss();
 const motionCss = readFileSync(new URL('../src/motion.css', import.meta.url), 'utf8');
 
 test('Controls uses a settings button and compact single-button tap toggle for units instead of sliders', () => {

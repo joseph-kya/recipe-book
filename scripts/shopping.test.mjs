@@ -1,3 +1,4 @@
+import { readCss } from './css-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -170,7 +171,7 @@ test('shareOrCopyList uses navigator.share on touch devices and navigator.clipbo
 test('copy list button is icon-only with ShoppingListIcon, tooltip, sr announcement, and fixed width', () => {
   const ingredientsSrc = readFileSync(new URL('../src/Ingredients.jsx', import.meta.url), 'utf8');
   const ornamentsSrc = readFileSync(new URL('../src/ornaments.jsx', import.meta.url), 'utf8');
-  const stylesCss = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
+  const stylesCss = readCss();
 
   assert.match(ornamentsSrc, /export function ShoppingListIcon\(/);
   assert.doesNotMatch(ornamentsSrc, /export function CopyIcon\(/);

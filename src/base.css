@@ -1,0 +1,589 @@
+/* Joseph's Recipe Book: Retro Diner, translated from design-ref/diner.html. */
+
+/* ---------- fonts: self-hosted, OFL, no network ---------- */
+@font-face {
+  font-family: 'Shrikhand';
+  src: url('../assets/fonts/Shrikhand-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lilita One';
+  src: url('../assets/fonts/LilitaOne-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kalam';
+  src: url('../assets/fonts/Kalam-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kalam';
+  src: url('../assets/fonts/Kalam-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('../assets/fonts/Nunito-VariableFont_wght.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('../assets/fonts/Nunito-Italic-VariableFont_wght.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Metric-matched fallbacks: until the web fonts arrive, Arial is sized and spaced
+   to the same width, ascent and descent, so the swap does not shift the layout.
+   Values measured in the browser against the real fonts. */
+@font-face {
+  font-family: 'Shrikhand Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 111.16%;
+  ascent-override: 92.66%;
+  descent-override: 38.68%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Lilita One Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 88.76%;
+  ascent-override: 103.65%;
+  descent-override: 24.79%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Kalam Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 96.21%;
+  ascent-override: 110.18%;
+  descent-override: 55.09%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Nunito Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 101.8%;
+  ascent-override: 99.21%;
+  descent-override: 34.38%;
+  line-gap-override: 0%;
+}
+
+/* ---------- tokens ---------- */
+:root {
+  /* The colours come from the active colourway (src/theme.css); these names
+     are the original Cherry palette's, kept as aliases so every rule follows
+     the theme. --paper and --cue are themed directly. */
+  --cherry: var(--primary);
+  --cherry-ink: var(--primary-ink); /* primary text on the card */
+  --cherry-deep: var(--primary-deep); /* small primary text on the accent */
+  --mint: var(--card);
+  --mustard: var(--accent);
+  --pink: var(--accent2);
+  --choc: var(--ink);
+  --choc-soft: var(--ink-soft);
+  --cream: var(--ground);
+  --choc-tile: var(--table-tile);
+
+  --display: 'Shrikhand', 'Shrikhand Fallback', serif;
+  --badge: 'Lilita One', 'Lilita One Fallback', sans-serif;
+  --hand: 'Kalam', 'Kalam Fallback', cursive;
+  --body: 'Nunito', 'Nunito Fallback', sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --press: 160ms;
+  --rule: 3px;
+
+  /* one spacing scale (4px steps) */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+
+  /* one type scale */
+  --fs-xs: 0.8125rem;
+  --fs-s: 0.9375rem;
+  --fs-m: 1rem;
+  --fs-l: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 1.875rem;
+  --fs-3xl: 3rem;
+
+  /* one corner-radius set */
+  --r-s: 8px;
+  --r-m: 12px;
+  --r-l: 18px;
+  --r-pill: 999px;
+  /* phone control bar: 48px buttons + padding + border + its 8px lift + shadow ≈ 4.75rem,
+     plus 2.25rem of air so the last line scrolls fully clear of it */
+  --bar-clear: 7rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--cream);
+  color: var(--choc);
+  font: 400 1rem/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Opposite light/dark bands keep focus visible on paper, cherry and the table. */
+:focus-visible {
+  outline: 3px solid var(--ring-out, var(--choc));
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ring-in, var(--cream));
+}
+
+/* ---------- the stage and the book ---------- */
+.app,
+.stage {
+  position: fixed;
+  inset: 0;
+  contain: layout style;
+}
+
+.book {
+  position: absolute;
+  touch-action: pan-y;
+}
+
+.book.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+
+.face {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: var(--cream);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.face--front,
+.face--back {
+  z-index: 3;
+  will-change: transform;
+}
+
+.face--fading {
+  z-index: 5;
+  animation: fade-out 200ms var(--ease-out) forwards;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.face-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  contain: layout paint style;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 35%, transparent) transparent;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  contain: strict;
+}
+
+/* At rest the shade is always 0: skip painting or layering it altogether.
+   While a leaf turns, promote only the shade so opacity updates stay on the
+   compositor without repainting or re-layerizing the underlying recipe page. */
+.face--rest > .shade {
+  display: none;
+}
+
+.face--front > .shade,
+.face--back > .shade,
+.face--under-l > .shade,
+.face--under-r > .shade {
+  will-change: opacity;
+}
+
+.face--R .shade {
+  background: linear-gradient(to right, color-mix(in srgb, var(--shadow) 65%, transparent), color-mix(in srgb, var(--shadow) 12%, transparent) 70%);
+}
+
+.face--L .shade {
+  background: linear-gradient(to left, color-mix(in srgb, var(--shadow) 65%, transparent), color-mix(in srgb, var(--shadow) 12%, transparent) 70%);
+}
+
+/* Phone: one page, the spine is the left edge of the screen.
+   Dark diner-ink stage prevents a cream flash when flexing at book edges. */
+.stage--narrow {
+  background: var(--shadow);
+}
+
+.book--narrow {
+  inset: 0;
+  overflow: hidden;
+  perspective: 1400px;
+}
+
+.book--narrow .face {
+  left: 0;
+  width: 100%;
+  transform-origin: left center;
+  contain: layout paint style;
+}
+
+/* Skip layout/paint for below-the-fold recipe sections while swiping onto a
+   phone page; only sections without outer shadows or tilt are skipped so no
+   rotated edge or shadow can ever clip. */
+.book--narrow:not(.measure) .recipe .ticket {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+.book--narrow:not(.measure) .recipe .step + .step {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 130px;
+}
+
+.book--narrow:not(.measure) .recipe .macros {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
+}
+
+/* Give the turning sheet a crisp paper edge over the page below. */
+.book--narrow .face--front {
+  border-right: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+/* Wide: an open book on a diner-tile table (hardware-accelerated linear gradients
+   instead of CPU-rasterized repeating-conic-gradient). */
+.stage--wide {
+  background-color: var(--table);
+  background-image:
+    linear-gradient(45deg, var(--table-tile) 25%, transparent 25%, transparent 75%, var(--table-tile) 75%),
+    linear-gradient(45deg, var(--table-tile) 25%, transparent 25%, transparent 75%, var(--table-tile) 75%);
+  background-position: 0 0, 32px 32px;
+  background-size: 64px 64px;
+}
+
+.stage--wide {
+  --ph: min(calc(100dvh - 7.5rem), 60rem);
+  --pw: min(calc(var(--ph) * 0.74), calc(50vw - 6.5rem));
+}
+
+/* Small laptops: the side arrows move under the book (see controls), so the
+   pages can take the full width without encroaching on the bottom bar. */
+@media (max-width: 1279px) {
+  .stage--wide {
+    --pw: min(calc(var(--ph) * 0.74), calc(50vw - 1.75rem));
+  }
+}
+
+.book--wide {
+  width: calc(var(--pw) * 2);
+  height: var(--ph);
+  left: calc(50% - var(--pw));
+  top: calc((100dvh - 4.75rem - var(--ph)) / 2);
+  perspective: 2600px;
+}
+
+.book--wide .face {
+  width: 50%;
+  contain: paint;
+}
+
+/* Spine vignette painted as a cheap linear-gradient instead of a 26px blurred
+   inset box-shadow on every 3D-rotated book face. The 0px-blur page-edge rules
+   stay as-is for the dark Ink colourway. */
+.book--wide .face--L {
+  left: 0;
+  transform-origin: right center;
+  border-radius: var(--r-m) 0 0 var(--r-m);
+  background-image: linear-gradient(
+    to left,
+    color-mix(in srgb, var(--shadow) 22%, transparent) 0,
+    color-mix(in srgb, var(--shadow) 11%, transparent) 6px,
+    color-mix(in srgb, var(--shadow) 4%, transparent) 14px,
+    transparent 24px
+  );
+  box-shadow:
+    inset 1px 1px 0 var(--page-edge, transparent),
+    inset 0 -1px 0 var(--page-edge, transparent);
+}
+
+.book--wide .face--R {
+  left: 50%;
+  transform-origin: left center;
+  border-radius: 0 var(--r-m) var(--r-m) 0;
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--shadow) 22%, transparent) 0,
+    color-mix(in srgb, var(--shadow) 11%, transparent) 6px,
+    color-mix(in srgb, var(--shadow) 4%, transparent) 14px,
+    transparent 24px
+  );
+  box-shadow:
+    inset -1px 1px 0 var(--page-edge, transparent),
+    inset 0 -1px 0 var(--page-edge, transparent);
+}
+
+/* ---------- shared bits ---------- */
+.page-body {
+  position: relative;
+  min-height: 100%;
+}
+
+.page-pad {
+  padding: 1.5rem 1.125rem calc(var(--bar-clear) + env(safe-area-inset-bottom));
+}
+
+/* whatever opens a page sits on the page's top margin */
+.page-pad > :first-child {
+  margin-top: 0;
+}
+
+/* Wide book pages never scroll: the paginator sizes their content to fit. */
+.book--wide .face-scroll {
+  overflow: hidden;
+}
+
+/* The paginator's off-screen page: same size and styles as a real one. */
+.book.measure {
+  left: -300vw;
+  visibility: hidden;
+  pointer-events: none;
+  transform: none;
+  contain: layout style;
+}
+
+/* Running head on a recipe's later pages, after the printed sheet's page two. */
+.running-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-2);
+  margin-bottom: var(--sp-4);
+  border-bottom: var(--rule) solid var(--choc);
+}
+
+/* the running head's rule already closes the page top: no second rule above the credits */
+.page-pad > .running-head + .credits {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.running-title {
+  font-family: var(--display);
+  font-size: clamp(0.95rem, calc(var(--pw) * 0.035), var(--fs-l));
+  line-height: 1.1;
+  color: var(--cherry);
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.running-head .eyebrow {
+  flex: none;
+  font-size: var(--fs-xs);
+}
+
+.cont-mark {
+  font-family: var(--hand);
+  font-size: var(--fs-m);
+  font-weight: 700;
+  color: var(--choc-soft);
+}
+
+.page-pad > .running-head + * {
+  margin-top: 0;
+}
+
+/* The quiet facing page when a recipe ends on the left. */
+.blank-page {
+  display: grid;
+  place-items: center;
+}
+
+.blank-page .checkers--top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.blank-cupcake {
+  width: 5rem;
+  opacity: 0.35;
+  transform: rotate(-8deg);
+}
+
+.book--wide .page-pad {
+  padding: 2rem 2.25rem 3rem;
+}
+
+/* Exact 2-row 7px checkerboard using axis-aligned 1D linear gradients instead
+   of CPU-rasterized repeating-conic-gradient (identical pixels on every GPU). */
+.checkers {
+  height: 14px;
+  --checker-alt: var(--cream);
+  background:
+    linear-gradient(90deg, var(--checker-alt) 0 7px, var(--c) 7px 14px) 0 0 / 14px 7px repeat-x,
+    linear-gradient(90deg, var(--c) 0 7px, var(--checker-alt) 7px 14px) 0 7px / 14px 7px repeat-x;
+  contain: layout paint style;
+}
+
+.checkers--choc {
+  --c: var(--checker-choc, var(--choc));
+}
+
+.checkers--cherry {
+  --c: var(--checker-cherry, var(--cherry));
+}
+
+.checkers--bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.eyebrow {
+  font-family: var(--badge);
+  color: var(--cherry);
+  font-size: var(--fs-s);
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+}
+
+/* Buttons: hard choc shadow; the face presses into it. */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  border: var(--rule) solid var(--choc);
+  border-radius: var(--r-pill);
+  font-family: var(--badge);
+  font-size: var(--fs-l);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--press) var(--ease-out);
+}
+
+/* An outer shadow always paints behind the face, even inside a transform's
+   stacking context. Never use a negative-z-index child for this shadow. */
+.btn {
+  --btn-shadow: 4px 4px 0 var(--shadow);
+  box-shadow: var(--btn-shadow);
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 3px var(--ring-in, var(--cream)), var(--btn-shadow);
+}
+
+.btn--cherry {
+  background: var(--btn-primary, var(--cherry));
+  color: var(--btn-primary-ink, var(--cream));
+}
+
+.btn--cream {
+  background: var(--cover-btn);
+  color: var(--cover-btn-ink);
+}
+
+.btn:active {
+  --btn-shadow: 1px 1px 0 var(--shadow);
+  transform: translate(3px, 3px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    --btn-shadow: 5px 5px 0 var(--shadow);
+    transform: translate(-1px, -1px);
+  }
+  .btn:active {
+    --btn-shadow: 1px 1px 0 var(--shadow);
+    transform: translate(3px, 3px);
+  }
+}
+
+.btn-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.cupcake {
+  display: block;
+}
+

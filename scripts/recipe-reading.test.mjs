@@ -2,10 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import {
+  cachedRecipeSummary,
   computeDifficulty,
   computeTotalTime,
   formatTotalTime,
   parseStatTime,
+  recipeFacts,
   recipeSummary,
 } from '../src/recipeMeta.js';
 import { readingCopyFor, readingText } from '../src/recipe-reading-i18n.js';
@@ -94,13 +96,59 @@ test('readingText covers EN, DE, and FR with complete keys and distinct translat
   assert.equal(readingCopyFor('fr'), readingText.fr);
 });
 
-test('Ingredients, Method, and recipe-reading.css preserve tactile flat-retro contracts', () => {
+test('recipeFacts builds flat hero facts row from recipe times + total + effort without placeholders or yield', () => {
+  const bySlug = Object.fromEntries(recipes.map((r) => [r.slug, r]));
+
+  const browniesEn = recipeFacts(bySlug['fudge-brownies'], 'en');
+  assert.deepEqual(
+    browniesEn.map((f) => [f.key, f.value, f.label]),
+    [
+      ['prep', '30 min', 'prep'],
+      ['bake', '35 min', 'bake'],
+      ['total', '1 h 5 min', 'total'],
+      ['effort', 'Easy', 'effort'],
+    ],
+  );
+
+  // Prep comes before bake even when the recipe JSON lists oven time first.
+  const quarkDe = recipeFacts(bySlug['berry-quark-bake'], 'de');
+  assert.deepEqual(
+    quarkDe.map((f) => [f.key, f.value, f.label]),
+    [
+      ['prep', '~20 min', 'Zubereitung'],
+      ['bake', '30–40 min', 'bei 160 °C'],
+      ['total', '~50–60 min', 'gesamt'],
+      ['effort', 'Einfach', 'Aufwand'],
+    ],
+  );
+
+  // Recipes with explicit total stat omit duplicate total and omit missing prep (no placeholder).
+  const cloudFr = recipeFacts(bySlug['protein-cloud-cheesecake'], 'fr');
+  assert.deepEqual(
+    cloudFr.map((f) => [f.key, f.value, f.label]),
+    [
+      ['bake', '10 + 45 min', 'au four'],
+      ['total', '~1 h 15 min', 'total'],
+      ['effort', 'Moyen', 'niveau'],
+    ],
+  );
+
+  // Minimal recipe with no time stats omits prep/bake/total without placeholders.
+  const minimal = recipeFacts({ en: { stats: [{ value: '12', label: 'cookies' }], groups: [], steps: [] } }, 'en');
+  assert.deepEqual(minimal.map((f) => [f.key, f.value, f.label]), [['effort', 'Easy', 'effort']]);
+  assert.deepEqual(cachedRecipeSummary(bySlug['fudge-brownies']), recipeSummary(bySlug['fudge-brownies']));
+});
+
+test('pages, Ingredients, Method, and recipe-reading.css preserve tactile flat-retro contracts', () => {
+  const pagesSrc = readFileSync(new URL('../src/pages.jsx', import.meta.url), 'utf8');
   const ingredientsSrc = readFileSync(new URL('../src/Ingredients.jsx', import.meta.url), 'utf8');
   const methodSrc = readFileSync(new URL('../src/Method.jsx', import.meta.url), 'utf8');
   const readingCss = readFileSync(new URL('../src/recipe-reading.css', import.meta.url), 'utf8');
 
+  assert.match(pagesSrc, /recipeFacts\(recipe,\s*lang\)/);
+  assert.match(pagesSrc, /className="facts stats"/);
   assert.match(ingredientsSrc, /import '\.\/recipe-reading\.css';/);
-  assert.match(ingredientsSrc, /<RecipeGlance recipe=\{recipe\} lang=\{lang\} \/>/);
+  assert.doesNotMatch(ingredientsSrc, /RecipeGlance/);
   assert.match(ingredientsSrc, /className="menu-bar"/);
   assert.match(ingredientsSrc, /<StepProgress className="menu-progress" doneCount=\{gotCount\} totalSteps=\{totalItems\} \/>/);
 

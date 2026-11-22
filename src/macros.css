@@ -30,7 +30,8 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: var(--sp-2) 0 0;
-  border: 2px solid var(--choc);
+  border: 0;
+  border-radius: var(--r-m);
   background: var(--paper);
 }
 
@@ -44,7 +45,7 @@
 }
 
 .macros-cell + .macros-cell {
-  border-left: 1px dashed var(--choc);
+  border-left: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
 }
 
 .macros-cell dt {

@@ -1,8 +1,6 @@
 import { Fragment, memo, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { CheckIcon, ResetIcon, ShoppingListIcon } from './ornaments.jsx';
-import { ContMark, cx, StepProgress, useRecipeText } from './recipeUI.jsx';
-import { readingCopyFor } from './recipe-reading-i18n.js';
-import { recipeSummary } from './recipeMeta.js';
+import { cx, StepProgress, useRecipeText } from './recipeUI.jsx';
 import { scaleAmount } from './scale.js';
 import { clearGotItems, formatShoppingList, getGotItems, shareOrCopyList, subscribeShopping, toggleGotItem } from './shopping.js';
 import { amountsFor } from './units.js';
@@ -61,18 +59,6 @@ const allItems = (r) => {
   return list;
 };
 
-const summaryCache = new WeakMap();
-function cachedRecipeSummary(recipe) {
-  const key = recipe?.en || recipe?.de || recipe?.fr;
-  if (!key) return recipeSummary(recipe);
-  let summary = summaryCache.get(key);
-  if (!summary) {
-    summary = recipeSummary(recipe);
-    summaryCache.set(key, summary);
-  }
-  return summary;
-}
-
 const EMPTY_GOT = new Set();
 const noopSubscribe = () => () => {};
 
@@ -82,30 +68,6 @@ function useGotItems(slug, measure = false) {
     () => (measure ? EMPTY_GOT : getGotItems(slug)),
   );
 }
-
-const RecipeGlance = memo(function RecipeGlance({ recipe, lang }) {
-  const rt = readingCopyFor(lang);
-  const { totalTimeLabel, difficulty } = cachedRecipeSummary(recipe);
-  const diffLabel = rt.difficulty[difficulty.key];
-  return (
-    <dl
-      className={cx('recipe-glance', !totalTimeLabel && 'recipe-glance--single')}
-      aria-label={rt.glanceLabel}
-      lang={lang}
-    >
-      {totalTimeLabel && (
-        <div className="recipe-glance-cell">
-          <dt className="recipe-glance-label">{rt.totalTime}</dt>
-          <dd className="recipe-glance-value">{totalTimeLabel}</dd>
-        </div>
-      )}
-      <div className="recipe-glance-cell">
-        <dt className="recipe-glance-label">{rt.effort}</dt>
-        <dd className="recipe-glance-value">{diffLabel}</dd>
-      </div>
-    </dl>
-  );
-});
 
 const IngredientRow = memo(function IngredientRow({
   slug,
@@ -220,7 +182,8 @@ const IngredientsInner = memo(function IngredientsInner({
   }, [shown]);
 
   // The first piece of the card pairs title + shopping actions on one bar,
-  // followed by the at-a-glance stub and portion scaler.
+  // followed by the portion scaler. Continuation pages render nothing extra
+  // above the rows because the running folio already names the recipe.
   const normalHead = (measure || !cont) && (
     <div className="menu-head" data-head="normal">
       <div className="menu-bar">
@@ -262,32 +225,17 @@ const IngredientsInner = memo(function IngredientsInner({
           </span>
         </div>
       </div>
-      <RecipeGlance recipe={recipe} lang={lang} />
       <Scaler recipe={recipe} text={r} textLang={textLang} t={t} measure={measure} />
       {factor !== 1 && <p className="scale-note">{t.scaleNote}</p>}
     </div>
   );
-  const contHead = (measure || cont) && (
-    <div className="menu-head--cont" data-head="cont">
-      <h2 className="menu-title" lang={textLang}>
-        {r.ingredients_headline}
-        <ContMark t={t} lang={lang} />
-      </h2>
-      <StepProgress className="menu-progress" doneCount={gotCount} totalSteps={totalItems} />
-    </div>
-  );
   return (
-    <section className="menu" aria-label={cont ? `${t.ingredients} ${t.cont}` : t.ingredients} data-card="menu">
-      {measure ? (
-        <>
-          {normalHead}
-          {contHead}
-        </>
-      ) : cont ? (
-        contHead
-      ) : (
-        normalHead
-      )}
+    <section
+      className={cx('menu', cont && 'menu--cont')}
+      aria-label={cont ? `${t.ingredients} ${t.cont}` : t.ingredients}
+      data-card="menu"
+    >
+      {normalHead}
       {groupEntries.map(([gi, iis]) => {
         const g = r.groups[gi];
         return (
@@ -323,7 +271,7 @@ const IngredientsInner = memo(function IngredientsInner({
   );
 });
 
-export default memo(function Ingredients({ recipe, lang, units, items, cont = false, measure = false }) {
+export default memo(function Ingredients({ recipe, lang, units, items, cont = false, continued = false, measure = false }) {
   const { factor, custom } = useScale(recipe);
   return (
     <IngredientsInner
@@ -331,7 +279,7 @@ export default memo(function Ingredients({ recipe, lang, units, items, cont = fa
       lang={lang}
       units={units}
       items={items}
-      cont={cont}
+      cont={Boolean(cont || continued)}
       measure={measure}
       factor={factor}
       custom={custom}

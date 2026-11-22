@@ -43,7 +43,7 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 180ms var(--ease-out);
+  transition: opacity var(--dur-exit) var(--ease-out);
 }
 
 .photo-frame img.is-loaded {
@@ -64,18 +64,32 @@
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  padding: 0.5rem 0.15rem;
-  margin: -0.5rem -0.15rem;
+  padding: var(--sp-2) var(--sp-1);
+  margin: calc(var(--sp-2) * -1) calc(var(--sp-1) * -1);
   border-radius: var(--r-s);
   font-weight: 700;
   color: var(--cherry);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
+  transition:
+    transform var(--press) var(--ease-out),
+    color var(--press) var(--ease-out);
+}
+
+.photo-credit a:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .photo-frame img {
     transition: none;
     opacity: 1;
+  }
+  .photo-credit a {
+    transition: color 120ms var(--ease-out);
+  }
+  .photo-credit a:active {
+    transform: none;
   }
 }

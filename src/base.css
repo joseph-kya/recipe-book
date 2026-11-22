@@ -107,6 +107,8 @@
   --dur-micro: 160ms; /* ticks, toggles, small swaps */
   --dur-small: 220ms; /* chips, step slides, popovers */
   --dur-exit: 180ms; /* every exit is shorter than its entrance */
+  --dur-bar: 240ms; /* phone bar hide/show on scroll */
+  --dur-reduce: 150ms; /* reduced-motion crossfades */
   --dur-sheet-in: 420ms; /* edge-attached sheet, drawer curve */
   --dur-sheet-out: 220ms;
   --stagger: 40ms; /* first-visit lists only, first 5 items, total <= 240ms */
@@ -157,9 +159,15 @@ body {
 body {
   background: var(--cream);
   color: var(--choc);
+  caret-color: var(--primary);
   font: 400 1rem/1.55 var(--body);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 42%, var(--ground));
+  color: var(--ink);
 }
 
 h1,
@@ -244,7 +252,7 @@ button {
 
 .face--fading {
   z-index: 5;
-  animation: fade-out 200ms var(--ease-out) forwards;
+  animation: fade-out var(--dur-exit) var(--ease-out) forwards;
 }
 
 @keyframes fade-out {
@@ -276,7 +284,8 @@ button {
 /* At rest the shade is always 0: skip painting or layering it altogether.
    While a leaf turns, promote only the shade so opacity updates stay on the
    compositor without repainting or re-layerizing the underlying recipe page. */
-.face--rest > .shade {
+.face--rest > .shade,
+.face--standby > .shade {
   display: none;
 }
 
@@ -332,11 +341,6 @@ button {
   contain-intrinsic-size: auto 120px;
 }
 
-/* Give the turning sheet a crisp paper edge over the page below. */
-.book--narrow .face--front {
-  border-right: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
-}
-
 /* Wide: an open book on a diner-tile table (hardware-accelerated linear gradients
    instead of CPU-rasterized repeating-conic-gradient). */
 .stage--wide {
@@ -374,19 +378,16 @@ button {
   contain: paint;
 }
 
-/* Spine vignette painted as a cheap linear-gradient instead of a 26px blurred
-   inset box-shadow on every 3D-rotated book face. The 0px-blur page-edge rules
-   stay as-is for the dark Ink colourway. */
+/* Flat 2px spine crease on each inner edge (hard stops, no soft gradient).
+   The 0px-blur page-edge rules stay as-is for the dark Ink colourway. */
 .book--wide .face--L {
   left: 0;
   transform-origin: right center;
   border-radius: var(--r-m) 0 0 var(--r-m);
   background-image: linear-gradient(
     to left,
-    color-mix(in srgb, var(--shadow) 22%, transparent) 0,
-    color-mix(in srgb, var(--shadow) 11%, transparent) 6px,
-    color-mix(in srgb, var(--shadow) 4%, transparent) 14px,
-    transparent 24px
+    color-mix(in srgb, var(--ink) 14%, transparent) 0 2px,
+    transparent 2px
   );
   box-shadow:
     inset 1px 1px 0 var(--page-edge, transparent),
@@ -399,10 +400,8 @@ button {
   border-radius: 0 var(--r-m) var(--r-m) 0;
   background-image: linear-gradient(
     to right,
-    color-mix(in srgb, var(--shadow) 22%, transparent) 0,
-    color-mix(in srgb, var(--shadow) 11%, transparent) 6px,
-    color-mix(in srgb, var(--shadow) 4%, transparent) 14px,
-    transparent 24px
+    color-mix(in srgb, var(--ink) 14%, transparent) 0 2px,
+    transparent 2px
   );
   box-shadow:
     inset -1px 1px 0 var(--page-edge, transparent),
@@ -580,6 +579,7 @@ button {
 .btn:active {
   --btn-shadow: 1px 1px 0 var(--shadow);
   transform: translate(3px, 3px);
+  transition-duration: var(--dur-press);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -590,6 +590,7 @@ button {
   .btn:active {
     --btn-shadow: 1px 1px 0 var(--shadow);
     transform: translate(3px, 3px);
+    transition-duration: var(--dur-press);
   }
 }
 

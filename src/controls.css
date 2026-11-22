@@ -11,23 +11,36 @@
   text-decoration: none;
 }
 
+/* Prev/next: flat mustard discs, no ring; disabled = lower-opacity tonal. */
 .ctl--turn {
   width: 3rem;
   height: 3rem;
   border-radius: 50%;
   background: var(--mustard);
-  border: var(--rule) solid var(--choc);
+  border: 0;
   color: var(--choc);
-  transition: transform var(--press) var(--ease-out), opacity 200ms ease;
+  transition:
+    transform var(--press) var(--ease-out),
+    opacity var(--dur-small) var(--ease-out),
+    background-color var(--press) var(--ease-out);
 }
 
 .ctl--turn:active:not(:disabled) {
-  transform: scale(0.94);
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
 }
 
 .ctl--turn:disabled {
-  opacity: 0.35;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--ink);
+  opacity: 0.38;
   cursor: default;
+}
+
+.controls--wide .ctl--turn:disabled {
+  background: color-mix(in srgb, var(--table-ink) 12%, transparent);
+  color: var(--table-ink);
+  opacity: 0.42;
 }
 
 .ctl--turn:disabled:active {
@@ -45,7 +58,7 @@
   gap: 0.35rem;
 }
 
-/* settings: flat round icon button matching the keep-awake slot */
+/* Settings: flat round icon button, no ring. */
 .ctl--settings {
   width: 3rem;
   height: 3rem;
@@ -53,70 +66,42 @@
   color: inherit;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 160ms ease, transform var(--press) var(--ease-out);
+  transition:
+    background-color var(--press) var(--ease-out),
+    transform var(--press) var(--ease-out);
 }
 
 .ctl--settings .ctl-icon {
   display: block;
 }
 
-/* keep-awake: a flat round toggle, filled while the screen is held on */
-.ctl--awake {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  border: var(--rule) solid transparent;
-  color: inherit;
-  overflow: hidden;
-  transform-origin: center center;
-  touch-action: manipulation;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color 160ms ease, border-color 160ms ease;
+.ctl--settings:active {
+  background-color: color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
-.ctl--awake .ctl-icon {
-  display: block;
-}
-
-.ctl--awake[aria-pressed='true'] {
-  background: var(--mustard);
-  border-color: var(--choc);
-  color: var(--choc);
-}
-
-.ctl--awake[aria-pressed='true'] .ctl-flip--in .ctl-icon {
-  transform: rotate(45deg);
-}
-
-.ctl--awake .ctl-flip--out .ctl-icon {
-  transform: none;
-}
-
-.ctl--awake .ctl-flip--out .ctl-icon--tilted {
-  transform: rotate(45deg);
-}
-
-.ctl--awake:active {
-  transform: translateY(2px) scale(1.04, 0.89);
+.controls--wide .ctl--settings:active {
+  background-color: color-mix(in srgb, var(--table-ink) 18%, transparent);
 }
 
 .ctl--contents {
-  padding: 0 var(--sp-3);
+  padding: 0 var(--sp-4);
   border-radius: var(--r-pill);
   font-family: var(--badge);
   font-size: var(--fs-m);
-  transition: transform var(--press) var(--ease-out), background-color 160ms ease;
+  white-space: nowrap;
+  transition:
+    transform var(--press) var(--ease-out),
+    background-color var(--press) var(--ease-out);
 }
 
 .ctl--contents:active {
-  transform: scale(0.96);
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
   background-color: color-mix(in srgb, var(--ink) 10%, transparent);
 }
 
 .controls--wide .ctl--contents:active {
-  background-color: color-mix(in srgb, var(--table-ink) 14%, transparent);
+  background-color: color-mix(in srgb, var(--table-ink) 16%, transparent);
 }
 
 .controls--narrow .ctl--contents[aria-current='page'] {
@@ -132,13 +117,15 @@
   text-align: center;
 }
 
-/* Compact tap toggles for language (EN/DE) and units (cups/g). */
+/* Units toggle: flat filled tonal chip (no ring) with label flip animation. */
 .ctl--toggle {
   min-width: 3rem;
   min-height: 3rem;
-  padding: 0 12px;
-  border: 2px solid var(--choc);
+  padding: 0 14px;
+  border: 0;
   border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--choc);
   font-family: var(--badge);
   font-size: var(--fs-s);
   line-height: 1;
@@ -149,7 +136,7 @@
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 160ms ease;
+  transition: background-color var(--press) var(--ease-out);
 }
 
 .ctl--toggle:active {
@@ -196,7 +183,7 @@
   display: none;
 }
 
-/* Phone: an opaque menu-card keeps contrast independent of scrolling content. */
+/* Phone: printed-object pill keeps its 2px stroke + hard offset shadow. */
 .controls--narrow {
   position: fixed;
   z-index: 20;
@@ -209,7 +196,7 @@
   gap: 0.25rem;
   padding: 0.3rem;
   background: var(--cream);
-  border: var(--rule) solid var(--choc);
+  border: 2px solid var(--choc);
   border-radius: var(--r-pill);
   box-shadow: 4px 4px 0 var(--shadow);
   contain: layout style;
@@ -260,8 +247,8 @@
   gap: var(--sp-2);
 }
 
-/* Six real targets fit comfortably at 360px and 390px in both EN and DE. */
-@media (min-width: 360px) and (max-width: 479px) {
+/* Five real targets fit comfortably at 320px–479px in EN, DE, and FR. */
+@media (max-width: 479px) {
   .controls--narrow {
     left: 0.375rem;
     right: 0.375rem;
@@ -269,24 +256,24 @@
     padding: var(--sp-1);
   }
   .controls--narrow .ctl-middle {
-    gap: 0.375rem;
+    gap: var(--sp-2);
   }
   .controls--narrow .ctl {
     min-width: 44px;
     min-height: 44px;
   }
-  .controls--narrow :is(.ctl--turn, .ctl--contents, .ctl--settings, .ctl--awake) {
+  .controls--narrow :is(.ctl--turn, .ctl--contents, .ctl--settings) {
     width: 44px;
     height: 44px;
   }
   .controls--narrow .ctl--toggle {
-    padding: 0 11px;
+    padding: 0 12px;
     font-size: 0.875rem;
   }
 }
 
-/* Compact phones: arrows and Contents on one row, toggles and sun on the next. */
-@media (max-width: 359px) {
+/* Ultra-compact phones (< 320px): keep every target >= 44px on two rows. */
+@media (max-width: 319px) {
   :root { --bar-clear: 10.5rem; }
   .controls--narrow {
     flex-wrap: wrap;
@@ -302,19 +289,18 @@
   }
   .controls--narrow .ctl--contents {
     order: 2;
-    /* takes the rest of row one, so toggles and sun share row two */
     flex: 1 0 calc(100% - 7rem);
     width: auto;
   }
   .controls--narrow .ctl--next {
     order: 3;
   }
-  .controls--narrow :is(.ctl--settings, .ctl--toggle, .ctl--awake) {
+  .controls--narrow :is(.ctl--settings, .ctl--toggle) {
     order: 4;
   }
 }
 
-/* Wide: arrows beside the book, the rest on the table below it. */
+/* Wide: arrows beside the book, flat chips row on the table below it. */
 .controls--wide {
   color: var(--table-ink);
 }
@@ -332,8 +318,8 @@
 }
 
 .controls--wide .ctl--contents::after {
-  content: 'Contents';
-  content: 'Contents' / '';
+  content: 'Sommaire';
+  content: 'Sommaire' / '';
   grid-area: 1 / 1;
   height: 0;
   overflow: hidden;
@@ -391,7 +377,7 @@
 }
 
 .controls--wide .ctl--toggle {
-  border-color: var(--table-ink);
+  background: color-mix(in srgb, var(--table-ink) 14%, transparent);
   color: var(--table-ink);
 }
 
@@ -410,18 +396,19 @@
     transform: scale(1.06);
   }
   .ctl--turn:not(:disabled):active {
-    transform: scale(0.94);
+    transform: scale(var(--press-scale));
+    transition-duration: var(--dur-press);
   }
-  .controls--wide .ctl--contents:not([aria-current='page']):hover {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-  }
-  .controls--wide :is(.ctl--settings, .ctl--toggle, .ctl--awake:not([aria-pressed='true'])):hover {
+  .controls--wide :is(.ctl--contents:not([aria-current='page']), .ctl--settings):hover {
     background-color: color-mix(in srgb, var(--table-ink) 14%, transparent);
   }
-  .controls--narrow :is(.ctl--contents:not([aria-current='page']), .ctl--settings, .ctl--toggle, .ctl--awake:not([aria-pressed='true'])):hover {
+  .controls--wide .ctl--toggle:hover {
+    background-color: color-mix(in srgb, var(--table-ink) 22%, transparent);
+  }
+  .controls--narrow :is(.ctl--contents:not([aria-current='page']), .ctl--settings):hover {
     background-color: color-mix(in srgb, var(--ink) 8%, transparent);
   }
+  .controls--narrow .ctl--toggle:hover {
+    background-color: color-mix(in srgb, var(--ink) 16%, transparent);
+  }
 }
-

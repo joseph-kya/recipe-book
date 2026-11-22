@@ -181,11 +181,14 @@ test('entries are quiet, lazy and hidden without Firebase; the link is never fet
   assert.match(sync, /auth\.currentUser\?\.uid \|\| null/);
 
   const css = read('src/auth/feedback.css');
+  const sheetCss = read('src/sheet.css');
+  const combined = `${sheetCss}\n${css}`;
   assert.doesNotMatch(css, /box-shadow|border:(?!\s*0;)|\bring\b|glow|ribbon|chevron/i, 'flat: no shadows, borders, rings or glows');
+  assert.doesNotMatch(combined, /@keyframes\b|transition(?:-property)?\s*:[^;]*\ball\b|\bease-in\b(?!-out)/i, 'shared sheet stays interruptible with tokens');
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /min-height: 2\.75rem/);
-  assert.match(css, /width: 2\.75rem;\s*height: 2\.75rem;/, '44px close button');
+  assert.match(combined, /width: 2\.75rem;\s*height: 2\.75rem;/, '44px close button');
   assert.match(css, /font-size: 1rem/, '16px fields avoid iOS zoom');
   // Only the book's shared keyboard-focus outline, never a decorative one.
-  for (const m of css.matchAll(/([^{}]+)\{[^}]*\boutline: 3px/g)) assert.match(m[1], /focus-visible/);
+  for (const m of combined.matchAll(/([^{}]+)\{[^}]*\boutline: 3px/g)) assert.match(m[1], /focus-visible/);
 });

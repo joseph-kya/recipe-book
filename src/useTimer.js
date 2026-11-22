@@ -1,6 +1,16 @@
 import { useEffect, useState } from 'react';
 import { getDuration, getRecipeTimers, getTimer, reconcileTimer, remainingSeconds, subscribe } from './timer.js';
 
+const DONE_PULSE_FRAMES = [
+  { transform: 'scale(1)' },
+  { transform: 'scale(1.04)' },
+  { transform: 'scale(1)' },
+  { transform: 'scale(1.04)' },
+  { transform: 'scale(1)' },
+];
+const DONE_PULSE_OPTS = { duration: 640, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' };
+const pulsedTimers = new WeakSet();
+
 // Live view of one step timer: { state: 'idle' | 'running' | 'paused' | 'done', remaining, seconds, total }.
 export function useTimer(key, fallback = 0) {
   const read = () => {
@@ -33,6 +43,28 @@ export function useTimer(key, fallback = 0) {
     return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view.state, key]);
+
+  // Two gentle scale pulses (1 -> 1.04) via WAAPI when a timer finishes;
+  // reduced motion keeps the colour change only.
+  useEffect(() => {
+    if (view.state !== 'done' || typeof document === 'undefined') return undefined;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+    const anims = [];
+    const els = [];
+    for (const el of document.querySelectorAll('.step-timer--done')) {
+      if (pulsedTimers.has(el)) continue;
+      pulsedTimers.add(el);
+      els.push(el);
+      const anim = el.animate?.(DONE_PULSE_FRAMES, DONE_PULSE_OPTS);
+      if (anim) anims.push(anim);
+    }
+    return () => {
+      for (const anim of anims) anim.cancel?.();
+      for (const el of els) pulsedTimers.delete(el);
+    };
+  }, [view.state]);
 
   return view;
 }

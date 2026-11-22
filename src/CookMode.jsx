@@ -1,32 +1,83 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useHoldWakeLock } from './Awake.jsx';
 import { reducedMotion } from './motion.js';
-import { Checkers, CloseIcon, Cupcake, TimerIcon } from './ornaments.jsx';
-import { StepBody, StepDot, setStepDone, toggleStepDone, useDoneSteps, useRecipeText } from './pages.jsx';
-import { animateSpring, makeSpring, rubberband } from './spring.js';
+import { Checkers, CheckIcon, CloseIcon, Cupcake, TimerIcon } from './ornaments.jsx';
+import { StepBody, setStepDone, toggleStepDone, useDoneSteps, useRecipeText } from './pages.jsx';
+import { SPRINGS, animateSpring, makeSpring, rubberband } from './spring.js';
 import { formatRemaining, parseDuration } from './timer.js';
 import { useRecipeTimers } from './useTimer.js';
 import './cook.css';
 
-const REBOUND_SPRING = makeSpring({ response: 0.28, damping: 0.88 });
+const SNAP_SPRING = makeSpring(SPRINGS.snap);
+const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+const DUR_IN = 220; // --dur-small
+const DUR_OUT = 180; // --dur-exit
+const DUR_REDUCED = 140;
 const FOCUSABLE =
   'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
+
+const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+
+function StepContent({ recipe, r, textLang, t, stepIndex, isCurrentDone, onToggleDone, ghost = false, doneHeadingRef }) {
+  const totalSteps = r.steps.length;
+  if (stepIndex >= totalSteps) {
+    return (
+      <div className="cook-pane-inner cook-pane-inner--done">
+        <Cupcake className="cook-done-cupcake" />
+        <h2 ref={ghost ? undefined : doneHeadingRef} tabIndex={ghost ? undefined : -1} className="cook-done-title">
+          {t.cookDoneTitle}
+        </h2>
+        <p className="cook-done-body">{t.cookDoneBody}</p>
+      </div>
+    );
+  }
+  const step = r.steps[stepIndex];
+  return (
+    <div className={`cook-pane-inner${isCurrentDone ? ' cook-pane-inner--step-done' : ''}`} lang={textLang}>
+      <div className="cook-step-head">
+        {ghost ? (
+          <span className="cook-step-num" aria-hidden="true">
+            <span>{stepIndex + 1}</span>
+            {isCurrentDone && <CheckIcon className="cook-step-check" />}
+          </span>
+        ) : (
+          <button
+            type="button"
+            className="cook-step-num"
+            aria-pressed={isCurrentDone}
+            aria-label={t.cookToggleDone(stepIndex + 1, isCurrentDone)}
+            onClick={onToggleDone}
+          >
+            <span aria-hidden="true">{stepIndex + 1}</span>
+            {isCurrentDone && <CheckIcon className="cook-step-check" />}
+          </button>
+        )}
+      </div>
+      <StepBody recipe={recipe} step={step} stepIndex={stepIndex} t={t} headingLevel={2} measure={ghost} />
+    </div>
+  );
+}
 
 export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
   const { r, textLang, t } = useRecipeText(recipe, lang);
   const totalSteps = r.steps.length;
   const [stepIndex, setStepIndex] = useState(() => Math.min(Math.max(0, initialStep), totalSteps));
+  const [ghost, setGhost] = useState(null); // { stepIndex, dir, fromX, id }
   const doneSteps = useDoneSteps(recipe.slug);
   const recipeTimers = useRecipeTimers(recipe.slug);
 
   const dialogRef = useRef(null);
   const stageRef = useRef(null);
-  const cardRef = useRef(null);
+  const paneRef = useRef(null);
+  const ghostRef = useRef(null);
   const doneHeadingRef = useRef(null);
   const dirRef = useRef(0);
+  const swipeRef = useRef(null);
+  const ghostIdRef = useRef(0);
   const mountedRef = useRef(false);
   const springRef = useRef(null);
   const stepAnimRef = useRef(null);
+  const ghostAnimRef = useRef(null);
   const dragRef = useRef(null);
 
   // Hold a screen wake lock for as long as Cook mode is open; release on close.
@@ -45,39 +96,97 @@ export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
     springRef.current = null;
     stepAnimRef.current?.cancel();
     stepAnimRef.current = null;
-    if (cardRef.current) cardRef.current.style.transform = '';
+    ghostAnimRef.current?.cancel();
+    ghostAnimRef.current = null;
+    if (paneRef.current) {
+      paneRef.current.style.transform = '';
+      paneRef.current.style.opacity = '';
+    }
   }, []);
 
+  const transitionTo = useCallback(
+    (target, { instant = false, markCurrentDone = false, swipe = null } = {}) => {
+      setStepIndex((cur) => {
+        const clamped = Math.min(Math.max(0, target), totalSteps);
+        if (clamped === cur) return cur;
+        if (markCurrentDone && cur < totalSteps) {
+          setStepDone(recipe.slug, cur, true);
+        }
+        if (instant) {
+          dirRef.current = 0;
+          swipeRef.current = null;
+          setGhost(null);
+        } else {
+          const dir = clamped > cur ? 1 : -1;
+          dirRef.current = dir;
+          swipeRef.current = swipe;
+          ghostIdRef.current += 1;
+          setGhost({
+            stepIndex: cur,
+            dir,
+            fromX: swipe ? swipe.offsetX : 0,
+            id: ghostIdRef.current,
+          });
+        }
+        return clamped;
+      });
+    },
+    [recipe.slug, totalSteps],
+  );
+
   const goNext = useCallback(
-    ({ instant = false } = {}) => {
+    ({ instant = false, swipe = null } = {}) => {
       setStepIndex((cur) => {
         if (cur >= totalSteps) return cur;
         setStepDone(recipe.slug, cur, true);
-        dirRef.current = instant ? 0 : 1;
+        if (instant) {
+          dirRef.current = 0;
+          swipeRef.current = null;
+          setGhost(null);
+        } else {
+          dirRef.current = 1;
+          swipeRef.current = swipe;
+          ghostIdRef.current += 1;
+          setGhost({
+            stepIndex: cur,
+            dir: 1,
+            fromX: swipe ? swipe.offsetX : 0,
+            id: ghostIdRef.current,
+          });
+        }
         return cur + 1;
       });
     },
     [recipe.slug, totalSteps],
   );
 
-  const goPrev = useCallback(({ instant = false } = {}) => {
+  const goPrev = useCallback(({ instant = false, swipe = null } = {}) => {
     setStepIndex((cur) => {
       if (cur <= 0) return cur;
-      dirRef.current = instant ? 0 : -1;
+      if (instant) {
+        dirRef.current = 0;
+        swipeRef.current = null;
+        setGhost(null);
+      } else {
+        dirRef.current = -1;
+        swipeRef.current = swipe;
+        ghostIdRef.current += 1;
+        setGhost({
+          stepIndex: cur,
+          dir: -1,
+          fromX: swipe ? swipe.offsetX : 0,
+          id: ghostIdRef.current,
+        });
+      }
       return cur - 1;
     });
   }, []);
 
   const jumpToStep = useCallback(
     (target) => {
-      setStepIndex((cur) => {
-        const clamped = Math.min(Math.max(0, target), totalSteps);
-        if (clamped === cur) return cur;
-        dirRef.current = clamped > cur ? 1 : -1;
-        return clamped;
-      });
+      transitionTo(target);
     },
-    [totalSteps],
+    [transitionTo],
   );
 
   // Move focus into the dialog on open.
@@ -86,46 +195,149 @@ export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
     return () => {
       springRef.current?.stop();
       stepAnimRef.current?.cancel();
+      ghostAnimRef.current?.cancel();
     };
   }, []);
 
-  // Animate step transitions (transform + opacity only), reset card scroll, and keep focus valid on Done.
+  // Animate step transitions (transform + opacity only, fully interruptible),
+  // reset step scroll, and keep focus valid on the Done screen.
   useLayoutEffect(() => {
     if (!mountedRef.current) {
       mountedRef.current = true;
-      if (!reducedMotion() && dialogRef.current?.animate) {
+      if (dialogRef.current?.animate) {
+        const reduce = reducedMotion();
         const anim = dialogRef.current.animate(
-          [
-            { opacity: 0, transform: 'translateY(8px)' },
-            { opacity: 1, transform: 'translateY(0)' },
-          ],
-          { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+          reduce
+            ? [{ opacity: 0 }, { opacity: 1 }]
+            : [
+                { opacity: 0, transform: 'translateY(8px)' },
+                { opacity: 1, transform: 'translateY(0)' },
+              ],
+          { duration: reduce ? DUR_REDUCED : DUR_IN, easing: EASE_OUT },
         );
         return () => anim.cancel();
       }
-      return;
+      return undefined;
     }
 
     stopMotion();
-    if (cardRef.current) cardRef.current.scrollTop = 0;
+    const pane = paneRef.current;
+    if (pane) pane.scrollTop = 0;
     const dir = dirRef.current;
+    const swipe = swipeRef.current;
     dirRef.current = 0;
+    swipeRef.current = null;
+
     if (isDoneScreen) {
       doneHeadingRef.current?.focus();
     }
-    if (dir && !reducedMotion() && cardRef.current?.animate) {
-      const anim = cardRef.current.animate(
+
+    if (!dir) return undefined;
+
+    const reduce = reducedMotion();
+    const ghostEl = ghostRef.current;
+    const activeGhostId = ghostIdRef.current;
+
+    if (reduce) {
+      if (ghostEl?.animate) {
+        const gAnim = ghostEl.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 120,
+          easing: EASE_OUT,
+          fill: 'forwards',
+        });
+        ghostAnimRef.current = gAnim;
+        gAnim.finished
+          .then(() => {
+            if (ghostIdRef.current === activeGhostId) setGhost(null);
+          })
+          .catch(() => {});
+      } else {
+        setGhost(null);
+      }
+      if (pane?.animate) {
+        const inAnim = pane.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: DUR_REDUCED,
+          easing: EASE_OUT,
+        });
+        stepAnimRef.current = inAnim;
+        inAnim.finished.catch(() => {}).finally(() => {
+          if (stepAnimRef.current === inAnim) stepAnimRef.current = null;
+        });
+      }
+      return undefined;
+    }
+
+    // Outgoing step slides 24px in the opposite direction and fades over --dur-exit.
+    if (ghostEl?.animate) {
+      const fromX = swipe ? swipe.offsetX : 0;
+      const toX = swipe ? -dir * Math.max(40, Math.abs(fromX) + 24) : -dir * 24;
+      const gAnim = ghostEl.animate(
         [
-          { opacity: 0.4, transform: `translateX(${dir * 24}px)` },
+          { opacity: 1, transform: `translateX(${fromX}px)` },
+          { opacity: 0, transform: `translateX(${toX}px)` },
+        ],
+        { duration: DUR_OUT, easing: EASE_OUT, fill: 'forwards' },
+      );
+      ghostAnimRef.current = gAnim;
+      gAnim.finished
+        .then(() => {
+          if (ghostIdRef.current === activeGhostId) setGhost(null);
+        })
+        .catch(() => {});
+    } else {
+      setGhost(null);
+    }
+
+    if (!pane) return undefined;
+
+    if (swipe) {
+      // Gesture release: settle incoming step with SPRINGS.snap seeded with finger velocity.
+      const startX = dir * Math.min(72, Math.max(24, Math.abs(swipe.offsetX) * 0.35 + 24));
+      const seededV = clamp(swipe.velocity, -1400, 1400);
+      pane.style.transform = `translateX(${startX}px)`;
+      if (pane.animate) {
+        const fade = pane.animate([{ opacity: 0.2 }, { opacity: 1 }], {
+          duration: DUR_OUT,
+          easing: EASE_OUT,
+        });
+        stepAnimRef.current = fade;
+        fade.finished.catch(() => {}).finally(() => {
+          if (stepAnimRef.current === fade) stepAnimRef.current = null;
+        });
+      }
+      springRef.current = animateSpring({
+        from: startX,
+        to: 0,
+        velocity: seededV,
+        spring: SNAP_SPRING,
+        restDelta: 0.4,
+        restSpeed: 4,
+        onUpdate: (x) => {
+          if (paneRef.current) paneRef.current.style.transform = `translateX(${x}px)`;
+        },
+        onDone: () => {
+          springRef.current = null;
+          if (paneRef.current) paneRef.current.style.transform = '';
+        },
+      });
+      return undefined;
+    }
+
+    // Button / Up Next / timer dock navigation: incoming slides 24px from travel side + fades over --dur-small.
+    if (pane.animate) {
+      const anim = pane.animate(
+        [
+          { opacity: 0, transform: `translateX(${dir * 24}px)` },
           { opacity: 1, transform: 'translateX(0)' },
         ],
-        { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+        { duration: DUR_IN, easing: EASE_OUT },
       );
       stepAnimRef.current = anim;
       anim.finished.catch(() => {}).finally(() => {
         if (stepAnimRef.current === anim) stepAnimRef.current = null;
       });
     }
+    return undefined;
   }, [stepIndex, isDoneScreen, stopMotion]);
 
   // Modal keyboard handling: trap Tab, Escape closes, ArrowLeft/ArrowRight turn steps instantly.
@@ -185,7 +397,7 @@ export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
   // Prevent vertical browser scroll once a horizontal swipe is underway.
   useEffect(() => {
     const stage = stageRef.current;
-    if (!stage) return;
+    if (!stage) return undefined;
     const onTouchMove = (e) => {
       const d = dragRef.current;
       if (!d) return;
@@ -196,9 +408,9 @@ export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
     return () => stage.removeEventListener('touchmove', onTouchMove);
   }, []);
 
-  const reboundCard = (fromX, velocity = 0) => {
-    if (reducedMotion() || !cardRef.current) {
-      if (cardRef.current) cardRef.current.style.transform = '';
+  const reboundPane = (fromX, velocity = 0) => {
+    if (reducedMotion() || !paneRef.current) {
+      if (paneRef.current) paneRef.current.style.transform = '';
       return;
     }
     springRef.current?.stop();
@@ -206,15 +418,15 @@ export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
       from: fromX,
       to: 0,
       velocity,
-      spring: REBOUND_SPRING,
+      spring: SNAP_SPRING,
       restDelta: 0.4,
       restSpeed: 4,
       onUpdate: (x) => {
-        if (cardRef.current) cardRef.current.style.transform = `translateX(${x}px)`;
+        if (paneRef.current) paneRef.current.style.transform = `translateX(${x}px)`;
       },
       onDone: () => {
         springRef.current = null;
-        if (cardRef.current) cardRef.current.style.transform = '';
+        if (paneRef.current) paneRef.current.style.transform = '';
       },
     });
   };
@@ -223,6 +435,7 @@ export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
     if (!e.isPrimary || e.button !== 0 || dragRef.current) return;
     if (e.target.closest?.('button, a, input, select, textarea, [contenteditable]')) return;
     stopMotion();
+    setGhost(null);
     const width = stageRef.current?.getBoundingClientRect().width || innerWidth;
     dragRef.current = {
       id: e.pointerId,
@@ -253,7 +466,11 @@ export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
       }
       d.decided = true;
       d.x0 = e.clientX;
-      stageRef.current?.setPointerCapture?.(e.pointerId);
+      try {
+        stageRef.current?.setPointerCapture?.(e.pointerId);
+      } catch {
+        /* Synthetic pointer events may not have an active pointer to capture. */
+      }
     }
 
     const now = performance.now();
@@ -262,10 +479,10 @@ export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
 
     const dx = e.clientX - d.x0;
     d.dx = dx;
-    if (!reducedMotion() && cardRef.current) {
+    if (!reducedMotion() && paneRef.current) {
       const canMove = (dx < 0 && !isDoneScreen) || (dx > 0 && stepIndex > 0);
-      d.offset = canMove ? dx * 0.85 : rubberband(dx, d.width);
-      cardRef.current.style.transform = `translateX(${d.offset}px)`;
+      d.offset = canMove ? dx : rubberband(dx, d.width);
+      paneRef.current.style.transform = `translateX(${d.offset}px)`;
     }
   };
 
@@ -275,7 +492,11 @@ export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
     dragRef.current = null;
     if (!d.decided) return;
     if (stageRef.current?.hasPointerCapture?.(e.pointerId)) {
-      stageRef.current.releasePointerCapture(e.pointerId);
+      try {
+        stageRef.current.releasePointerCapture(e.pointerId);
+      } catch {
+        /* Ignore if capture was already released. */
+      }
     }
 
     const cancelled = e.type === 'pointercancel';
@@ -293,19 +514,18 @@ export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
       const wantNext = (dx < -threshold && v <= 150) || (v < -320 && dx <= 0);
       const wantPrev = (dx > threshold && v >= -150) || (v > 320 && dx >= 0);
       if (wantNext && !isDoneScreen) {
-        goNext();
+        goNext({ swipe: { offsetX: d.offset, velocity: v } });
         return;
       }
       if (wantPrev && stepIndex > 0) {
-        goPrev();
+        goPrev({ swipe: { offsetX: d.offset, velocity: v } });
         return;
       }
     }
 
-    reboundCard(d.offset, v);
+    reboundPane(d.offset, v);
   };
 
-  const progressRatio = totalSteps > 0 ? Math.min(1, (stepIndex + 1) / totalSteps) : 1;
   const stepLabel = !isDoneScreen ? t.cookStepOf(stepIndex + 1, totalSteps) : '';
   const announcement = isDoneScreen ? t.cookDoneTitle : `${stepLabel}: ${currentStep.title}`;
 
@@ -339,7 +559,14 @@ export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
       </header>
 
       <div className="cook-bar" aria-hidden="true">
-        <div className="cook-bar-fill" style={{ transform: `scaleX(${progressRatio})` }} />
+        {r.steps.map((_, i) => {
+          const filled = isDoneScreen || i <= stepIndex || doneSteps.has(i);
+          return (
+            <span key={i} className="cook-bar-seg">
+              <span className="cook-bar-fill" style={{ transform: `scaleX(${filled ? 1 : 0})` }} />
+            </span>
+          );
+        })}
       </div>
 
       {otherTimers.length > 0 && (
@@ -372,49 +599,54 @@ export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
       >
-        {isDoneScreen ? (
-          <div ref={cardRef} className="cook-card cook-card--done">
-            <Cupcake className="cook-done-cupcake" />
-            <h2 ref={doneHeadingRef} tabIndex={-1} className="cook-done-title">
-              {t.cookDoneTitle}
-            </h2>
-            <p className="cook-done-body">{t.cookDoneBody}</p>
-          </div>
-        ) : (
-          <>
-            <div ref={cardRef} className={`cook-card${isCurrentDone ? ' cook-card--step-done' : ''}`} lang={textLang}>
-              <div className="cook-card-top">
-                <StepDot
-                  stepIndex={stepIndex}
-                  done={isCurrentDone}
-                  label={t.cookToggleDone(stepIndex + 1, isCurrentDone)}
-                  onToggle={() => toggleStepDone(recipe.slug, stepIndex)}
-                />
-              </div>
-              <StepBody recipe={recipe} step={currentStep} stepIndex={stepIndex} t={t} headingLevel={2} />
+        <div className="cook-step-stack">
+          {ghost && (
+            <div key={ghost.id} ref={ghostRef} className="cook-pane cook-pane--ghost" aria-hidden="true">
+              <StepContent
+                recipe={recipe}
+                r={r}
+                textLang={textLang}
+                t={t}
+                stepIndex={ghost.stepIndex}
+                isCurrentDone={ghost.stepIndex < totalSteps && doneSteps.has(ghost.stepIndex)}
+                ghost
+              />
             </div>
+          )}
 
-            {nextStep && (
-              <button
-                type="button"
-                className="cook-upnext"
-                onClick={() => jumpToStep(stepIndex + 1)}
-              >
-                <span className="cook-upnext-label">{t.cookUpNext}</span>
-                <span className="cook-upnext-title" lang={textLang}>
-                  {stepIndex + 2}. {nextStep.title}
-                </span>
-                {nextDuration && <span className="cook-upnext-time">{nextDuration.label}</span>}
-              </button>
-            )}
-          </>
+          <div ref={paneRef} className={`cook-pane${isDoneScreen ? ' cook-pane--done' : ''}`}>
+            <StepContent
+              recipe={recipe}
+              r={r}
+              textLang={textLang}
+              t={t}
+              stepIndex={stepIndex}
+              isCurrentDone={isCurrentDone}
+              onToggleDone={() => toggleStepDone(recipe.slug, stepIndex)}
+              doneHeadingRef={doneHeadingRef}
+            />
+          </div>
+        </div>
+
+        {nextStep && (
+          <button
+            type="button"
+            className="cook-upnext"
+            onClick={() => jumpToStep(stepIndex + 1)}
+          >
+            <span className="cook-upnext-label">{t.cookUpNext}</span>
+            <span className="cook-upnext-title" lang={textLang}>
+              {stepIndex + 2}. {nextStep.title}
+            </span>
+            {nextDuration && <span className="cook-upnext-time">{nextDuration.label}</span>}
+          </button>
         )}
       </div>
 
       <footer className="cook-footer">
         <button
           type="button"
-          className="btn btn--cream cook-nav-btn"
+          className="cook-nav-btn cook-nav-btn--prev"
           disabled={stepIndex === 0}
           onClick={() => goPrev()}
         >
@@ -424,7 +656,7 @@ export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
         {isDoneScreen ? (
           <button
             type="button"
-            className="btn btn--cherry cook-nav-btn"
+            className="cook-nav-btn cook-nav-btn--next"
             onClick={onClose}
           >
             <span>{t.cookBackToRecipe}</span>
@@ -432,7 +664,7 @@ export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
         ) : (
           <button
             type="button"
-            className="btn btn--cherry cook-nav-btn"
+            className="cook-nav-btn cook-nav-btn--next"
             onClick={() => goNext()}
           >
             <span>{isLastStep ? t.cookFinish : t.cookNext}</span>

@@ -421,6 +421,58 @@
   }
 }
 
+/* ---------- Cook step: what this step uses ---------- */
+
+.cook-uses {
+  margin-top: var(--sp-3);
+}
+
+.cook-uses-label {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--hand);
+  font-size: clamp(1.0625rem, 3.4vw, 1.3rem);
+  font-weight: 700;
+  color: var(--choc-soft);
+}
+
+.cook-uses-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cook-use {
+  max-width: 100%;
+  padding: 0.4rem 0.75rem;
+  border: 2.5px solid var(--choc);
+  border-radius: 0.75rem;
+  background: var(--cream);
+  color: var(--choc);
+  box-shadow: 2px 2px 0 var(--choc);
+  font-size: clamp(1rem, 3.6vw, 1.2rem);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.cook-use-amt {
+  font-family: var(--badge);
+  letter-spacing: 0.01em;
+}
+
+.cook-use-alt {
+  color: var(--choc-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.cook-use-note {
+  display: block;
+  font-size: 0.85em;
+  color: var(--choc-soft);
+}
+
 /* Reduced motion: keep instant state feedback, strip movement and transitions */
 @media (prefers-reduced-motion: reduce) {
   .step-dot,

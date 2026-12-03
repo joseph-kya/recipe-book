@@ -1324,6 +1324,7 @@ export default function Book({ lang, setLang, units, setUnits }) {
         <CookMode
           recipe={cookState.recipe}
           lang={lang}
+          units={units}
           initialStep={cookState.initialStep}
           onClose={closeCookMode}
         />

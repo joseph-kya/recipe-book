@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useHoldWakeLock } from './Awake.jsx';
 import { reducedMotion } from './motion.js';
 import { Checkers, CloseIcon, Cupcake, TimerIcon } from './ornaments.jsx';
@@ -6,14 +6,21 @@ import { StepBody, StepDot, setStepDone, toggleStepDone, useDoneSteps, useRecipe
 import { animateSpring, makeSpring, rubberband } from './spring.js';
 import { formatRemaining, parseDuration } from './timer.js';
 import { useRecipeTimers } from './useTimer.js';
+import { useScale } from './useScale.js';
+import { stepAmounts } from './step-amounts.js';
 import './cook.css';
 
 const REBOUND_SPRING = makeSpring({ response: 0.28, damping: 0.88 });
 const FOCUSABLE =
   'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
-export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
+export default function CookMode({ recipe, lang, units = 'cups', initialStep = 0, onClose }) {
   const { r, textLang, t } = useRecipeText(recipe, lang);
+  const { factor, custom } = useScale(recipe);
+  const amountsByStep = useMemo(
+    () => stepAmounts(r, factor, units, textLang, custom),
+    [r, factor, units, textLang, custom],
+  );
   const totalSteps = r.steps.length;
   const [stepIndex, setStepIndex] = useState(() => Math.min(Math.max(0, initialStep), totalSteps));
   const doneSteps = useDoneSteps(recipe.slug);
@@ -392,6 +399,7 @@ export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
                 />
               </div>
               <StepBody recipe={recipe} step={currentStep} stepIndex={stepIndex} t={t} headingLevel={2} />
+              <StepUses uses={amountsByStep[stepIndex]} label={t.cookStepUses} />
             </div>
 
             {nextStep && (
@@ -446,5 +454,23 @@ export default function CookMode({ recipe, lang, initialStep = 0, onClose }) {
 
       <Checkers tone="cherry" edge="bottom" />
     </div>
+  );
+}
+
+function StepUses({ uses, label }) {
+  if (!uses?.length) return null;
+  return (
+    <section className="cook-uses" aria-label={label}>
+      <h3 className="cook-uses-label">{label}</h3>
+      <ul className="cook-uses-list">
+        {uses.map((u) => (
+          <li key={u.id} className="cook-use">
+            <span className="cook-use-amt">{u.primary}</span> <span className="cook-use-name">{u.name}</span>
+            {u.secondary && <span className="cook-use-alt"> / {u.secondary}</span>}
+            {u.note && <span className="cook-use-note">{u.note}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

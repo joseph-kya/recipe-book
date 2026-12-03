@@ -12,6 +12,14 @@
     "en": {
       "label": "Amounts",
       "src": "as published, cups + grams are the author's own"
+    },
+    "de": {
+      "label": "Mengen",
+      "src": "wie veröffentlicht; Tassen- und Grammangaben stammen von der Autorin"
+    },
+    "fr": {
+      "label": "Quantités",
+      "src": "telles que publiées ; les mesures en tasses et en grammes sont celles de l’autrice"
     }
   },
   "en": {
@@ -157,6 +165,298 @@
       {
         "title": "The calorie bit.",
         "text": "About 4700 kcal for the batch, 380 kcal per 100 g, ~390 per muffin (batter + chips, ~10% bake loss). Approximate. Her flour cup is heavy: 2 cups = 284 g."
+      }
+    ]
+  },
+  "de": {
+    "title": "Doppelte Schokomuffins",
+    "title_lines": [
+      "Doppelte",
+      "Schokomuffins"
+    ],
+    "tagline": "Hohe Bäckerei-Hauben. Saftige Mitte. Schmelzende Schokotropfen.",
+    "sticker": [
+      "12 Muffins.",
+      "Wissenschaft!"
+    ],
+    "intro": "Kakao im Teig, Mini-Schokotropfen in jedem Bissen und ein heißer Start im Backrohr für hohe Hauben wie vom Bäcker. Das Öl hält sie auch am nächsten Tag weich; eine kurze Ruhezeit erledigt den Rest. Ganz ohne Mixer.",
+    "stats": [
+      {
+        "value": "15 min",
+        "label": "Vorbereitung + Ruhezeit"
+      },
+      {
+        "value": "18–20 min",
+        "label": "Backen, zwei Temperaturen"
+      },
+      {
+        "value": "12",
+        "label": "normale Muffins, randvoll gefüllt"
+      }
+    ],
+    "equipment": "Große Schüssel, Schneebesen, Sieb, Muffinblech für 12 Stück, Papierförmchen, Eisportionierer oder großer Löffel, Kuchengitter.",
+    "ingredients_headline": "Die guten Sachen",
+    "groups": [
+      {
+        "title": null,
+        "items": [
+          {
+            "amount": "½ Tasse",
+            "metric": "120 ml",
+            "name": "Sonnenblumenöl",
+            "note": "oder ein anderes neutrales Öl"
+          },
+          {
+            "amount": "1 Tasse",
+            "metric": "200 g",
+            "name": "Kristallzucker",
+            "note": null
+          },
+          {
+            "amount": "2 groß",
+            "metric": "2",
+            "name": "Eier",
+            "note": "zimmerwarm; Größe M reicht"
+          },
+          {
+            "amount": "½ Tasse",
+            "metric": "120 ml",
+            "name": "Sauerrahm (vollfett)",
+            "note": "zimmerwarm"
+          },
+          {
+            "amount": "1 TL",
+            "metric": "1 TL",
+            "name": "Vanilleextrakt",
+            "note": null
+          },
+          {
+            "amount": "1 TL",
+            "metric": "1 TL",
+            "name": "Backpulver",
+            "note": null
+          },
+          {
+            "amount": "1 TL",
+            "metric": "1 TL",
+            "name": "Natron",
+            "note": null
+          },
+          {
+            "amount": "½ TL",
+            "metric": "½ TL",
+            "name": "Salz",
+            "note": null
+          },
+          {
+            "amount": "½ Tasse",
+            "metric": "42 g",
+            "name": "Kakaopulver",
+            "note": "am besten alkalisiert (Dutch-process)"
+          },
+          {
+            "amount": "2 Tassen",
+            "metric": "284 g",
+            "name": "glattes Weizenmehl",
+            "note": "ungebleicht; ihre Tasse ist schwer"
+          },
+          {
+            "amount": "1 Tasse",
+            "metric": "237 ml",
+            "name": "Vollmilch",
+            "note": "zimmerwarm"
+          },
+          {
+            "amount": "1⅓ Tassen",
+            "metric": "227 g",
+            "name": "Mini-Zartbitter-Schokotropfen",
+            "note": "8 oz, aufgeteilt: 1 Tasse in den Teig, der Rest obendrauf"
+          }
+        ]
+      }
+    ],
+    "method_headline": "Jetzt wird's schokoladig.",
+    "steps": [
+      {
+        "title": "Die feuchten Zutaten verrühren.",
+        "text": "Verrühre Öl, Zucker, Eier, Sauerrahm, Vanille, Backpulver, Natron und Salz in einer großen Schüssel mit dem Schneebesen glatt. Rühre dann den Kakao ein.",
+        "cue": "Glänzend und gleichmäßig, keine Kakaoklümpchen."
+      },
+      {
+        "title": "Mehl, Milch, Schokotropfen.",
+        "text": "Siebe das Mehl über die Schüssel. Hebe es behutsam und zügig unter und gieß die Milch dazu, bevor das ganze Mehl verschwunden ist. Hebe 1 Tasse der Mini-Schokotropfen unter. Rühre nicht zu lange.",
+        "cue": "Gerade eben verbunden; ein paar kleine Klümpchen sind in Ordnung."
+      },
+      {
+        "title": "Kurz ruhen lassen.",
+        "text": "Decke die Schüssel ab und lass den Teig stehen, während das Backrohr auf 425 °F / 218 °C vorheizt. Lege ein Muffinblech mit 12 Papierförmchen aus.",
+        "cue": "Der Teig hat geruht; das Backrohr ist voll aufgeheizt, bevor du portionierst."
+      },
+      {
+        "title": "Randvoll füllen.",
+        "text": "Fülle den Teig bis ganz an den Rand der Förmchen. Streich ihn nicht glatt. Streue die restlichen Schokotropfen darüber — ruhig großzügig, sie verteilen sich, wenn die Muffins aufgehen.",
+        "cue": "Förmchen bis zum Rand gefüllt, ein paar Schokotropfen auf jeder Haube."
+      },
+      {
+        "title": "Heiß starten, sanft fertigbacken.",
+        "text": "Backe die Muffins 10 min bei 425 °F / 218 °C. Öffne die Tür nicht, schalte das Backrohr auf 350 °F / 177 °C herunter und backe sie weitere 8–10 min. Lass sie 5 min im Blech abkühlen und setze sie dann auf ein Kuchengitter. Am besten noch warm.",
+        "cue": "Ein Holzspieß kommt sauber heraus (geschmolzene Schokolade zählt nicht). Die Oberfläche federt zurück."
+      }
+    ],
+    "tips": [
+      {
+        "title": "Ja, da kommen Schokotropfen rein.",
+        "text": "Das Rezept sieht sie vor: 1 Tasse kommt in den Teig, der Rest obendrauf. Die Autorin nimmt Mini-Zartbittertropfen; normale oder halbbittere gehen genauso. Alkalisierter Kakao ist am besten. Hast du kein Sonnenblumenöl, nimm einfach ein anderes neutrales Öl. Sonst bitte nichts ändern."
+      },
+      {
+        "title": "Die Sache mit den Kalorien.",
+        "text": "Etwa 4700 kcal für die ganze Menge, 380 kcal pro 100 g, ~390 pro Muffin (Teig + Schokotropfen, ~10 % Backverlust). Nur ein Richtwert. Ihre Mehltasse ist schwer: 2 Tassen = 284 g."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Muffins double chocolat",
+    "title_lines": [
+      "Muffins double",
+      "chocolat"
+    ],
+    "tagline": "De beaux dômes de boulangerie. Un cœur fondant. Des pépites qui coulent.",
+    "sticker": [
+      "Pour 12 muffins.",
+      "Science !"
+    ],
+    "intro": "Du cacao dans la pâte, des mini-pépites à chaque bouchée et un départ à four très chaud pour de beaux dômes de boulangerie. L’huile les garde moelleux jusqu’au lendemain ; un court repos fait le reste. Sans batteur.",
+    "stats": [
+      {
+        "value": "15 min",
+        "label": "préparation + repos"
+      },
+      {
+        "value": "18–20 min",
+        "label": "cuisson, deux températures"
+      },
+      {
+        "value": "12",
+        "label": "muffins classiques, bien remplis"
+      }
+    ],
+    "equipment": "Grand saladier, fouet, tamis, moule à 12 muffins standard, caissettes en papier, cuillère à glace ou grande cuillère, grille.",
+    "ingredients_headline": "Les bonnes choses",
+    "groups": [
+      {
+        "title": null,
+        "items": [
+          {
+            "amount": "½ tasse",
+            "metric": "120 ml",
+            "name": "huile de tournesol",
+            "note": "ou toute autre huile neutre"
+          },
+          {
+            "amount": "1 tasse",
+            "metric": "200 g",
+            "name": "sucre en poudre",
+            "note": null
+          },
+          {
+            "amount": "2 gros",
+            "metric": "2",
+            "name": "œufs",
+            "note": "à température ambiante ; des œufs de calibre M conviennent"
+          },
+          {
+            "amount": "½ tasse",
+            "metric": "120 ml",
+            "name": "crème aigre entière",
+            "note": "à température ambiante"
+          },
+          {
+            "amount": "1 c. à café",
+            "metric": "1 c. à café",
+            "name": "extrait de vanille",
+            "note": null
+          },
+          {
+            "amount": "1 c. à café",
+            "metric": "1 c. à café",
+            "name": "levure chimique",
+            "note": null
+          },
+          {
+            "amount": "1 c. à café",
+            "metric": "1 c. à café",
+            "name": "bicarbonate de soude",
+            "note": null
+          },
+          {
+            "amount": "½ c. à café",
+            "metric": "½ c. à café",
+            "name": "sel",
+            "note": null
+          },
+          {
+            "amount": "½ tasse",
+            "metric": "42 g",
+            "name": "cacao en poudre",
+            "note": "de préférence alcalinisé (type Van Houten)"
+          },
+          {
+            "amount": "2 tasses",
+            "metric": "284 g",
+            "name": "farine T55",
+            "note": "non blanchie ; sa tasse est bien remplie"
+          },
+          {
+            "amount": "1 tasse",
+            "metric": "237 ml",
+            "name": "lait entier",
+            "note": "à température ambiante"
+          },
+          {
+            "amount": "1⅓ tasse",
+            "metric": "227 g",
+            "name": "mini-pépites de chocolat noir",
+            "note": "8 oz, en deux fois : 1 tasse dans la pâte, le reste sur le dessus"
+          }
+        ]
+      }
+    ],
+    "method_headline": "On met du chocolat partout.",
+    "steps": [
+      {
+        "title": "Fouettez les ingrédients liquides.",
+        "text": "Dans un grand saladier, fouettez l’huile, le sucre, les œufs, la crème aigre, la vanille, la levure, le bicarbonate et le sel jusqu’à obtenir un mélange lisse. Incorporez ensuite le cacao au fouet.",
+        "cue": "Brillant et homogène, sans grumeaux de cacao."
+      },
+      {
+        "title": "Farine, lait, pépites.",
+        "text": "Tamisez la farine au-dessus du saladier. Incorporez-la délicatement et rapidement à la maryse, en versant le lait avant que toute la farine ait disparu. Ajoutez 1 tasse de mini-pépites. Ne mélangez pas trop.",
+        "cue": "Tout juste mélangé ; quelques petits grumeaux, c’est normal."
+      },
+      {
+        "title": "Laissez reposer.",
+        "text": "Couvrez le saladier et laissez reposer pendant que le four préchauffe à 425 °F / 218 °C. Garnissez un moule à muffins standard de 12 caissettes en papier.",
+        "cue": "Pâte reposée ; four bien chaud avant de remplir les caissettes."
+      },
+      {
+        "title": "Remplissez à ras bord.",
+        "text": "Remplissez chaque caissette de pâte jusqu’en haut, sans chercher à lisser. Parsemez le reste des pépites sur le dessus — soyez généreux, elles s’étalent quand les muffins gonflent.",
+        "cue": "Caissettes pleines à ras bord, quelques pépites sur chaque dôme."
+      },
+      {
+        "title": "Départ à chaud, puis finition.",
+        "text": "Enfournez 10 min à 425 °F / 218 °C. Sans ouvrir la porte, baissez le four à 350 °F / 177 °C et poursuivez 8–10 min. Laissez tiédir 5 min dans le moule, puis transférez sur une grille. Meilleurs encore tièdes.",
+        "cue": "Une pique ressort propre (le chocolat fondu ne compte pas). Le dessus reprend sa forme sous le doigt."
+      }
+    ],
+    "tips": [
+      {
+        "title": "Oui, il y a des pépites.",
+        "text": "La recette les prévoit : 1 tasse dans la pâte, le reste sur le dessus. L’autrice choisit des mini-pépites de chocolat noir ; des pépites classiques ou mi-sucrées conviennent aussi. Le cacao alcalinisé reste préférable. Plus d’huile de tournesol ? N’importe quelle huile neutre fera l’affaire. Pas d’autres changements."
+      },
+      {
+        "title": "Côté calories.",
+        "text": "Environ 4700 kcal pour la fournée, 380 kcal pour 100 g, ~390 par muffin (pâte + pépites, ~10 % de perte à la cuisson). Valeurs approximatives. Sa tasse de farine est bien remplie : 2 tasses = 284 g."
       }
     ]
   }

@@ -1,0 +1,163 @@
+{
+  "slug": "best-double-chocolate-muffins",
+  "route": "double-chocolate-muffins",
+  "number": 7,
+  "source": {
+    "site": "Scientifically Sweet",
+    "author": "Christina Marsigliese",
+    "url": "https://scientificallysweet.com/the-best-double-chocolate-chip-muffins/"
+  },
+  "conversions": "Author's own cup + gram pairings (as published)",
+  "amounts_credit": {
+    "en": {
+      "label": "Amounts",
+      "src": "as published, cups + grams are the author's own"
+    }
+  },
+  "en": {
+    "title": "Double Chocolate Muffins",
+    "title_lines": [
+      "Double Chocolate",
+      "Muffins"
+    ],
+    "tagline": "Tall bakery tops. Fudgy middles. Melty chips.",
+    "sticker": [
+      "12 muffins.",
+      "Science!"
+    ],
+    "intro": "Cocoa in the batter, mini chips in every bite, and a hot oven blast for those tall bakery crowns. Oil keeps them soft the next day; a short rest does the rest. No mixer.",
+    "stats": [
+      {
+        "value": "15 min",
+        "label": "prep + rest"
+      },
+      {
+        "value": "18–20 min",
+        "label": "bake, two temps"
+      },
+      {
+        "value": "12",
+        "label": "standard muffins, filled high"
+      }
+    ],
+    "equipment": "Large bowl, whisk, sieve, standard 12-cup muffin pan, paper liners, ice-cream scoop or large spoon, cooling rack.",
+    "ingredients_headline": "The good stuff",
+    "groups": [
+      {
+        "title": null,
+        "items": [
+          {
+            "amount": "½ cup",
+            "metric": "120 ml",
+            "name": "sunflower oil",
+            "note": "or any neutral oil"
+          },
+          {
+            "amount": "1 cup",
+            "metric": "200 g",
+            "name": "granulated sugar",
+            "note": null
+          },
+          {
+            "amount": "2 large",
+            "metric": "2",
+            "name": "eggs",
+            "note": "room temperature; European size M is fine"
+          },
+          {
+            "amount": "½ cup",
+            "metric": "120 ml",
+            "name": "full-fat sour cream",
+            "note": "room temperature"
+          },
+          {
+            "amount": "1 tsp",
+            "metric": "1 tsp",
+            "name": "vanilla extract",
+            "note": null
+          },
+          {
+            "amount": "1 tsp",
+            "metric": "1 tsp",
+            "name": "baking powder",
+            "note": null
+          },
+          {
+            "amount": "1 tsp",
+            "metric": "1 tsp",
+            "name": "baking soda",
+            "note": null
+          },
+          {
+            "amount": "½ tsp",
+            "metric": "½ tsp",
+            "name": "salt",
+            "note": null
+          },
+          {
+            "amount": "½ cup",
+            "metric": "42 g",
+            "name": "cocoa powder",
+            "note": "Dutch-process preferred"
+          },
+          {
+            "amount": "2 cups",
+            "metric": "284 g",
+            "name": "all-purpose flour",
+            "note": "unbleached; her cup is heavy"
+          },
+          {
+            "amount": "1 cup",
+            "metric": "237 ml",
+            "name": "whole milk",
+            "note": "room temperature"
+          },
+          {
+            "amount": "1⅓ cups",
+            "metric": "227 g",
+            "name": "mini dark chocolate chips",
+            "note": "8 oz, divided: 1 cup in the batter, the rest on top"
+          }
+        ]
+      }
+    ],
+    "method_headline": "Let's make a mess.",
+    "steps": [
+      {
+        "title": "Whisk the wet stuff.",
+        "text": "In a large bowl, whisk the oil, sugar, eggs, sour cream, vanilla, baking powder, baking soda and salt until smooth. Whisk in the cocoa.",
+        "cue": "Glossy and even, no cocoa lumps."
+      },
+      {
+        "title": "Flour, milk, chips.",
+        "text": "Sift the flour over the bowl. Fold it in gently and quickly, pouring in the milk before all the flour disappears. Fold in 1 cup of the mini chips. Don't overmix.",
+        "cue": "Just combined; a few small lumps are fine."
+      },
+      {
+        "title": "Let it sit.",
+        "text": "Cover the bowl and leave it while the oven preheats to 425 °F / 218 °C. Line a standard muffin pan with 12 paper liners.",
+        "cue": "Batter rested; oven fully hot before you scoop."
+      },
+      {
+        "title": "Fill them high.",
+        "text": "Scoop the batter right to the top of each liner. Don't fuss with it. Sprinkle the remaining chips on top — be generous, they spread as the muffins rise.",
+        "cue": "Cups filled to the rim, a few chips on each crown."
+      },
+      {
+        "title": "Hot start, then finish.",
+        "text": "Bake 10 minutes at 425 °F / 218 °C. Without opening the door, drop the oven to 350 °F / 177 °C and bake 8–10 minutes more. Cool 5 minutes in the pan, then move to a rack. Best served warm.",
+        "cue": "A skewer comes out clean, ignoring melted chips. Tops spring back."
+      }
+    ],
+    "tips": [
+      {
+        "title": "Yes, there are chips.",
+        "text": "The recipe calls for them: 1 cup folded in, the rest on top. Mini dark is her pick; regular or semi-sweet is fine. Dutch-process cocoa preferred. Any neutral oil works if you're out of sunflower. No other changes."
+      },
+      {
+        "title": "The calorie bit.",
+        "text": "About 4700 kcal for the batch, 380 kcal per 100 g, ~390 per muffin (batter + chips, ~10% bake loss). Approximate. Her flour cup is heavy: 2 cups = 284 g."
+      }
+    ]
+  }
+}

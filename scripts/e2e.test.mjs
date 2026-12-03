@@ -1,7 +1,11 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
+
+const RECIPE_COUNT = readdirSync(new URL('../content/recipes/', import.meta.url))
+  .filter((file) => file.endsWith('.json')).length;
 
 const VIEWPORTS = [
   { name: '390x844', width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
@@ -101,7 +105,7 @@ for (const vp of VIEWPORTS) {
         await page.locator('.face--rest .cover-open a.btn').click();
         await waitForHash(page, '#/contents');
         assert.equal(await page.title(), "Contents · Joseph's Recipe Book");
-        assert.equal(await page.locator('.face--rest .toc-link').count(), 6);
+        assert.equal(await page.locator('.face--rest .toc-link').count(), RECIPE_COUNT);
 
         // Return to Cover and verify rapid consecutive real Next/Prev clicks do not drop turns.
         await page.locator('.ctl--prev').click();
@@ -169,13 +173,13 @@ for (const vp of VIEWPORTS) {
         assert.equal(await page.locator('.face--rest .toc-link').count(), 0);
         await page.locator('.face--rest .toc-empty-btn').click();
         assert.equal(await search.inputValue(), '');
-        assert.equal(await page.locator('.face--rest .toc-link').count(), 6);
+        assert.equal(await page.locator('.face--rest .toc-link').count(), RECIPE_COUNT);
 
         // Clear button works
         await search.fill('lotus');
         assert.equal(await page.locator('.face--rest .toc-link').count(), 1);
         await page.locator('.face--rest .toc-find-clear').click();
-        assert.equal(await page.locator('.face--rest .toc-link').count(), 6);
+        assert.equal(await page.locator('.face--rest .toc-link').count(), RECIPE_COUNT);
 
         // Enter opens the top matching recipe
         await search.fill('cinnamon');

@@ -1,0 +1,372 @@
+{
+  "slug": "omas-butterkekse",
+  "route": "butterkekse",
+  "number": 8,
+  "source": {
+    "site": "kochbar.de",
+    "author": "kochbar community",
+    "url": "https://www.kochbar.de/rezept/147043/Oma-s-Butterkekse.html"
+  },
+  "conversions": "approx. cups; King Arthur Baking ingredient weight chart (flour 120 g/cup, butter 226 g/cup, sugar 198 g/cup)",
+  "amounts_credit": {
+    "en": {
+      "label": "Cup conversions",
+      "src": "approx. (King Arthur: flour 120 g, butter 226 g, sugar 198 g per cup)"
+    },
+    "de": {
+      "label": "Tassenumrechnung",
+      "src": "ungefähr (King Arthur: Mehl 120 g, Butter 226 g, Zucker 198 g pro Tasse)"
+    },
+    "fr": {
+      "label": "Conversion en tasses",
+      "src": "approximative (King Arthur : farine 120 g, beurre 226 g, sucre 198 g par tasse)"
+    }
+  },
+  "en": {
+    "title": "Oma's Butter Cookies",
+    "title_lines": [
+      "Oma's Butter",
+      "Cookies"
+    ],
+    "tagline": "Six ingredients, one bowl, every cookie cutter you own.",
+    "sticker": [
+      "Any shape",
+      "goes!"
+    ],
+    "intro": "Grandma-style butter cookies: equal parts flour and butter, kneaded firm, rolled thin and cut into whatever shapes you like. A big batch, and the dough waits happily in the fridge.",
+    "stats": [
+      {
+        "value": "20 min",
+        "label": "prep"
+      },
+      {
+        "value": "~20 min",
+        "label": "at 180 °C"
+      },
+      {
+        "value": "Lots",
+        "label": "of cookies: several trays"
+      }
+    ],
+    "equipment": "Hand mixer with dough hooks, big bowl, rolling pin, cookie cutters, baking trays, baking paper.",
+    "ingredients_headline": "The good stuff",
+    "groups": [
+      {
+        "title": null,
+        "items": [
+          {
+            "amount": "4 cups + 2 tbsp + 2 tsp",
+            "metric": "500 g",
+            "name": "plain flour",
+            "note": "plus a little for rolling"
+          },
+          {
+            "amount": "2 cups + 3 tbsp + 1 tsp",
+            "metric": "500 g",
+            "name": "butter",
+            "note": "soft"
+          },
+          {
+            "amount": "1¼ cups",
+            "metric": "250 g",
+            "name": "sugar",
+            "note": null
+          },
+          {
+            "amount": "2 tsp",
+            "metric": "8 g",
+            "name": "vanilla sugar",
+            "note": "1 packet = 8 g"
+          },
+          {
+            "amount": "1 tbsp",
+            "metric": "1 tbsp",
+            "name": "baking powder",
+            "note": "1 packet = 15 g"
+          },
+          {
+            "amount": "2",
+            "metric": "2",
+            "name": "eggs",
+            "note": null
+          }
+        ]
+      }
+    ],
+    "method_headline": "Let's make a mess.",
+    "steps": [
+      {
+        "title": "Heat things up.",
+        "text": "Heat the oven to 180 °C and line your trays with baking paper.",
+        "cue": "Oven fully hot before the first tray goes in."
+      },
+      {
+        "title": "All in one bowl.",
+        "text": "Put flour, soft butter, sugar, vanilla sugar, baking powder and eggs in a bowl and mix with the dough hooks into a firm dough. Sticking to your hands? Work in a little more flour.",
+        "cue": "Firm and easy to shape."
+      },
+      {
+        "title": "Knead it firm.",
+        "text": "Tip the dough onto the counter and knead it well by hand.",
+        "cue": "Smooth, one even ball."
+      },
+      {
+        "title": "Roll + cut.",
+        "text": "On a floured surface, roll the dough about 0.5 cm thick and cut out any shapes you like. Lay them on the trays.",
+        "cue": "Even thickness = even baking."
+      },
+      {
+        "title": "Into the oven.",
+        "text": "Bake at 180 °C for about 20 min, until golden brown.",
+        "cue": "Golden brown, especially at the edges."
+      },
+      {
+        "title": "Cool, then dress up.",
+        "text": "Let them cool completely. Then decorate if you like: coloured icing, chocolate or sugar sprinkles, anything goes.",
+        "cue": "Fully cool before any icing."
+      }
+    ],
+    "tips": [
+      {
+        "title": "Our tweaks.",
+        "text": "None to the recipe: amounts and steps are from kochbar. Cups are our approximate conversions. A packet means the standard German one: 8 g vanilla sugar, 15 g baking powder. The source doesn't say fan or conventional."
+      },
+      {
+        "title": "Bake in batches.",
+        "text": "Don't need it all at once? Wrapped in cling film, the dough keeps for several days in the fridge."
+      }
+    ]
+  },
+  "de": {
+    "title": "Omas Butterkekse",
+    "title_lines": [
+      "Omas",
+      "Butterkekse"
+    ],
+    "tagline": "Sechs Zutaten, eine Schüssel, alle Ausstecher, die du hast.",
+    "sticker": [
+      "Jede Form",
+      "erlaubt!"
+    ],
+    "intro": "Butterkekse wie bei Oma: gleich viel Mehl und Butter, fest geknetet, dünn ausgerollt und in beliebige Formen ausgestochen. Eine große Menge, und der Teig wartet gern im Kühlschrank.",
+    "stats": [
+      {
+        "value": "20 Min",
+        "label": "Zubereitung"
+      },
+      {
+        "value": "~20 Min",
+        "label": "bei 180 °C"
+      },
+      {
+        "value": "Viele",
+        "label": "Kekse: mehrere Bleche"
+      }
+    ],
+    "equipment": "Handrührgerät mit Knethaken, große Schüssel, Nudelholz, Ausstecher, Backbleche, Backpapier.",
+    "ingredients_headline": "Das gute Zeug",
+    "groups": [
+      {
+        "title": null,
+        "items": [
+          {
+            "amount": "4 Tassen + 2 EL + 2 TL",
+            "metric": "500 g",
+            "name": "Mehl",
+            "note": "plus etwas zum Ausrollen"
+          },
+          {
+            "amount": "2 Tassen + 3 EL + 1 TL",
+            "metric": "500 g",
+            "name": "Butter",
+            "note": "weich"
+          },
+          {
+            "amount": "1¼ Tassen",
+            "metric": "250 g",
+            "name": "Zucker",
+            "note": null
+          },
+          {
+            "amount": "2 TL",
+            "metric": "8 g",
+            "name": "Vanillezucker",
+            "note": "1 Päckchen = 8 g"
+          },
+          {
+            "amount": "1 EL",
+            "metric": "1 EL",
+            "name": "Backpulver",
+            "note": "1 Päckchen = 15 g"
+          },
+          {
+            "amount": "2",
+            "metric": "2",
+            "name": "Eier",
+            "note": null
+          }
+        ]
+      }
+    ],
+    "method_headline": "Jetzt wird's chaotisch.",
+    "steps": [
+      {
+        "title": "Ofen an.",
+        "text": "Ofen auf 180 °C vorheizen und die Bleche mit Backpapier auslegen.",
+        "cue": "Ofen ist voll heiß, bevor das erste Blech reinkommt."
+      },
+      {
+        "title": "Alles in eine Schüssel.",
+        "text": "Mehl, weiche Butter, Zucker, Vanillezucker, Backpulver und Eier in eine Schüssel geben und mit den Knethaken zu einem festen Teig verarbeiten. Klebt er an den Händen? Noch etwas Mehl einarbeiten.",
+        "cue": "Fest und gut formbar."
+      },
+      {
+        "title": "Kräftig kneten.",
+        "text": "Den Teig auf die Arbeitsfläche geben und mit den Händen gut durchkneten.",
+        "cue": "Glatt, eine gleichmäßige Kugel."
+      },
+      {
+        "title": "Ausrollen und ausstechen.",
+        "text": "Auf bemehlter Fläche etwa 0.5 cm dick ausrollen und beliebige Formen ausstechen. Auf die Bleche legen.",
+        "cue": "Gleich dick = gleichmäßig gebacken."
+      },
+      {
+        "title": "Ab in den Ofen.",
+        "text": "Bei 180 °C ca. 20 Minuten goldbraun backen.",
+        "cue": "Goldbraun, vor allem an den Rändern."
+      },
+      {
+        "title": "Abkühlen, dann verzieren.",
+        "text": "Komplett auskühlen lassen. Dann nach Lust verzieren: bunter Zuckerguss, Schoko- oder Zuckerstreusel, alles ist erlaubt.",
+        "cue": "Erst ganz kalt, dann Guss drauf."
+      }
+    ],
+    "tips": [
+      {
+        "title": "Unsere Anpassungen.",
+        "text": "Am Rezept keine: Mengen und Schritte stammen von kochbar. Die Tassenangaben sind unsere ungefähren Umrechnungen. Ein Päckchen ist das übliche: 8 g Vanillezucker, 15 g Backpulver. Ober-/Unterhitze oder Umluft gibt das Original nicht an."
+      },
+      {
+        "title": "Portionsweise backen.",
+        "text": "Nicht alles auf einmal? In Frischhaltefolie gewickelt hält sich der Teig mehrere Tage im Kühlschrank."
+      }
+    ],
+    "conversions": "Ungefähre Tassenangaben; King Arthur Baking: Mehl 120 g, Butter 226 g, Zucker 198 g pro Tasse"
+  },
+  "fr": {
+    "title": "Les biscuits au beurre de Mamie",
+    "title_lines": [
+      "Biscuits au beurre",
+      "de Mamie"
+    ],
+    "tagline": "Six ingrédients, un saladier, tous vos emporte-pièces.",
+    "sticker": [
+      "Toutes les formes",
+      "sont permises !"
+    ],
+    "intro": "Des biscuits au beurre comme chez Mamie : autant de farine que de beurre, une pâte bien pétrie, abaissée finement et découpée selon vos envies. Une grosse fournée, et la pâte attend sagement au réfrigérateur.",
+    "stats": [
+      {
+        "value": "20 min",
+        "label": "préparation"
+      },
+      {
+        "value": "~20 min",
+        "label": "à 180 °C"
+      },
+      {
+        "value": "Beaucoup",
+        "label": "de biscuits : plusieurs plaques"
+      }
+    ],
+    "equipment": "Batteur électrique avec crochets pétrisseurs, grand saladier, rouleau à pâtisserie, emporte-pièces, plaques de cuisson, papier cuisson.",
+    "ingredients_headline": "Les bonnes choses",
+    "groups": [
+      {
+        "title": null,
+        "items": [
+          {
+            "amount": "4 tasses + 2 c. à soupe + 2 c. à café",
+            "metric": "500 g",
+            "name": "farine T45",
+            "note": "plus un peu pour abaisser"
+          },
+          {
+            "amount": "2 tasses + 3 c. à soupe + 1 c. à café",
+            "metric": "500 g",
+            "name": "beurre",
+            "note": "mou"
+          },
+          {
+            "amount": "1¼ tasse",
+            "metric": "250 g",
+            "name": "sucre en poudre",
+            "note": null
+          },
+          {
+            "amount": "2 c. à café",
+            "metric": "8 g",
+            "name": "sucre vanillé",
+            "note": "1 sachet = 8 g"
+          },
+          {
+            "amount": "1 c. à soupe",
+            "metric": "1 c. à soupe",
+            "name": "levure chimique",
+            "note": "1 sachet allemand = 15 g"
+          },
+          {
+            "amount": "2",
+            "metric": "2",
+            "name": "œufs",
+            "note": null
+          }
+        ]
+      }
+    ],
+    "method_headline": "On met la main à la pâte.",
+    "steps": [
+      {
+        "title": "Préchauffez.",
+        "text": "Préchauffez le four à 180 °C et tapissez les plaques de papier cuisson.",
+        "cue": "Four bien chaud avant la première plaque."
+      },
+      {
+        "title": "Tout dans un saladier.",
+        "text": "Mettez la farine, le beurre mou, le sucre, le sucre vanillé, la levure et les œufs dans un saladier et mélangez aux crochets pétrisseurs jusqu’à obtenir une pâte ferme. Elle colle aux mains ? Incorporez un peu de farine.",
+        "cue": "Ferme et facile à façonner."
+      },
+      {
+        "title": "Pétrissez bien.",
+        "text": "Posez la pâte sur le plan de travail et pétrissez-la bien à la main.",
+        "cue": "Lisse, une boule homogène."
+      },
+      {
+        "title": "Abaissez et découpez.",
+        "text": "Sur un plan fariné, abaissez la pâte sur environ 0,5 cm d’épaisseur et découpez les formes de votre choix. Disposez-les sur les plaques.",
+        "cue": "Même épaisseur = cuisson égale."
+      },
+      {
+        "title": "Au four.",
+        "text": "Faites cuire à 180 °C environ 20 minutes, jusqu’à ce qu’ils soient dorés.",
+        "cue": "Dorés, surtout sur les bords."
+      },
+      {
+        "title": "Refroidir, puis décorer.",
+        "text": "Laissez refroidir complètement. Puis décorez si vous le souhaitez : glaçage coloré, vermicelles au chocolat ou au sucre, tout est permis.",
+        "cue": "Bien froids avant tout glaçage."
+      }
+    ],
+    "tips": [
+      {
+        "title": "Nos ajustements.",
+        "text": "Aucun sur la recette : les quantités et les étapes viennent de kochbar. Les tasses sont nos conversions approximatives. Un sachet correspond au format allemand standard : 8 g de sucre vanillé, 15 g de levure. La source ne précise pas chaleur tournante ou statique."
+      },
+      {
+        "title": "Cuire en plusieurs fois.",
+        "text": "Pas besoin de tout cuire d’un coup ? Bien emballée dans du film alimentaire, la pâte se garde plusieurs jours au réfrigérateur."
+      }
+    ],
+    "conversions": "Tasses approximatives ; King Arthur Baking : farine 120 g, beurre 226 g, sucre 198 g par tasse"
+  }
+}

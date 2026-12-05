@@ -776,6 +776,111 @@
         }
       ],
       "left_out": []
+    },
+    "slice-and-bake-butter-cookies": {
+      "servings": 50,
+      "serving_basis": "50 cookies (recipe yield, about)",
+      "per_serving": {
+        "kcal": 64,
+        "protein": 0.6,
+        "carbs": 6.8,
+        "fat": 3.8,
+        "sugar": 3.0
+      },
+      "total": {
+        "kcal": 3184,
+        "protein": 30.2,
+        "carbs": 341.7,
+        "fat": 190.3,
+        "sugar": 151.7
+      },
+      "ingredients": [
+        {
+          "ingredient": "plain flour",
+          "grams": 248,
+          "fdc_ids": [
+            168894
+          ],
+          "fdc_names": [
+            "Wheat flour, white, all-purpose, enriched, bleached"
+          ],
+          "basis": "248 g",
+          "kcal": 902.7
+        },
+        {
+          "ingredient": "table salt",
+          "grams": 3,
+          "fdc_ids": [
+            173468
+          ],
+          "fdc_names": [
+            "Salt, table"
+          ],
+          "basis": "½ tsp = 3 g (USDA tsp 6 g)",
+          "kcal": 0.0
+        },
+        {
+          "ingredient": "baking powder",
+          "grams": 2.3,
+          "fdc_ids": [
+            172803
+          ],
+          "fdc_names": [
+            "Leavening agents, baking powder, double-acting, sodium aluminum sulfate"
+          ],
+          "basis": "½ tsp = 2.3 g (USDA tsp 4.6 g)",
+          "kcal": 1.2
+        },
+        {
+          "ingredient": "unsalted butter",
+          "grams": 226,
+          "fdc_ids": [
+            173430
+          ],
+          "fdc_names": [
+            "Butter, without salt"
+          ],
+          "basis": "16 tbsp = 226 g",
+          "kcal": 1620.4
+        },
+        {
+          "ingredient": "sugar",
+          "grams": 150,
+          "fdc_ids": [
+            169655
+          ],
+          "fdc_names": [
+            "Sugars, granulated"
+          ],
+          "basis": "150 g",
+          "kcal": 580.5
+        },
+        {
+          "ingredient": "egg yolk",
+          "grams": 17,
+          "fdc_ids": [
+            172184
+          ],
+          "fdc_names": [
+            "Egg, yolk, raw, fresh"
+          ],
+          "basis": "1 large yolk = 17 g (USDA)",
+          "kcal": 54.7
+        },
+        {
+          "ingredient": "vanilla extract",
+          "grams": 8.4,
+          "fdc_ids": [
+            173471
+          ],
+          "fdc_names": [
+            "Vanilla extract"
+          ],
+          "basis": "2 tsp = 8.4 g (USDA)",
+          "kcal": 24.2
+        }
+      ],
+      "left_out": []
     }
   }
 }

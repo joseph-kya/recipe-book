@@ -1,0 +1,390 @@
+{
+  "slug": "slice-and-bake-butter-cookies",
+  "route": "butter-cookies",
+  "number": 8,
+  "source": {
+    "site": "America's Test Kitchen",
+    "author": "Lan Lam",
+    "url": "https://www.americastestkitchen.com/recipes/16591-slice-and-bake-butter-cookies"
+  },
+  "conversions": "Flour and sugar grams as published; butter, salt and °C converted (King Arthur Baking ingredient weight chart)",
+  "amounts_credit": {
+    "en": {
+      "label": "Amounts",
+      "src": "flour and sugar grams as published; butter grams and °C are our conversions"
+    },
+    "de": {
+      "label": "Mengen",
+      "src": "Mehl und Zucker in Gramm wie veröffentlicht; Butter in Gramm und °C sind unsere Umrechnungen"
+    },
+    "fr": {
+      "label": "Quantités",
+      "src": "farine et sucre en grammes tels que publiés ; beurre en grammes et °C sont nos conversions"
+    }
+  },
+  "en": {
+    "title": "Slice-and-Bake Butter Cookies",
+    "title_lines": [
+      "Slice-and-Bake",
+      "Butter Cookies"
+    ],
+    "tagline": "Melted butter, one yolk, a log in the fridge. Cookies whenever.",
+    "sticker": [
+      "Tested",
+      "to death."
+    ],
+    "intro": "Firm yet light, crisp-edged vanilla butter cookies from two bowls and no mixer. Roll the dough into logs, chill, slice, bake. The logs wait up to 3 days, so fresh cookies are always 30 minutes away.",
+    "stats": [
+      {
+        "value": "10–12 min",
+        "label": "per sheet at 175 °C"
+      },
+      {
+        "value": "50",
+        "label": "cookies, about"
+      },
+      {
+        "value": "2 h 30 min",
+        "label": "total, mostly chilling"
+      }
+    ],
+    "equipment": "Two bowls, whisk, rubber spatula, cling film, 2 rimmed baking sheets, baking paper, wire rack.",
+    "ingredients_headline": "The good stuff",
+    "groups": [
+      {
+        "title": null,
+        "items": [
+          {
+            "amount": "1¾ cups",
+            "metric": "248 g",
+            "name": "plain flour",
+            "note": "all-purpose"
+          },
+          {
+            "amount": "½ tsp",
+            "metric": "½ tsp",
+            "name": "table salt",
+            "note": null
+          },
+          {
+            "amount": "½ tsp",
+            "metric": "½ tsp",
+            "name": "baking powder",
+            "note": null
+          },
+          {
+            "amount": "1 cup (16 tbsp)",
+            "metric": "226 g",
+            "name": "unsalted butter",
+            "note": "melted and cooled"
+          },
+          {
+            "amount": "¾ cup",
+            "metric": "150 g",
+            "name": "sugar",
+            "note": null
+          },
+          {
+            "amount": "1 large",
+            "metric": "1",
+            "name": "egg yolk",
+            "note": null
+          },
+          {
+            "amount": "2 tsp",
+            "metric": "2 tsp",
+            "name": "vanilla extract",
+            "note": null
+          }
+        ]
+      }
+    ],
+    "method_headline": "Let's make a mess.",
+    "steps": [
+      {
+        "title": "Two bowls.",
+        "text": "Whisk flour, salt and baking powder in one bowl. In a second bowl, whisk the melted butter, sugar, egg yolk and vanilla until very smooth. Stir in the flour mix with a spatula, then let the dough rest about 5 min.",
+        "cue": "Loose at first, firm after the rest."
+      },
+      {
+        "title": "Roll the logs.",
+        "text": "Halve the dough and roll each half into a log about 3 cm across and 25 cm long. Wrap tightly in cling film and chill at least 1 hour (or up to 3 days).",
+        "cue": "Firm all the way through."
+      },
+      {
+        "title": "Heat things up.",
+        "text": "Rack in the middle, oven to 175 °C (350 °F). Let the logs sit on the counter about 15 min to soften slightly. Line 2 rimmed sheets with baking paper.",
+        "cue": "Firm but sliceable without cracking."
+      },
+      {
+        "title": "Slice + rest.",
+        "text": "Slice the logs into 6 mm rounds and space them 2.5 cm apart on the sheets. Let them rest at room temperature for 10 min.",
+        "cue": "Rested slices spread evenly."
+      },
+      {
+        "title": "Into the oven.",
+        "text": "Bake one sheet at a time for 10–12 min, turning the sheet halfway.",
+        "cue": "Edges just golden."
+      },
+      {
+        "title": "Cool down.",
+        "text": "Let them cool on the sheet for 10 min, then move to a wire rack until completely cool, about 30 min.",
+        "cue": "Crisp once cold."
+      }
+    ],
+    "tips": [
+      {
+        "title": "Why it works.",
+        "text": "Lan Lam's testing: one protein-rich yolk firms the cookies, plenty of sugar keeps them crisp, baking powder gives lift with melted butter, and resting the slices helps them spread evenly."
+      },
+      {
+        "title": "Our tweaks.",
+        "text": "None to the recipe: amounts and steps are Lan Lam's. Butter grams, metric sizes and °C are our conversions. Cookies keep up to 10 days at room temperature."
+      }
+    ]
+  },
+  "de": {
+    "title": "Butterkekse zum Aufschneiden",
+    "title_lines": [
+      "Butterkekse",
+      "zum Aufschneiden"
+    ],
+    "tagline": "Geschmolzene Butter, ein Eigelb, eine Rolle im Kühlschrank. Kekse, wann immer du willst.",
+    "sticker": [
+      "Bis ins Letzte",
+      "getestet."
+    ],
+    "intro": "Feste und trotzdem leichte Vanille-Butterkekse mit knusprigem Rand, aus zwei Schüsseln und ohne Mixer. Teig zu Rollen formen, kühlen, aufschneiden, backen. Die Rollen halten bis zu 3 Tage, frische Kekse sind also immer nur 30 Minuten entfernt.",
+    "stats": [
+      {
+        "value": "10–12 Min",
+        "label": "pro Blech bei 175 °C"
+      },
+      {
+        "value": "50",
+        "label": "Kekse, ungefähr"
+      },
+      {
+        "value": "2½ Std",
+        "label": "insgesamt, meist Kühlzeit"
+      }
+    ],
+    "equipment": "Zwei Schüsseln, Schneebesen, Teigschaber, Frischhaltefolie, 2 Backbleche, Backpapier, Kuchengitter.",
+    "ingredients_headline": "Das gute Zeug",
+    "groups": [
+      {
+        "title": null,
+        "items": [
+          {
+            "amount": "1¾ Tassen",
+            "metric": "248 g",
+            "name": "Weizenmehl",
+            "note": "Type 405"
+          },
+          {
+            "amount": "½ TL",
+            "metric": "½ TL",
+            "name": "Salz",
+            "note": null
+          },
+          {
+            "amount": "½ TL",
+            "metric": "½ TL",
+            "name": "Backpulver",
+            "note": null
+          },
+          {
+            "amount": "1 Tasse (16 EL)",
+            "metric": "226 g",
+            "name": "ungesalzene Butter",
+            "note": "geschmolzen und abgekühlt"
+          },
+          {
+            "amount": "¾ Tasse",
+            "metric": "150 g",
+            "name": "Zucker",
+            "note": null
+          },
+          {
+            "amount": "1 groß",
+            "metric": "1",
+            "name": "Eigelb",
+            "note": null
+          },
+          {
+            "amount": "2 TL",
+            "metric": "2 TL",
+            "name": "Vanilleextrakt",
+            "note": null
+          }
+        ]
+      }
+    ],
+    "method_headline": "Jetzt wird's chaotisch.",
+    "steps": [
+      {
+        "title": "Zwei Schüsseln.",
+        "text": "Mehl, Salz und Backpulver in einer Schüssel verrühren. In einer zweiten Schüssel geschmolzene Butter, Zucker, Eigelb und Vanille sehr glatt rühren. Die Mehlmischung mit dem Teigschaber unterrühren und den Teig ca. 5 Minuten ruhen lassen.",
+        "cue": "Erst weich, nach der Pause fest."
+      },
+      {
+        "title": "Rollen formen.",
+        "text": "Teig halbieren und jede Hälfte zu einer Rolle von etwa 3 cm Durchmesser und 25 cm Länge formen. Fest in Frischhaltefolie wickeln und mindestens 1 Stunde kühlen (oder bis zu 3 Tage).",
+        "cue": "Durch und durch fest."
+      },
+      {
+        "title": "Ofen an.",
+        "text": "Rost in die Mitte, Ofen auf 175 °C Ober-/Unterhitze. Die Rollen ca. 15 Minuten auf der Arbeitsfläche leicht antauen lassen. 2 Bleche mit Backpapier auslegen.",
+        "cue": "Fest, aber schneidbar, ohne zu brechen."
+      },
+      {
+        "title": "Schneiden und ruhen.",
+        "text": "Die Rollen in 6 mm dicke Scheiben schneiden und mit 2,5 cm Abstand auf die Bleche legen. 10 Minuten bei Raumtemperatur ruhen lassen.",
+        "cue": "Geruhte Scheiben laufen gleichmäßig breit."
+      },
+      {
+        "title": "Ab in den Ofen.",
+        "text": "Ein Blech nach dem anderen 10–12 Minuten backen, nach der Hälfte der Zeit drehen.",
+        "cue": "Ränder gerade goldgelb."
+      },
+      {
+        "title": "Abkühlen.",
+        "text": "10 Minuten auf dem Blech abkühlen lassen, dann auf einem Kuchengitter ganz auskühlen lassen, ca. 30 Minuten.",
+        "cue": "Knusprig, sobald sie kalt sind."
+      }
+    ],
+    "tips": [
+      {
+        "title": "Warum es klappt.",
+        "text": "Aus Lan Lams Tests: Ein eiweißreiches Eigelb macht die Kekse fester, reichlich Zucker hält sie knusprig, Backpulver lockert den Teig mit geschmolzener Butter, und ruhende Scheiben laufen gleichmäßig breit."
+      },
+      {
+        "title": "Unsere Anpassungen.",
+        "text": "Am Rezept keine: Mengen und Schritte stammen von Lan Lam. Butter in Gramm, metrische Maße und °C sind unsere Umrechnungen. Die Kekse halten bei Raumtemperatur bis zu 10 Tage."
+      }
+    ],
+    "conversions": "Mehl und Zucker in Gramm wie veröffentlicht; Butter, Salz und °C umgerechnet (King Arthur Baking)"
+  },
+  "fr": {
+    "title": "Sablés au beurre à trancher",
+    "title_lines": [
+      "Sablés au beurre",
+      "à trancher"
+    ],
+    "tagline": "Du beurre fondu, un jaune, un boudin au frigo. Des biscuits quand vous voulez.",
+    "sticker": [
+      "Testés",
+      "et approuvés."
+    ],
+    "intro": "Des biscuits au beurre vanillés, fermes mais légers, aux bords croustillants, faits avec deux saladiers et sans batteur. Façonnez des boudins, réfrigérez, tranchez, enfournez. Les boudins se gardent jusqu’à 3 jours : des biscuits frais ne sont jamais qu’à 30 minutes.",
+    "stats": [
+      {
+        "value": "10–12 min",
+        "label": "par plaque à 175 °C"
+      },
+      {
+        "value": "50",
+        "label": "biscuits environ"
+      },
+      {
+        "value": "2 h 30",
+        "label": "au total, surtout au frais"
+      }
+    ],
+    "equipment": "Deux saladiers, fouet, maryse, film alimentaire, 2 plaques à rebords, papier cuisson, grille.",
+    "ingredients_headline": "Les bonnes choses",
+    "groups": [
+      {
+        "title": null,
+        "items": [
+          {
+            "amount": "1¾ tasse",
+            "metric": "248 g",
+            "name": "farine T45",
+            "note": "tout usage"
+          },
+          {
+            "amount": "½ c. à café",
+            "metric": "½ c. à café",
+            "name": "sel fin",
+            "note": null
+          },
+          {
+            "amount": "½ c. à café",
+            "metric": "½ c. à café",
+            "name": "levure chimique",
+            "note": null
+          },
+          {
+            "amount": "1 tasse (16 c. à soupe)",
+            "metric": "226 g",
+            "name": "beurre doux",
+            "note": "fondu et refroidi"
+          },
+          {
+            "amount": "¾ tasse",
+            "metric": "150 g",
+            "name": "sucre en poudre",
+            "note": null
+          },
+          {
+            "amount": "1 gros",
+            "metric": "1",
+            "name": "jaune d’œuf",
+            "note": null
+          },
+          {
+            "amount": "2 c. à café",
+            "metric": "2 c. à café",
+            "name": "extrait de vanille",
+            "note": null
+          }
+        ]
+      }
+    ],
+    "method_headline": "On met la main à la pâte.",
+    "steps": [
+      {
+        "title": "Deux saladiers.",
+        "text": "Fouettez la farine, le sel et la levure dans un saladier. Dans un second, fouettez le beurre fondu, le sucre, le jaune d’œuf et la vanille jusqu’à ce que ce soit bien lisse. Incorporez le mélange de farine à la maryse, puis laissez reposer la pâte environ 5 minutes.",
+        "cue": "Molle au début, ferme après le repos."
+      },
+      {
+        "title": "Façonnez les boudins.",
+        "text": "Coupez la pâte en deux et roulez chaque moitié en un boudin d’environ 3 cm de diamètre et 25 cm de long. Emballez bien dans du film alimentaire et réfrigérez au moins 1 heure (ou jusqu’à 3 jours).",
+        "cue": "Ferme à cœur."
+      },
+      {
+        "title": "Préchauffez.",
+        "text": "Grille au milieu, four à 175 °C en chaleur statique. Laissez les boudins environ 15 minutes sur le plan de travail pour qu’ils ramollissent légèrement. Tapissez 2 plaques de papier cuisson.",
+        "cue": "Ferme, mais se tranche sans casser."
+      },
+      {
+        "title": "Tranchez et laissez reposer.",
+        "text": "Coupez les boudins en rondelles de 6 mm et espacez-les de 2,5 cm sur les plaques. Laissez reposer 10 minutes à température ambiante.",
+        "cue": "Les tranches reposées s’étalent régulièrement."
+      },
+      {
+        "title": "Au four.",
+        "text": "Faites cuire une plaque à la fois 10 à 12 minutes, en la tournant à mi-cuisson.",
+        "cue": "Bords tout juste dorés."
+      },
+      {
+        "title": "Refroidissement.",
+        "text": "Laissez refroidir 10 minutes sur la plaque, puis sur une grille jusqu’à refroidissement complet, environ 30 minutes.",
+        "cue": "Croustillants une fois froids."
+      }
+    ],
+    "tips": [
+      {
+        "title": "Pourquoi ça marche.",
+        "text": "D’après les tests de Lan Lam : un jaune riche en protéines raffermit les biscuits, beaucoup de sucre les garde croustillants, la levure apporte du volume avec le beurre fondu et le repos des tranches les aide à s’étaler régulièrement."
+      },
+      {
+        "title": "Nos ajustements.",
+        "text": "Aucun sur la recette : les quantités et les étapes sont celles de Lan Lam. Le beurre en grammes, les mesures métriques et les °C sont nos conversions. Les biscuits se gardent jusqu’à 10 jours à température ambiante."
+      }
+    ],
+    "conversions": "Farine et sucre en grammes tels que publiés ; beurre, sel et °C convertis (King Arthur Baking)"
+  }
+}

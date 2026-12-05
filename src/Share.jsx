@@ -115,7 +115,7 @@ export function PrintRecipe({ recipe, lang, units }) {
 
   const nutrition = recipe.nutrition;
   const numFmt = new Intl.NumberFormat(lang, { maximumFractionDigits: 1, useGrouping: false });
-  const macroNoun = nutrition?.serving_basis?.match(/^\d+\s+(squares|rolls|slices)\b|^per (100 g)\b/)?.slice(1).find(Boolean);
+  const macroNoun = nutrition?.serving_basis?.match(/^\d+\s+(squares|rolls|slices)\b/)?.[1];
   const macroBasis = nutrition ? t.macroBasis[macroNoun] || t.macroPerServing : '';
   const macroCells = nutrition
     ? [

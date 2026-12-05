@@ -6,7 +6,7 @@ export default function Macros({ recipe, lang }) {
   if (!nutrition) return null;
   const t = ui[lang];
   const number = new Intl.NumberFormat(lang, { maximumFractionDigits: 1, useGrouping: false });
-  const noun = nutrition.serving_basis.match(/^\d+\s+(squares|rolls|slices)\b|^per (100 g)\b/)?.slice(1).find(Boolean);
+  const noun = nutrition.serving_basis.match(/^\d+\s+(squares|rolls|slices)\b/)?.[1];
   const basis = t.macroBasis[noun] || t.macroPerServing;
   const cells = [
     ['kcal', 'kcal'],

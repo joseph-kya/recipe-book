@@ -33,7 +33,7 @@
       "Cut out",
       "any shape!"
     ],
-    "intro": "Classic German cut-out butter cookies from a proper 1-2-3 Mürbeteig: three parts flour, two parts cold butter, one part sugar, an egg and a little lemon zest. No baking powder, so every star keeps its points.",
+    "intro": "Classic German cut-out butter cookies from a proper 1-2-3 Mürbeteig: three parts flour, two parts cold butter, one part sugar, an egg and a splash of vanilla. No baking powder, so every star keeps its points.",
     "stats": [
       {
         "value": "12–13 min",
@@ -87,8 +87,8 @@
           {
             "amount": "1 tsp",
             "metric": "1 tsp",
-            "name": "organic lemon zest",
-            "note": "finely grated"
+            "name": "vanilla extract",
+            "note": null
           }
         ]
       },
@@ -120,7 +120,7 @@
     "steps": [
       {
         "title": "Build the well.",
-        "text": "Heap the flour on the work surface and press a well in the middle. Scatter the cold butter in small flakes and the sugar around the edge. Put the egg, salt and lemon zest in the well.",
+        "text": "Heap the flour on the work surface and press a well in the middle. Scatter the cold butter in small flakes and the sugar around the edge. Put the egg, salt and vanilla in the well.",
         "cue": "Butter straight from the fridge."
       },
       {
@@ -155,8 +155,12 @@
         "text": "Our notes on the classic method: cold butter and quick kneading keep the cookies short and tender instead of tough. Chilling firms the butter so the dough rolls cleanly and holds its shape. No baking powder means no puffing, so the cut edges stay crisp."
       },
       {
+        "title": "Machine works too.",
+        "text": "Food processor: pulse flour, sugar, salt and the cold butter flakes into crumbs, add egg and vanilla, pulse just until it clumps. Stand or hand mixer: dough hook, low speed, only until it comes together. Finish with a few quick kneads by hand. Don't let it run: warm, overworked dough turns tough."
+      },
+      {
         "title": "Our tweaks.",
-        "text": "None to the recipe: amounts and steps are GU's. Cups are our conversions: spoon the flour in and level it (1 cup ≈ 120 g). Scooped cups pack in more flour. Better still, weigh it."
+        "text": "One swap: vanilla instead of GU's lemon zest; everything else is GU's. Cups are our conversions: spoon the flour in and level it (1 cup ≈ 120 g). Scooped cups pack in more flour. Better still, weigh it."
       }
     ]
   },
@@ -171,7 +175,7 @@
       "Jede Form",
       "erlaubt!"
     ],
-    "intro": "Klassische Ausstechplätzchen aus echtem 1-2-3-Mürbeteig: drei Teile Mehl, zwei Teile kalte Butter, ein Teil Zucker, dazu ein Ei und etwas Zitronenschale. Ohne Backpulver, damit jeder Stern seine Zacken behält.",
+    "intro": "Klassische Ausstechplätzchen aus echtem 1-2-3-Mürbeteig: drei Teile Mehl, zwei Teile kalte Butter, ein Teil Zucker, dazu ein Ei und ein Schuss Vanille. Ohne Backpulver, damit jeder Stern seine Zacken behält.",
     "stats": [
       {
         "value": "12–13 Min",
@@ -225,8 +229,8 @@
           {
             "amount": "1 TL",
             "metric": "1 TL",
-            "name": "Bio-Zitronenschale",
-            "note": "fein abgerieben"
+            "name": "Vanilleextrakt",
+            "note": null
           }
         ]
       },
@@ -258,7 +262,7 @@
     "steps": [
       {
         "title": "Mulde machen.",
-        "text": "Mehl auf die Arbeitsfläche häufen und in die Mitte eine Mulde drücken. Die kalte Butter in kleinen Flöckchen und den Zucker am Rand verteilen. Ei, Salz und Zitronenschale in die Mulde geben.",
+        "text": "Mehl auf die Arbeitsfläche häufen und in die Mitte eine Mulde drücken. Die kalte Butter in kleinen Flöckchen und den Zucker am Rand verteilen. Ei, Salz und Vanille in die Mulde geben.",
         "cue": "Butter direkt aus dem Kühlschrank."
       },
       {
@@ -293,8 +297,12 @@
         "text": "Unsere Notizen zur klassischen Methode: Kalte Butter und kurzes Kneten halten die Plätzchen mürbe statt zäh. Das Kühlen festigt die Butter, so lässt sich der Teig sauber ausrollen und behält die Form. Ohne Backpulver geht nichts auf, die Kanten bleiben scharf."
       },
       {
+        "title": "Geht auch mit Maschine.",
+        "text": "Küchenmaschine mit Messer: Mehl, Zucker, Salz und kalte Butterflöckchen zu Bröseln mixen, Ei und Vanille dazu, kurz weitermixen, bis sich Klümpchen bilden. Rührgerät oder Küchenmaschine: Knethaken, niedrige Stufe, nur bis der Teig zusammenhält. Zum Schluss kurz von Hand verkneten. Nicht lange laufen lassen: Warmer, überkneteter Teig wird zäh."
+      },
+      {
         "title": "Unsere Anpassungen.",
-        "text": "Am Rezept keine: Mengen und Schritte stammen von GU. Die Tassenangaben sind unsere Umrechnungen: Mehl locker einlöffeln und glatt streichen (1 Tasse ≈ 120 g). Geschöpfte Tassen fassen mehr Mehl. Noch besser: wiegen."
+        "text": "Eine: Vanille statt GUs Zitronenschale, sonst alles wie bei GU. Die Tassenangaben sind unsere Umrechnungen: Mehl locker einlöffeln und glatt streichen (1 Tasse ≈ 120 g). Geschöpfte Tassen fassen mehr Mehl. Noch besser: wiegen."
       }
     ],
     "conversions": "Ungefähre Tassenangaben, locker eingelöffelt; King Arthur Baking (Mehl 120 g/Tasse)"
@@ -310,7 +318,7 @@
       "Toutes les formes",
       "sont permises !"
     ],
-    "intro": "Les biscuits de Noël allemands à découper, faits d’une vraie pâte sablée 1-2-3 : trois parts de farine, deux de beurre froid, une de sucre, un œuf et un peu de zeste de citron. Sans levure, pour que chaque étoile garde ses pointes.",
+    "intro": "Les biscuits de Noël allemands à découper, faits d’une vraie pâte sablée 1-2-3 : trois parts de farine, deux de beurre froid, une de sucre, un œuf et un trait de vanille. Sans levure, pour que chaque étoile garde ses pointes.",
     "stats": [
       {
         "value": "12–13 min",
@@ -364,8 +372,8 @@
           {
             "amount": "1 c. à café",
             "metric": "1 c. à café",
-            "name": "zeste de citron bio",
-            "note": "finement râpé"
+            "name": "extrait de vanille",
+            "note": null
           }
         ]
       },
@@ -397,7 +405,7 @@
     "steps": [
       {
         "title": "Formez un puits.",
-        "text": "Versez la farine en tas sur le plan de travail et creusez un puits au centre. Répartissez le beurre froid en petits copeaux et le sucre sur le bord. Mettez l’œuf, le sel et le zeste dans le puits.",
+        "text": "Versez la farine en tas sur le plan de travail et creusez un puits au centre. Répartissez le beurre froid en petits copeaux et le sucre sur le bord. Mettez l’œuf, le sel et la vanille dans le puits.",
         "cue": "Beurre tout juste sorti du réfrigérateur."
       },
       {
@@ -432,8 +440,12 @@
         "text": "Nos notes sur la méthode classique : le beurre froid et un pétrissage rapide gardent les biscuits sablés et tendres plutôt que durs. Le froid raffermit le beurre : la pâte s’abaisse proprement et garde sa forme. Sans levure, rien ne gonfle et les bords restent nets."
       },
       {
+        "title": "Au robot, ça marche aussi.",
+        "text": "Robot à lame : mixez par à-coups farine, sucre, sel et copeaux de beurre froid en sable, ajoutez l’œuf et la vanille, mixez juste jusqu’à ce que la pâte forme des grumeaux. Robot pâtissier ou batteur : crochet, vitesse lente, juste jusqu’à ce que la pâte se tienne. Finissez par quelques pétrissages rapides à la main. Ne laissez pas tourner : une pâte chaude et trop travaillée devient dure."
+      },
+      {
         "title": "Nos ajustements.",
-        "text": "Aucun sur la recette : les quantités et les étapes sont celles de GU. Les tasses sont nos conversions : versez la farine à la cuillère puis arasez (1 tasse ≈ 120 g). Une tasse plongée dans le sac en contient plus. Mieux encore : pesez."
+        "text": "Un seul : de la vanille à la place du zeste de citron de GU, le reste est celui de GU. Les tasses sont nos conversions : versez la farine à la cuillère puis arasez (1 tasse ≈ 120 g). Une tasse plongée dans le sac en contient plus. Mieux encore : pesez."
       }
     ],
     "conversions": "Tasses approximatives, farine à la cuillère puis arasée ; King Arthur Baking (farine 120 g/tasse)"

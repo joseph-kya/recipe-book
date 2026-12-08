@@ -788,11 +788,11 @@
         "sugar": 1.4
       },
       "total": {
-        "kcal": 2985,
+        "kcal": 2997,
         "protein": 39.0,
-        "carbs": 329.7,
+        "carbs": 329.9,
         "fat": 169.9,
-        "sugar": 101.0
+        "sugar": 101.4
       },
       "ingredients": [
         {
@@ -844,16 +844,16 @@
           "kcal": 71.5
         },
         {
-          "ingredient": "lemon zest",
-          "grams": 2,
+          "ingredient": "vanilla extract",
+          "grams": 4.2,
           "fdc_ids": [
-            167749
+            173471
           ],
           "fdc_names": [
-            "Lemon peel, raw"
+            "Vanilla extract"
           ],
-          "basis": "1 tsp = 2 g (USDA)",
-          "kcal": 0.9
+          "basis": "1 tsp = 4.2 g (USDA)",
+          "kcal": 12.1
         }
       ],
       "left_out": [

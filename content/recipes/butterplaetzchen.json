@@ -1,0 +1,441 @@
+{
+  "slug": "butterplaetzchen",
+  "route": "butterkekse",
+  "number": 8,
+  "source": {
+    "site": "Küchengötter (GU)",
+    "author": "GU-Redaktion",
+    "url": "https://www.kuechengoetter.de/rezepte/butterplaetzchen-37380"
+  },
+  "conversions": "approx. cups, spooned and levelled; King Arthur Baking ingredient weight chart (flour 120 g/cup)",
+  "amounts_credit": {
+    "en": {
+      "label": "Cup conversions",
+      "src": "approx., spooned and levelled (King Arthur: flour 120 g, butter 226 g, sugar 198 g per cup)"
+    },
+    "de": {
+      "label": "Tassenumrechnung",
+      "src": "ungefähr, locker eingelöffelt (King Arthur: Mehl 120 g, Butter 226 g, Zucker 198 g pro Tasse)"
+    },
+    "fr": {
+      "label": "Conversion en tasses",
+      "src": "approximative, à la cuillère puis arasée (King Arthur : farine 120 g, beurre 226 g, sucre 198 g par tasse)"
+    }
+  },
+  "en": {
+    "title": "German Butter Cookies",
+    "title_lines": [
+      "German Butter",
+      "Cookies"
+    ],
+    "tagline": "3 : 2 : 1. Flour, cold butter, sugar. The German classic.",
+    "sticker": [
+      "Cut out",
+      "any shape!"
+    ],
+    "intro": "Classic German cut-out butter cookies from a proper 1-2-3 Mürbeteig: three parts flour, two parts cold butter, one part sugar, an egg and a little lemon zest. No baking powder, so every star keeps its points.",
+    "stats": [
+      {
+        "value": "12–13 min",
+        "label": "per tray at 180 °C"
+      },
+      {
+        "value": "70",
+        "label": "cookies, about"
+      },
+      {
+        "value": "~2 h",
+        "label": "total, incl. 1 h chilling"
+      }
+    ],
+    "equipment": "Work surface (or a big bowl), palette knife or large knife, cling film, rolling pin, cookie cutters, baking tray, baking paper, wire rack.",
+    "ingredients_headline": "The good stuff",
+    "groups": [
+      {
+        "title": "The dough",
+        "items": [
+          {
+            "amount": "2½ cups",
+            "metric": "300 g",
+            "name": "plain flour",
+            "note": "Type 405 or all-purpose, plus a little for rolling"
+          },
+          {
+            "amount": "¾ cup + 2 tbsp",
+            "metric": "200 g",
+            "name": "butter",
+            "note": "cold, in small flakes"
+          },
+          {
+            "amount": "½ cup",
+            "metric": "100 g",
+            "name": "sugar",
+            "note": null
+          },
+          {
+            "amount": "1",
+            "metric": "1",
+            "name": "egg",
+            "note": "European size M"
+          },
+          {
+            "amount": "1 pinch",
+            "metric": "1 pinch",
+            "name": "salt",
+            "note": null
+          },
+          {
+            "amount": "1 tsp",
+            "metric": "1 tsp",
+            "name": "organic lemon zest",
+            "note": "finely grated"
+          }
+        ]
+      },
+      {
+        "title": "Icing (optional)",
+        "items": [
+          {
+            "amount": "6 tbsp",
+            "metric": "6 tbsp",
+            "name": "icing sugar",
+            "note": null
+          },
+          {
+            "amount": "2 tbsp",
+            "metric": "2 tbsp",
+            "name": "lemon juice",
+            "note": null
+          },
+          {
+            "amount": "to taste",
+            "metric": "",
+            "name": "sugar pearls or sprinkles",
+            "note": null
+          }
+        ]
+      }
+    ],
+    "method_headline": "Let's make a mess.",
+    "steps": [
+      {
+        "title": "Build the well.",
+        "text": "Heap the flour on the work surface and press a well in the middle. Scatter the cold butter in small flakes and the sugar around the edge. Put the egg, salt and lemon zest in the well.",
+        "cue": "Butter straight from the fridge."
+      },
+      {
+        "title": "Chop, rub, knead.",
+        "text": "Chop everything through with a palette knife or large knife so butter and egg spread evenly. Rub it between your hands into crumbs, then knead quickly into a smooth dough.",
+        "cue": "Smooth and just together: stop there."
+      },
+      {
+        "title": "Chill.",
+        "text": "Wrap the dough in cling film and chill for about 1 hour.",
+        "cue": "Firm and cold, easy to roll."
+      },
+      {
+        "title": "Heat things up.",
+        "text": "Heat the oven to 180 °C conventional (160 °C fan). Line a tray with baking paper.",
+        "cue": "Fully preheated before the first tray."
+      },
+      {
+        "title": "Roll, cut, bake.",
+        "text": "Roll the dough a portion at a time on a lightly floured surface, about 5 mm thick. Cut out shapes, lay them on the tray and bake on the middle shelf for 12–13 min.",
+        "cue": "Golden yellow, edges still sharp."
+      },
+      {
+        "title": "Cool + decorate.",
+        "text": "Cool on a wire rack. Decorate as you like: stir the lemon juice into the icing sugar for a glaze, then add pearls or sprinkles.",
+        "cue": "Fully cool before icing."
+      }
+    ],
+    "tips": [
+      {
+        "title": "Why it works.",
+        "text": "Our notes on the classic method: cold butter and quick kneading keep the cookies short and tender instead of tough. Chilling firms the butter so the dough rolls cleanly and holds its shape. No baking powder means no puffing, so the cut edges stay crisp."
+      },
+      {
+        "title": "Our tweaks.",
+        "text": "None to the recipe: amounts and steps are GU's. Cups are our conversions: spoon the flour in and level it (1 cup ≈ 120 g). Scooped cups pack in more flour. Better still, weigh it."
+      }
+    ]
+  },
+  "de": {
+    "title": "Butterplätzchen",
+    "title_lines": [
+      "Butter-",
+      "plätzchen"
+    ],
+    "tagline": "3 : 2 : 1. Mehl, kalte Butter, Zucker. Der Klassiker.",
+    "sticker": [
+      "Jede Form",
+      "erlaubt!"
+    ],
+    "intro": "Klassische Ausstechplätzchen aus echtem 1-2-3-Mürbeteig: drei Teile Mehl, zwei Teile kalte Butter, ein Teil Zucker, dazu ein Ei und etwas Zitronenschale. Ohne Backpulver, damit jeder Stern seine Zacken behält.",
+    "stats": [
+      {
+        "value": "12–13 Min",
+        "label": "pro Blech bei 180 °C"
+      },
+      {
+        "value": "70",
+        "label": "Plätzchen, ungefähr"
+      },
+      {
+        "value": "~2 Std",
+        "label": "insgesamt, inkl. 1 Std Kühlen"
+      }
+    ],
+    "equipment": "Arbeitsfläche (oder große Schüssel), Palette oder großes Messer, Frischhaltefolie, Nudelholz, Ausstecher, Backblech, Backpapier, Kuchengitter.",
+    "ingredients_headline": "Das gute Zeug",
+    "groups": [
+      {
+        "title": "Mürbeteig",
+        "items": [
+          {
+            "amount": "2½ Tassen",
+            "metric": "300 g",
+            "name": "Mehl",
+            "note": "Type 405, plus etwas zum Ausrollen"
+          },
+          {
+            "amount": "¾ Tasse + 2 EL",
+            "metric": "200 g",
+            "name": "Butter",
+            "note": "kalt, in kleinen Flöckchen"
+          },
+          {
+            "amount": "½ Tasse",
+            "metric": "100 g",
+            "name": "Zucker",
+            "note": null
+          },
+          {
+            "amount": "1",
+            "metric": "1",
+            "name": "Ei",
+            "note": "Größe M"
+          },
+          {
+            "amount": "1 Prise",
+            "metric": "1 Prise",
+            "name": "Salz",
+            "note": null
+          },
+          {
+            "amount": "1 TL",
+            "metric": "1 TL",
+            "name": "Bio-Zitronenschale",
+            "note": "fein abgerieben"
+          }
+        ]
+      },
+      {
+        "title": "Zuckerguss (wahlweise)",
+        "items": [
+          {
+            "amount": "6 EL",
+            "metric": "6 EL",
+            "name": "Puderzucker",
+            "note": null
+          },
+          {
+            "amount": "2 EL",
+            "metric": "2 EL",
+            "name": "Zitronensaft",
+            "note": null
+          },
+          {
+            "amount": "nach Belieben",
+            "metric": "",
+            "name": "Zuckerperlen oder Streusel",
+            "note": null
+          }
+        ]
+      }
+    ],
+    "method_headline": "Jetzt wird's chaotisch.",
+    "steps": [
+      {
+        "title": "Mulde machen.",
+        "text": "Mehl auf die Arbeitsfläche häufen und in die Mitte eine Mulde drücken. Die kalte Butter in kleinen Flöckchen und den Zucker am Rand verteilen. Ei, Salz und Zitronenschale in die Mulde geben.",
+        "cue": "Butter direkt aus dem Kühlschrank."
+      },
+      {
+        "title": "Hacken, bröseln, kneten.",
+        "text": "Mit einer Palette oder einem großen Messer alles gut durchhacken, sodass Butter und Ei gleichmäßig verteilt sind. Mit den Händen zu Bröseln reiben, dann rasch zu einem glatten Teig verkneten.",
+        "cue": "Glatt und gerade so verbunden: dann aufhören."
+      },
+      {
+        "title": "Kühlen.",
+        "text": "Den Teig in Frischhaltefolie wickeln und ca. 1 Stunde kühlen.",
+        "cue": "Fest und kalt, gut ausrollbar."
+      },
+      {
+        "title": "Ofen an.",
+        "text": "Backofen auf 180 °C Ober-/Unterhitze (Umluft 160 °C) vorheizen. Ein Blech mit Backpapier auslegen.",
+        "cue": "Voll vorgeheizt vor dem ersten Blech."
+      },
+      {
+        "title": "Ausrollen, ausstechen, backen.",
+        "text": "Den Teig portionsweise auf leicht bemehlter Fläche ca. 5 mm dick ausrollen. Formen ausstechen, aufs Blech legen und auf mittlerer Schiene 12–13 Minuten backen.",
+        "cue": "Goldgelb, Kanten noch scharf."
+      },
+      {
+        "title": "Auskühlen und verzieren.",
+        "text": "Auf einem Kuchengitter auskühlen lassen. Nach Belieben verzieren: Zitronensaft mit Puderzucker zu Guss verrühren, dann Perlen oder Streusel darauf.",
+        "cue": "Erst ganz kalt, dann Guss drauf."
+      }
+    ],
+    "tips": [
+      {
+        "title": "Warum es klappt.",
+        "text": "Unsere Notizen zur klassischen Methode: Kalte Butter und kurzes Kneten halten die Plätzchen mürbe statt zäh. Das Kühlen festigt die Butter, so lässt sich der Teig sauber ausrollen und behält die Form. Ohne Backpulver geht nichts auf, die Kanten bleiben scharf."
+      },
+      {
+        "title": "Unsere Anpassungen.",
+        "text": "Am Rezept keine: Mengen und Schritte stammen von GU. Die Tassenangaben sind unsere Umrechnungen: Mehl locker einlöffeln und glatt streichen (1 Tasse ≈ 120 g). Geschöpfte Tassen fassen mehr Mehl. Noch besser: wiegen."
+      }
+    ],
+    "conversions": "Ungefähre Tassenangaben, locker eingelöffelt; King Arthur Baking (Mehl 120 g/Tasse)"
+  },
+  "fr": {
+    "title": "Petits biscuits au beurre",
+    "title_lines": [
+      "Petits biscuits",
+      "au beurre"
+    ],
+    "tagline": "3 : 2 : 1. Farine, beurre froid, sucre. Le classique allemand.",
+    "sticker": [
+      "Toutes les formes",
+      "sont permises !"
+    ],
+    "intro": "Les biscuits de Noël allemands à découper, faits d’une vraie pâte sablée 1-2-3 : trois parts de farine, deux de beurre froid, une de sucre, un œuf et un peu de zeste de citron. Sans levure, pour que chaque étoile garde ses pointes.",
+    "stats": [
+      {
+        "value": "12–13 min",
+        "label": "par plaque à 180 °C"
+      },
+      {
+        "value": "70",
+        "label": "biscuits environ"
+      },
+      {
+        "value": "~2 h",
+        "label": "au total, dont 1 h au frais"
+      }
+    ],
+    "equipment": "Plan de travail (ou grand saladier), spatule coudée ou grand couteau, film alimentaire, rouleau à pâtisserie, emporte-pièces, plaque de cuisson, papier cuisson, grille.",
+    "ingredients_headline": "Les bonnes choses",
+    "groups": [
+      {
+        "title": "Pâte sablée",
+        "items": [
+          {
+            "amount": "2½ tasses",
+            "metric": "300 g",
+            "name": "farine T45",
+            "note": "plus un peu pour abaisser"
+          },
+          {
+            "amount": "¾ tasse + 2 c. à soupe",
+            "metric": "200 g",
+            "name": "beurre",
+            "note": "froid, en petits copeaux"
+          },
+          {
+            "amount": "½ tasse",
+            "metric": "100 g",
+            "name": "sucre en poudre",
+            "note": null
+          },
+          {
+            "amount": "1",
+            "metric": "1",
+            "name": "œuf",
+            "note": "calibre moyen"
+          },
+          {
+            "amount": "1 pincée",
+            "metric": "1 pincée",
+            "name": "sel",
+            "note": null
+          },
+          {
+            "amount": "1 c. à café",
+            "metric": "1 c. à café",
+            "name": "zeste de citron bio",
+            "note": "finement râpé"
+          }
+        ]
+      },
+      {
+        "title": "Glaçage (facultatif)",
+        "items": [
+          {
+            "amount": "6 c. à soupe",
+            "metric": "6 c. à soupe",
+            "name": "sucre glace",
+            "note": null
+          },
+          {
+            "amount": "2 c. à soupe",
+            "metric": "2 c. à soupe",
+            "name": "jus de citron",
+            "note": null
+          },
+          {
+            "amount": "selon l’envie",
+            "metric": "",
+            "name": "perles de sucre ou vermicelles",
+            "note": null
+          }
+        ]
+      }
+    ],
+    "method_headline": "On met la main à la pâte.",
+    "steps": [
+      {
+        "title": "Formez un puits.",
+        "text": "Versez la farine en tas sur le plan de travail et creusez un puits au centre. Répartissez le beurre froid en petits copeaux et le sucre sur le bord. Mettez l’œuf, le sel et le zeste dans le puits.",
+        "cue": "Beurre tout juste sorti du réfrigérateur."
+      },
+      {
+        "title": "Hachez, sablez, pétrissez.",
+        "text": "Hachez le tout avec une spatule coudée ou un grand couteau pour bien répartir le beurre et l’œuf. Sablez entre vos mains, puis pétrissez rapidement en une pâte lisse.",
+        "cue": "Lisse et tout juste liée : arrêtez-vous là."
+      },
+      {
+        "title": "Au frais.",
+        "text": "Emballez la pâte dans du film alimentaire et réfrigérez environ 1 heure.",
+        "cue": "Ferme et froide, facile à abaisser."
+      },
+      {
+        "title": "Préchauffez.",
+        "text": "Préchauffez le four à 180 °C en chaleur statique (160 °C chaleur tournante). Tapissez une plaque de papier cuisson.",
+        "cue": "Four bien chaud avant la première plaque."
+      },
+      {
+        "title": "Abaissez, découpez, enfournez.",
+        "text": "Abaissez la pâte petit à petit sur un plan légèrement fariné, sur environ 5 mm. Découpez des formes, posez-les sur la plaque et faites cuire au milieu du four 12 à 13 minutes.",
+        "cue": "Dorés, bords toujours nets."
+      },
+      {
+        "title": "Refroidir et décorer.",
+        "text": "Laissez refroidir sur une grille. Décorez à votre goût : mélangez le jus de citron au sucre glace pour un glaçage, puis ajoutez perles ou vermicelles.",
+        "cue": "Bien froids avant de glacer."
+      }
+    ],
+    "tips": [
+      {
+        "title": "Pourquoi ça marche.",
+        "text": "Nos notes sur la méthode classique : le beurre froid et un pétrissage rapide gardent les biscuits sablés et tendres plutôt que durs. Le froid raffermit le beurre : la pâte s’abaisse proprement et garde sa forme. Sans levure, rien ne gonfle et les bords restent nets."
+      },
+      {
+        "title": "Nos ajustements.",
+        "text": "Aucun sur la recette : les quantités et les étapes sont celles de GU. Les tasses sont nos conversions : versez la farine à la cuillère puis arasez (1 tasse ≈ 120 g). Une tasse plongée dans le sac en contient plus. Mieux encore : pesez."
+      }
+    ],
+    "conversions": "Tasses approximatives, farine à la cuillère puis arasée ; King Arthur Baking (farine 120 g/tasse)"
+  }
+}

@@ -777,110 +777,90 @@
       ],
       "left_out": []
     },
-    "slice-and-bake-butter-cookies": {
-      "servings": 50,
-      "serving_basis": "50 cookies (recipe yield, about)",
+    "butterplaetzchen": {
+      "servings": 70,
+      "serving_basis": "70 cookies (recipe yield, about)",
       "per_serving": {
-        "kcal": 64,
+        "kcal": 43,
         "protein": 0.6,
-        "carbs": 6.8,
-        "fat": 3.8,
-        "sugar": 3.0
+        "carbs": 4.7,
+        "fat": 2.4,
+        "sugar": 1.4
       },
       "total": {
-        "kcal": 3184,
-        "protein": 30.2,
-        "carbs": 341.7,
-        "fat": 190.3,
-        "sugar": 151.7
+        "kcal": 2985,
+        "protein": 39.0,
+        "carbs": 329.7,
+        "fat": 169.9,
+        "sugar": 101.0
       },
       "ingredients": [
         {
           "ingredient": "plain flour",
-          "grams": 248,
+          "grams": 300,
           "fdc_ids": [
             168894
           ],
           "fdc_names": [
             "Wheat flour, white, all-purpose, enriched, bleached"
           ],
-          "basis": "248 g",
-          "kcal": 902.7
+          "basis": "300 g",
+          "kcal": 1092.0
         },
         {
-          "ingredient": "table salt",
-          "grams": 3,
-          "fdc_ids": [
-            173468
-          ],
-          "fdc_names": [
-            "Salt, table"
-          ],
-          "basis": "½ tsp = 3 g (USDA tsp 6 g)",
-          "kcal": 0.0
-        },
-        {
-          "ingredient": "baking powder",
-          "grams": 2.3,
-          "fdc_ids": [
-            172803
-          ],
-          "fdc_names": [
-            "Leavening agents, baking powder, double-acting, sodium aluminum sulfate"
-          ],
-          "basis": "½ tsp = 2.3 g (USDA tsp 4.6 g)",
-          "kcal": 1.2
-        },
-        {
-          "ingredient": "unsalted butter",
-          "grams": 226,
+          "ingredient": "butter",
+          "grams": 200,
           "fdc_ids": [
             173430
           ],
           "fdc_names": [
             "Butter, without salt"
           ],
-          "basis": "16 tbsp = 226 g",
-          "kcal": 1620.4
+          "basis": "200 g",
+          "kcal": 1434.0
         },
         {
           "ingredient": "sugar",
-          "grams": 150,
+          "grams": 100,
           "fdc_ids": [
             169655
           ],
           "fdc_names": [
             "Sugars, granulated"
           ],
-          "basis": "150 g",
-          "kcal": 580.5
+          "basis": "100 g",
+          "kcal": 387.0
         },
         {
-          "ingredient": "egg yolk",
-          "grams": 17,
+          "ingredient": "egg",
+          "grams": 50,
           "fdc_ids": [
-            172184
+            171287
           ],
           "fdc_names": [
-            "Egg, yolk, raw, fresh"
+            "Egg, whole, raw, fresh"
           ],
-          "basis": "1 large yolk = 17 g (USDA)",
-          "kcal": 54.7
+          "basis": "1 × 50 g (USDA large; EU size M is similar)",
+          "kcal": 71.5
         },
         {
-          "ingredient": "vanilla extract",
-          "grams": 8.4,
+          "ingredient": "lemon zest",
+          "grams": 2,
           "fdc_ids": [
-            173471
+            167749
           ],
           "fdc_names": [
-            "Vanilla extract"
+            "Lemon peel, raw"
           ],
-          "basis": "2 tsp = 8.4 g (USDA)",
-          "kcal": 24.2
+          "basis": "1 tsp = 2 g (USDA)",
+          "kcal": 0.9
         }
       ],
-      "left_out": []
+      "left_out": [
+        "salt (pinch)",
+        "flour for rolling",
+        "icing, pearls and sprinkles (optional)"
+      ]
     }
   }
 }
